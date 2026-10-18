@@ -31,7 +31,12 @@ Sample n8n workflows by **Faisal Shahzad Naeem**. Each project is a ready-to-imp
 | 23 | AI-Powered WhatsApp Customer Support & Auto-Reply Agent | Receives incoming WhatsApp messages, passes them to an AI agent to write a support reply, and sends the reply back through WhatsApp | n8n, WhatsApp Business, Groq AI Agent | [23-ai-whatsapp-customer-support-auto-reply-agent.json](23-ai-whatsapp-customer-support-auto-reply-agent.json) |
 | 24 | AI-Powered E-commerce Email Support Automation | Watches unread Gmail messages, classifies each one with AI as an order or support request, and uses an AI support agent with memory, an orders sheet and a refund policy document to reply, mark the email as read and apply a label | n8n, Gmail, Groq AI Agent, Google Sheets, Google Docs | [24-ai-ecommerce-email-support-automation.json](24-ai-ecommerce-email-support-automation.json) |
 | 25 | Autonomous Weekly Team Retrospective & Sentiment Analyzer | Receives weekly team feedback through a secured webhook, scores sentiment, burnout and attrition risk with an AI agent, posts a report to Slack, routes high-risk cases to human approval and logs every run | n8n, Groq (GPT-OSS 120B), Slack, Postgres, Webhook | [25-autonomous-weekly-team-retrospective-sentiment-analyzer.json](25-autonomous-weekly-team-retrospective-sentiment-analyzer.json) |
+### 26 - Self-Learning FAQ Bot with Missing Knowledge Gap Alerts
+![Workflow 26](26-self-learning-faq-bot-missing-knowledge-gap-alerts.png)
 
+**Notes**
+- Token usage is estimated from text length, because the agent doesn't report Groq's real token counts.
+- The approval and expert-answer waits run after the sender has had their 202/200 reply. The approved answer goes to your team in Slack, not back to the sender automatically.
 ## Workflow Screenshots
 
 ### 03 - Task Priority & Deadline Reminder
@@ -96,6 +101,8 @@ Sample n8n workflows by **Faisal Shahzad Naeem**. Each project is a ready-to-imp
 <img width="1280" height="769" alt="Untitled design (21)" src="https://github.com/user-attachments/assets/f969b6a0-b841-4468-ac06-080cfcadda18" />
 ### 25 - Autonomous Weekly Team Retrospective & Sentiment Analyzer
 <img width="1917" height="950" alt="Screenshot 2026-10-18 044931" src="https://github.com/user-attachments/assets/78079d03-6c38-40a6-a9b4-8f92f51aa008" />
+26-self-learning-faq-bot-missing-knowledge-gap-alerts.png
+<img width="1920" height="957" alt="Screenshot 2026-10-18 053636" src="https://github.com/user-attachments/assets/10d39eaf-4453-4960-84de-e37ee3776e71" />
 
 ![AI email classification and auto response workflow](11-ai-email-classification-auto-response.png)
 
