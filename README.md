@@ -30,6 +30,7 @@ Sample n8n workflows by **Faisal Shahzad Naeem**. Each project is a ready-to-imp
 | 22 | AI-Powered Gmail Email Response & Opportunity Tracking Automation Agent | Runs on a schedule, checks Gmail messages against a tracking sheet, uses an AI agent to write a reply, sends it, marks the email as read, applies labels, and logs the email details in a Google Sheets opportunity tracker | n8n, Gmail, OpenRouter AI Agent, Google Sheets | [22-ai-gmail-email-response-opportunity-tracking-agent.json](22-ai-gmail-email-response-opportunity-tracking-agent.json) |
 | 23 | AI-Powered WhatsApp Customer Support & Auto-Reply Agent | Receives incoming WhatsApp messages, passes them to an AI agent to write a support reply, and sends the reply back through WhatsApp | n8n, WhatsApp Business, Groq AI Agent | [23-ai-whatsapp-customer-support-auto-reply-agent.json](23-ai-whatsapp-customer-support-auto-reply-agent.json) |
 | 24 | AI-Powered E-commerce Email Support Automation | Watches unread Gmail messages, classifies each one with AI as an order or support request, and uses an AI support agent with memory, an orders sheet and a refund policy document to reply, mark the email as read and apply a label | n8n, Gmail, Groq AI Agent, Google Sheets, Google Docs | [24-ai-ecommerce-email-support-automation.json](24-ai-ecommerce-email-support-automation.json) |
+| 25 | Autonomous Weekly Team Retrospective & Sentiment Analyzer | Receives weekly team feedback through a secured webhook, scores sentiment, burnout and attrition risk with an AI agent, posts a report to Slack, routes high-risk cases to human approval and logs every run | n8n, Groq (GPT-OSS 120B), Slack, Postgres, Webhook | [25-autonomous-weekly-team-retrospective-sentiment-analyzer.json](25-autonomous-weekly-team-retrospective-sentiment-analyzer.json) |
 
 ## Workflow Screenshots
 
@@ -93,6 +94,8 @@ Sample n8n workflows by **Faisal Shahzad Naeem**. Each project is a ready-to-imp
 <img width="1280" height="769" alt="Untitled design (20)" src="https://github.com/user-attachments/assets/8a0adb63-daf7-416b-9f73-cf1f3f3bcfcf" />
 ### 24 - AI-Powered E-commerce Email Support Automation
 <img width="1280" height="769" alt="Untitled design (21)" src="https://github.com/user-attachments/assets/f969b6a0-b841-4468-ac06-080cfcadda18" />
+### 25 - Autonomous Weekly Team Retrospective & Sentiment Analyzer
+<img width="1917" height="950" alt="Screenshot 2026-10-18 044931" src="https://github.com/user-attachments/assets/78079d03-6c38-40a6-a9b4-8f92f51aa008" />
 
 ![AI email classification and auto response workflow](11-ai-email-classification-auto-response.png)
 
