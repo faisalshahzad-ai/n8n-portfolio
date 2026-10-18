@@ -1,0 +1,1075 @@
+{
+  "name": "Autonomous Weekly Team Retrospective & Sentiment Analyzer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "v1/general-ai-agents/010",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "078602cb-ba40-461b-a031-0c58f52bfce1",
+      "name": "Retro Webhook (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const body = $json.body || {};\nconst errors = [];\nconst isStr = (v) => typeof v === 'string' && v.trim().length > 0;\nif (!isStr(body.team_id)) errors.push('team_id is required (non-empty string)');\nif (!isStr(body.week_ending) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(body.week_ending)) errors.push('week_ending is required (YYYY-MM-DD)');\nif (!Array.isArray(body.responses) || body.responses.length === 0) {\n  errors.push('responses must be a non-empty array');\n} else {\n  body.responses.forEach((r, i) => {\n    if (!r || typeof r !== 'object') { errors.push('responses[' + i + '] must be an object'); return; }\n    if (!isStr(r.member_id)) errors.push('responses[' + i + '].member_id is required');\n    if (![r.went_well, r.didnt_go_well, r.blockers, r.comments].some(isStr)) errors.push('responses[' + i + '] needs at least one free-text field');\n    ['morale', 'workload'].forEach((k) => {\n      if (r[k] !== undefined && (typeof r[k] !== 'number' || r[k] < 1 || r[k] > 5)) errors.push('responses[' + i + '].' + k + ' must be a number 1-5');\n    });\n  });\n}\nreturn {\n  json: {\n    valid: errors.length === 0,\n    errors,\n    team_id: isStr(body.team_id) ? body.team_id.trim() : '',\n    team_name: isStr(body.team_name) ? body.team_name.trim() : '',\n    week_ending: isStr(body.week_ending) ? body.week_ending : '',\n    received_at: Date.now(),\n    payload: {\n      team_id: body.team_id,\n      team_name: body.team_name,\n      sprint_id: body.sprint_id,\n      week_ending: body.week_ending,\n      responses: body.responses,\n      metrics: body.metrics || {},\n    },\n  },\n};"
+      },
+      "id": "1cb621a4-68d0-41e5-9318-afeb0ebe1069",
+      "name": "Validate Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        256,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "valid-check",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "058675e7-3e90-411f-a304-9673b18f47dd",
+      "name": "Is Payload Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"accepted\", execution_id: $execution.id, team_id: $json.team_id, week_ending: $json.week_ending }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "1c7acd39-3d09-4a36-aa75-a53aed9eff3f",
+      "name": "Acknowledge 202 Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        704,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this weekly team retrospective payload and return the structured assessment.\n\nPAYLOAD:\n{{ JSON.stringify($json.payload, null, 2) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the specialized AI Controller for Autonomous Weekly Team Retrospective & Sentiment Analyzer. Your objective is to ingest incoming raw payloads, extract key entities, classify urgency, evaluate risk factors, and output strictly valid JSON conforming to the output schema. Never fabricate identifiers. If critical parameters are missing, output status 'NEEDS_CLARIFICATION'.\n\nAnalysis rules:\n- sentiment_score: -1 (very negative) to 1 (very positive), aggregated across all responses.\n- burnout_risk_score: 0-100. Weigh low morale, high workload, overtime, repeated blockers, cynicism, exhaustion language.\n- attrition_signals: quiet-quitting / disengagement / leaving hints. Use ONLY member_id values present in the payload; otherwise use \"anonymous\".\n- risk_level: low | medium | high | critical. urgency: low | normal | high | immediate.\n- confidence: 0-1, lower it when responses are sparse or ambiguous.\n- If team_id, week_ending or usable responses are missing, set status to NEEDS_CLARIFICATION and list them in missing_parameters.\n- Otherwise set status to OK. Use the memory of previous weeks for this team to describe trend in trend_vs_previous.",
+          "maxIterations": 5,
+          "enableStreaming": false
+        }
+      },
+      "id": "3c87d0af-b671-44bb-9469-c8d2ae957b65",
+      "name": "Retro Sentiment AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1168,
+        80
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "maxTokensToSample": 4096,
+          "temperature": 0.2
+        }
+      },
+      "id": "4cc2c031-a4a2-406b-9aef-c1a3f317e7c8",
+      "name": "Groq GPT-OSS 120B",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ \"retro-live-\" + $(\"Validate Payload\").item.json.team_id }}"
+      },
+      "id": "741a6af9-3dff-4e73-a6b9-1687f7cd51c3",
+      "name": "Team Window Memory (5)",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1232,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"status\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"OK\",\n        \"NEEDS_CLARIFICATION\"\n      ]\n    },\n    \"team_id\": {\n      \"type\": \"string\"\n    },\n    \"week_ending\": {\n      \"type\": \"string\"\n    },\n    \"sentiment_score\": {\n      \"type\": \"number\",\n      \"minimum\": -1,\n      \"maximum\": 1\n    },\n    \"overall_mood\": {\n      \"type\": \"string\"\n    },\n    \"burnout_risk_score\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"risk_level\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"low\",\n        \"medium\",\n        \"high\",\n        \"critical\"\n      ]\n    },\n    \"urgency\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"low\",\n        \"normal\",\n        \"high\",\n        \"immediate\"\n      ]\n    },\n    \"confidence\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"key_themes\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"wins\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"blockers\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"description\": {\n            \"type\": \"string\"\n          },\n          \"raised_by\": {\n            \"type\": \"string\"\n          },\n          \"severity\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"low\",\n              \"medium\",\n              \"high\",\n              \"critical\"\n            ]\n          }\n        },\n        \"required\": [\n          \"description\",\n          \"severity\"\n        ]\n      }\n    },\n    \"attrition_signals\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"member_id\": {\n            \"type\": \"string\"\n          },\n          \"signal\": {\n            \"type\": \"string\"\n          },\n          \"evidence\": {\n            \"type\": \"string\"\n          },\n          \"severity\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"low\",\n              \"medium\",\n              \"high\",\n              \"critical\"\n            ]\n          }\n        },\n        \"required\": [\n          \"signal\",\n          \"severity\"\n        ]\n      }\n    },\n    \"recommended_actions\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"action\": {\n            \"type\": \"string\"\n          },\n          \"owner_role\": {\n            \"type\": \"string\"\n          },\n          \"priority\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"low\",\n              \"medium\",\n              \"high\"\n            ]\n          }\n        },\n        \"required\": [\n          \"action\",\n          \"priority\"\n        ]\n      }\n    },\n    \"trend_vs_previous\": {\n      \"type\": \"string\"\n    },\n    \"executive_summary\": {\n      \"type\": \"string\"\n    },\n    \"missing_parameters\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"status\",\n    \"sentiment_score\",\n    \"burnout_risk_score\",\n    \"risk_level\",\n    \"urgency\",\n    \"confidence\",\n    \"executive_summary\"\n  ]\n}"
+      },
+      "id": "0f3a67d1-cfa3-4fd4-bb3b-b13a4dcf35f0",
+      "name": "Retro JSON Schema Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "route",
+              "name": "route",
+              "type": "string",
+              "value": "={{ (() => { const o = $json.output; if ($input.item.json.error || !o || o.status !== 'OK') return 'error'; const sev = (s) => ['high','critical'].includes(String(s || '').toLowerCase()); const highRisk = sev(o.risk_level) || Number(o.burnout_risk_score) >= 70 || (o.attrition_signals || []).some(a => sev(a.severity)) || Number(o.confidence) < 0.7; return highRisk ? 'review' : 'auto'; })() }}"
+            },
+            {
+              "id": "agent_status",
+              "name": "agent_status",
+              "type": "string",
+              "value": "={{ $input.item.json.error ? 'AI_ERROR' : ($json.output?.status ?? 'AI_ERROR') }}"
+            },
+            {
+              "id": "team_id",
+              "name": "team_id",
+              "type": "string",
+              "value": "={{ $(\"Validate Payload\").item.json.team_id }}"
+            },
+            {
+              "id": "team_name",
+              "name": "team_name",
+              "type": "string",
+              "value": "={{ $(\"Validate Payload\").item.json.team_name }}"
+            },
+            {
+              "id": "week_ending",
+              "name": "week_ending",
+              "type": "string",
+              "value": "={{ $(\"Validate Payload\").item.json.week_ending }}"
+            },
+            {
+              "id": "received_at",
+              "name": "received_at",
+              "type": "number",
+              "value": "={{ $(\"Validate Payload\").item.json.received_at }}"
+            },
+            {
+              "id": "analysis",
+              "name": "analysis",
+              "type": "object",
+              "value": "={{ $json.output ?? {} }}"
+            },
+            {
+              "id": "error_message",
+              "name": "error_message",
+              "type": "string",
+              "value": "={{ $input.item.json.error ? (typeof $input.item.json.error === 'string' ? $input.item.json.error : JSON.stringify($input.item.json.error)) : (($json.output?.missing_parameters || []).join(', ')) }}"
+            },
+            {
+              "id": "token_estimate",
+              "name": "token_estimate",
+              "type": "number",
+              "value": "={{ Math.ceil((JSON.stringify($(\"Validate Payload\").item.json.payload).length + JSON.stringify($json.output ?? {}).length + 2400) / 4) }}"
+            },
+            {
+              "id": "report_text",
+              "name": "report_text",
+              "type": "string",
+              "value": "={{ (() => { const o = $json.output || {}; const v = $(\"Validate Payload\").item.json; const L = []; L.push('*Weekly Retro Pulse: ' + (v.team_name || v.team_id) + ' (week ending ' + v.week_ending + ')*'); L.push('Sentiment: ' + o.sentiment_score + ' | Burnout risk: ' + o.burnout_risk_score + '/100 | Risk: ' + o.risk_level + ' | Urgency: ' + o.urgency + ' | Confidence: ' + o.confidence); L.push(''); L.push(o.executive_summary || ''); if (o.trend_vs_previous) L.push('_Trend: ' + o.trend_vs_previous + '_'); L.push(''); L.push('*Blockers*'); (o.blockers || []).forEach(b => L.push('- ' + b.description + ' [' + b.severity + ']')); L.push('*Burnout / attrition signals*'); (o.attrition_signals || []).forEach(s => L.push('- ' + (s.member_id || 'anonymous') + ': ' + s.signal + ' [' + s.severity + ']')); L.push('*Recommended actions*'); (o.recommended_actions || []).forEach(a => L.push('- ' + a.action + ' (' + (a.owner_role || 'Team lead') + ', ' + a.priority + ')')); return L.join('\\n'); })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1beb2112-351f-4a1f-8f0a-d8813f5dc480",
+      "name": "Compute Risk Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1568,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "auto"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "A - Auto (low risk)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "review"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "B - Human review (high risk)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "error"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "C - Error / clarification"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "2"
+        }
+      },
+      "id": "584f97dc-0b7f-43ed-b705-bd88b1f0bf15",
+      "name": "Route by Risk",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1984,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "list",
+          "cachedResultName": "lead-alerts"
+        },
+        "text": "={{ $(\"Compute Risk Decision\").item.json.report_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a408c56f-c4e8-4157-8f43-52e4b38f0562",
+      "name": "Publish Retro Report",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2656,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $('Compute Risk Decision').item.json;\nconst a = d.analysis || {};\nlet approved = null;\ntry { approved = $('Request Lead Approval').item.json.data.approved === true; } catch (e) { approved = null; }\nlet finalStatus;\nif (d.route === 'auto') finalStatus = 'AUTO_PUBLISHED';\nelse if (d.route === 'review') finalStatus = approved ? 'APPROVED_PUBLISHED' : 'REJECTED_OR_TIMED_OUT';\nelse finalStatus = d.agent_status === 'NEEDS_CLARIFICATION' ? 'NEEDS_CLARIFICATION_INCIDENT' : 'AI_FAILURE_INCIDENT';\nreturn {\n  json: {\n    execution_id: String($execution.id),\n    team_id: d.team_id || '',\n    week_ending: d.week_ending || '',\n    route: d.route,\n    final_status: finalStatus,\n    risk_level: a.risk_level || 'unknown',\n    burnout_risk_score: typeof a.burnout_risk_score === 'number' ? a.burnout_risk_score : null,\n    sentiment_score: typeof a.sentiment_score === 'number' ? a.sentiment_score : null,\n    confidence: typeof a.confidence === 'number' ? a.confidence : null,\n    processing_ms: d.received_at ? Date.now() - d.received_at : null,\n    token_estimate: d.token_estimate || 0,\n    executive_summary: a.executive_summary || d.error_message || '',\n    processed_at: new Date().toISOString(),\n  },\n};"
+      },
+      "id": "904156af-67e7-48b6-b4ee-85f5716168c7",
+      "name": "Prepare Audit Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID",
+          "cachedResultName": "retro_audit_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "execution_id": "={{ $json.execution_id }}",
+            "team_id": "={{ $json.team_id }}",
+            "week_ending": "={{ $json.week_ending }}",
+            "route": "={{ $json.route }}",
+            "final_status": "={{ $json.final_status }}",
+            "risk_level": "={{ $json.risk_level }}",
+            "burnout_risk_score": "={{ $json.burnout_risk_score }}",
+            "sentiment_score": "={{ $json.sentiment_score }}",
+            "confidence": "={{ $json.confidence }}",
+            "processing_ms": "={{ $json.processing_ms }}",
+            "token_estimate": "={{ $json.token_estimate }}",
+            "executive_summary": "={{ $json.executive_summary }}",
+            "processed_at": "={{ $json.processed_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team_id",
+              "displayName": "team_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "week_ending",
+              "displayName": "week_ending",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_status",
+              "displayName": "final_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk_level",
+              "displayName": "risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "burnout_risk_score",
+              "displayName": "burnout_risk_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sentiment_score",
+              "displayName": "sentiment_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_ms",
+              "displayName": "processing_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token_estimate",
+              "displayName": "token_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "executive_summary",
+              "displayName": "executive_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8796e40f-81e9-411e-9e2f-89104572df5b",
+      "name": "Write Audit Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3104,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "list",
+          "cachedResultName": "team-alerts"
+        },
+        "message": "=:rotating_light: *HIGH-RISK retro detected - review before publishing*\n\n{{ $json.report_text }}\n\nApprove to publish this report to the team-leads channel.",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve & publish",
+            "disapproveLabel": "Hold / reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 24
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "173e8811-2559-4f9b-953d-a744251ee1ec",
+      "name": "Request Lead Approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2208,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "approved-check",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0d0af987-1e1d-48d4-ac57-8630f552721e",
+      "name": "Approved by Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "list",
+          "cachedResultName": "lead-alerts"
+        },
+        "text": "={{ $(\"Compute Risk Decision\").item.json.report_text }}\n\n_Reviewed and approved by an agile coach._",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "1b51d557-0f71-400c-b24f-a64e27f0c782",
+      "name": "Publish Approved Report",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2656,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "name",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "retro_incidents"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "incident_id": "={{ \"INC-RETRO-\" + $execution.id }}",
+            "execution_id": "={{ $execution.id }}",
+            "team_id": "={{ $json.team_id }}",
+            "week_ending": "={{ $json.week_ending }}",
+            "incident_type": "={{ $json.agent_status === \"NEEDS_CLARIFICATION\" ? \"NEEDS_CLARIFICATION\" : \"AI_PROVIDER_FAILURE\" }}",
+            "details": "={{ $json.error_message }}",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "incident_id",
+              "displayName": "incident_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team_id",
+              "displayName": "team_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "week_ending",
+              "displayName": "week_ending",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "incident_type",
+              "displayName": "incident_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7812ccc7-b04f-456a-8a9b-2d3555f6aea9",
+      "name": "Log Incident to Fallback DB",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        2432,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "list",
+          "cachedResultName": "team-alerts"
+        },
+        "text": "=:warning: *Retro Analyzer incident INC-RETRO-{{ $execution.id }}*\nType: {{ $(\"Compute Risk Decision\").item.json.agent_status === \"NEEDS_CLARIFICATION\" ? \"Needs clarification (missing parameters)\" : \"AI provider failure / degraded\" }}\nTeam: {{ $(\"Compute Risk Decision\").item.json.team_id }} | Week ending: {{ $(\"Compute Risk Decision\").item.json.week_ending }}\nDetails: {{ $(\"Compute Risk Decision\").item.json.error_message }}\nExecution: {{ $execution.id }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": true
+        }
+      },
+      "id": "b2afef28-161f-47b9-80cf-7c16f03d44e3",
+      "name": "Alert Engineering",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2656,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"rejected\", code: 400, errors: $json.errors }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "4014cc21-3ff6-45cc-8c39-567c9d9e6338",
+      "name": "Reject 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        704,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 1 - Ingestion, Payload Verification & Health Check\nAuthenticated POST webhook (Bearer header auth). Schema validation rejects malformed payloads with HTTP 400; valid payloads get 202 Accepted immediately.",
+        "height": 416,
+        "width": 608,
+        "color": 5
+      },
+      "id": "3b98242e-cd7f-40a3-9de5-6b4e8a8801b3",
+      "name": "Zone 1 (Blue)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 2 - AI Agent Processing, Context Retrieval & Decision Logic\nGPT-OSS 120B via Groq + per-team window memory (5) + strict JSON schema parser. Provider errors are caught and routed to Route C.",
+        "height": 224,
+        "width": 560,
+        "color": 6
+      },
+      "id": "94566056-a9c7-4b83-96be-42256b943d95",
+      "name": "Zone 2 (Purple)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 3 - Downstream Sync, Human-in-the-Loop Gateway & Telemetry\nRoute A auto-publishes, Route B waits for Slack approval, Route C logs an incident to the fallback DB and alerts engineering. Every run is written to the audit log.",
+        "height": 736,
+        "width": 1280,
+        "color": 4
+      },
+      "id": "8c2982b3-50fc-4c68-9684-1dd2b3ef7528",
+      "name": "Zone 3 (Green)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1952,
+        192
+      ]
+    }
+  ],
+  "connections": {
+    "Retro Webhook (POST)": {
+      "main": [
+        [
+          {
+            "node": "Validate Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Payload": {
+      "main": [
+        [
+          {
+            "node": "Is Payload Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Payload Valid?": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge 202 Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge 202 Accepted": {
+      "main": [
+        [
+          {
+            "node": "Retro Sentiment AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retro Sentiment AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Compute Risk Decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compute Risk Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq GPT-OSS 120B": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Retro Sentiment AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Team Window Memory (5)": {
+      "ai_memory": [
+        [
+          {
+            "node": "Retro Sentiment AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retro JSON Schema Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Retro Sentiment AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Risk Decision": {
+      "main": [
+        [
+          {
+            "node": "Route by Risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Risk": {
+      "main": [
+        [
+          {
+            "node": "Publish Retro Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request Lead Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Incident to Fallback DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Retro Report": {
+      "main": [
+        [
+          {
+            "node": "Prepare Audit Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Audit Record": {
+      "main": [
+        [
+          {
+            "node": "Write Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Lead Approval": {
+      "main": [
+        [
+          {
+            "node": "Approved by Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved by Lead?": {
+      "main": [
+        [
+          {
+            "node": "Publish Approved Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Audit Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Approved Report": {
+      "main": [
+        [
+          {
+            "node": "Prepare Audit Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Incident to Fallback DB": {
+      "main": [
+        [
+          {
+            "node": "Alert Engineering",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Engineering": {
+      "main": [
+        [
+          {
+            "node": "Prepare Audit Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [
+    {
+      "id": "dde760a6-6175-43bc-a2da-e13883e4b209",
+      "name": "Verify incoming retro",
+      "nodeIds": [
+        "1cb621a4-68d0-41e5-9318-afeb0ebe1069",
+        "058675e7-3e90-411f-a304-9673b18f47dd",
+        "4014cc21-3ff6-45cc-8c39-567c9d9e6338",
+        "1c7acd39-3d09-4a36-aa75-a53aed9eff3f",
+        "3b98242e-cd7f-40a3-9de5-6b4e8a8801b3"
+      ],
+      "description": "Checks auth and payload shape; bad requests get HTTP 400, valid ones get 202 and move on to analysis"
+    },
+    {
+      "id": "bd01d75d-6e37-4aa1-afbd-9fcf03844883",
+      "name": "Assess team health",
+      "nodeIds": [
+        "3c87d0af-b671-44bb-9469-c8d2ae957b65",
+        "4cc2c031-a4a2-406b-9aef-c1a3f317e7c8",
+        "741a6af9-3dff-4e73-a6b9-1687f7cd51c3",
+        "0f3a67d1-cfa3-4fd4-bb3b-b13a4dcf35f0",
+        "1beb2112-351f-4a1f-8f0a-d8813f5dc480",
+        "94566056-a9c7-4b83-96be-42256b943d95"
+      ],
+      "description": "Scores sentiment, burnout and attrition risk per team with weekly memory, then picks auto, review or incident"
+    },
+    {
+      "id": "cb78c4df-34c3-40bc-bc35-91fdcd0f8790",
+      "name": "Deliver and audit",
+      "nodeIds": [
+        "584f97dc-0b7f-43ed-b705-bd88b1f0bf15",
+        "a408c56f-c4e8-4157-8f43-52e4b38f0562",
+        "173e8811-2559-4f9b-953d-a744251ee1ec",
+        "0d0af987-1e1d-48d4-ac57-8630f552721e",
+        "1b51d557-0f71-400c-b24f-a64e27f0c782",
+        "7812ccc7-b04f-456a-8a9b-2d3555f6aea9",
+        "b2afef28-161f-47b9-80cf-7c16f03d44e3",
+        "904156af-67e7-48b6-b4ee-85f5716168c7",
+        "8796e40f-81e9-411e-9e2f-89104572df5b",
+        "8c2982b3-50fc-4c68-9684-1dd2b3ef7528"
+      ],
+      "description": "Publishes low-risk reports, holds high-risk ones for coach approval, files incidents, and logs every run"
+    }
+  ],
+  "tags": []
+}
