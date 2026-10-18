@@ -32,7 +32,12 @@ Sample n8n workflows by **Faisal Shahzad Naeem**. Each project is a ready-to-imp
 | 24 | AI-Powered E-commerce Email Support Automation | Watches unread Gmail messages, classifies each one with AI as an order or support request, and uses an AI support agent with memory, an orders sheet and a refund policy document to reply, mark the email as read and apply a label | n8n, Gmail, Groq AI Agent, Google Sheets, Google Docs | [24-ai-ecommerce-email-support-automation.json](24-ai-ecommerce-email-support-automation.json) |
 | 25 | Autonomous Weekly Team Retrospective & Sentiment Analyzer | Receives weekly team feedback through a secured webhook, scores sentiment, burnout and attrition risk with an AI agent, posts a report to Slack, routes high-risk cases to human approval and logs every run | n8n, Groq (GPT-OSS 120B), Slack, Postgres, Webhook | [25-autonomous-weekly-team-retrospective-sentiment-analyzer.json](25-autonomous-weekly-team-retrospective-sentiment-analyzer.json) |
 ### 26 - Self-Learning FAQ Bot with Missing Knowledge Gap Alerts
+
 ![Workflow 26](26-self-learning-faq-bot-missing-knowledge-gap-alerts.png)
+
+**Notes**
+- Token usage is estimated from text length, because the agent doesn't report Groq's real token counts.
+- The approval and expert-answer waits run after the sender has had their 202/200 reply. The approved answer goes to your team in Slack, not back to the sender automatically.
 
 **Notes**
 - Token usage is estimated from text length, because the agent doesn't report Groq's real token counts.
