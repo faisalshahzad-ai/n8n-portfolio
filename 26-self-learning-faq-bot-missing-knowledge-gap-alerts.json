@@ -1,0 +1,2254 @@
+{
+  "name": "[PROD] Self-Learning FAQ Bot with Missing Knowledge Gap Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "v1/chatbots-conversational/045",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "fc3b3d3d-4297-4d6c-adbb-d5b8985a301c",
+      "name": "Chat Webhook (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        -112
+      ],
+      "webhookId": "b4b2c6d4-3e64-4078-9ebd-3e1150d233de",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "7rP21GAkMmH9FLcX",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "v1",
+              "name": "action",
+              "type": "string",
+              "value": "={{ String($json.body?.action ?? 'chat').toLowerCase() }}"
+            },
+            {
+              "id": "v2",
+              "name": "message",
+              "type": "string",
+              "value": "={{ String($json.body?.message ?? '').trim() }}"
+            },
+            {
+              "id": "v3",
+              "name": "session_id",
+              "type": "string",
+              "value": "={{ String($json.body?.session_id ?? '').trim() }}"
+            },
+            {
+              "id": "v4",
+              "name": "customer_email",
+              "type": "string",
+              "value": "={{ String($json.body?.customer_email ?? '').trim() }}"
+            },
+            {
+              "id": "v5",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ String($json.body?.customer_name ?? '').trim() }}"
+            },
+            {
+              "id": "v6",
+              "name": "company",
+              "type": "string",
+              "value": "={{ String($json.body?.company ?? '').trim() }}"
+            },
+            {
+              "id": "v7",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ String($json.body?.channel ?? 'web') }}"
+            },
+            {
+              "id": "v8",
+              "name": "received_at_ms",
+              "type": "number",
+              "value": "={{ $now.toMillis() }}"
+            },
+            {
+              "id": "v9",
+              "name": "validation_errors",
+              "type": "array",
+              "value": "={{ (() => { const b = ($json.body && typeof $json.body === 'object') ? $json.body : {}; const e = []; if (typeof b.message !== 'string' || !b.message.trim()) e.push('message is required and must be a non-empty string'); else if (b.message.length > 4000) e.push('message must be 4000 characters or fewer'); if (typeof b.session_id !== 'string' || !b.session_id.trim()) e.push('session_id is required and must be a non-empty string'); if (b.customer_email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(b.customer_email))) e.push('customer_email is not a valid email address'); return e; })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4e25c036-6b51-437f-8ca9-f5e698eeb181",
+      "name": "Validate Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        320,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "health_check",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "47ce59b3-f655-476b-bdd7-1eaf9b6dc350"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "health_check"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.validation_errors.length }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "7a1e1371-b432-4df5-9e94-ebf8eb34568f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "valid"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "malformed"
+        }
+      },
+      "id": "b3c2a885-0566-472a-a615-4c2345a890ae",
+      "name": "Route Request Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', service: 'self-learning-faq-bot', version: 'v1', timestamp: $now.toISO() }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "75389e7f-44a7-477c-a599-fa72dfadf87b",
+      "name": "Respond Health OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        768,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hNGfu61F4EME5VOI",
+          "cachedResultName": "faq_knowledge_base"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "is_active",
+              "condition": "isTrue"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "24b2032e-b597-4f73-9052-3805a83e83bd",
+      "name": "Load FAQ Knowledge",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        768,
+        736
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('Validate Request').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r && r.question);\nconst stop = new Set(['the','and','for','you','your','are','does','what','how','can','with','our','have','has','this','that','from','any','about','there','their','will','would','could','should','please','hello','thanks']);\nconst tokenize = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(w => w.length > 2 && !stop.has(w));\nconst qset = new Set(tokenize(req.message));\nconst scored = rows.map(r => {\n  const terms = new Set(tokenize([r.question, r.keywords, r.category].join(' ')));\n  let hits = 0;\n  qset.forEach(w => {\n    if (terms.has(w)) { hits += 1; return; }\n    for (const t of terms) { if (t.length > 3 && w.length > 3 && (t.startsWith(w) || w.startsWith(t))) { hits += 0.5; break; } }\n  });\n  return Object.assign({}, r, { score: qset.size ? hits / qset.size : 0 });\n}).sort((a, b) => b.score - a.score);\nconst top = scored.filter(r => r.score > 0).slice(0, 3);\nconst LF = String.fromCharCode(10);\nconst faqContext = top.length\n  ? top.map((r, i) => '[' + (i + 1) + '] Q: ' + r.question + LF + 'A: ' + r.answer + LF + '(category: ' + r.category + ', relevance: ' + r.score.toFixed(2) + ')').join(LF + LF)\n  : 'NO_MATCHING_FAQ_FOUND';\nreturn [{ json: Object.assign({}, req, {\n  faq_context: faqContext,\n  faq_matches: top.length,\n  top_score: top.length ? Number(top[0].score.toFixed(2)) : 0,\n  kb_size: rows.length,\n}) }];"
+      },
+      "id": "43cfe129-969c-42a1-b267-7f3f421a109b",
+      "name": "Rank FAQ Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer message:\n{{ $json.message }}\n\nSession ID: {{ $json.session_id }}\nChannel: {{ $json.channel }}\nCustomer name: {{ $json.customer_name || 'unknown' }}\nCustomer email: {{ $json.customer_email || 'unknown' }}\nCompany: {{ $json.company || 'unknown' }}\n\nRetrieved FAQ context ({{ $json.faq_matches }} matches, top relevance {{ $json.top_score }}, knowledge base size {{ $json.kb_size }}):\n{{ $json.faq_context }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the specialized AI Controller for Self-Learning FAQ Bot with Missing Knowledge Gap Alerts. Your objective is to ingest incoming raw payloads, extract key entities, classify urgency, evaluate risk factors, and output strictly valid JSON conforming to the output schema. Never fabricate identifiers. If critical parameters are missing, output status 'NEEDS_CLARIFICATION'.\n\nOperating rules:\n1. Answer ONLY from the \"Retrieved FAQ context\". Never invent prices, policies, features, dates, SLAs or identifiers.\n2. If the FAQ context fully answers the question: status = \"ANSWERED\", write a concise, friendly answer (max 120 words), knowledge_gap.detected = false.\n3. If the FAQ context is \"NO_MATCHING_FAQ_FOUND\" or does not contain the needed facts: status = \"KNOWLEDGE_GAP\", knowledge_gap.detected = true, set knowledge_gap.topic (2-5 words) and knowledge_gap.missing_info (what fact the knowledge base lacks). The answer must be a polite holding reply saying a specialist will follow up - do not guess.\n4. If the message is too vague to act on: status = \"NEEDS_CLARIFICATION\" and put one short clarifying question in answer.\n5. Lead qualification: lead.is_lead = true when the person shows purchase intent (pricing, seats, demo, contract, migration, procurement). lead.score 0-100. lead.deal_value_estimate = estimated annual contract value in USD (0 if unknown). List buying_signals.\n6. urgency: low | medium | high | critical. critical = outage, security incident, legal threat, or explicit hard deadline within 48h.\n7. risk_level = \"high\" and requires_human = true for: legal or compliance threats, security/data breach claims, refund or credit requests, cancellation threats from paying customers, custom contract/discount negotiation, enterprise deals, or anything where a wrong answer could cost money or reputation.\n8. confidence is 0.0-1.0 and reflects how well the FAQ context supports your answer.\n9. Extract entities (customer_name, company, email, team_size, product_interest) only if explicitly stated; otherwise omit them.\nReturn only the structured JSON.",
+          "maxIterations": 5
+        }
+      },
+      "id": "e3e0f5eb-0096-4743-b5ac-e79efcbb39fa",
+      "name": "FAQ & Lead Qualification Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1648,
+        -64
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "maxTokensToSample": 2048,
+          "temperature": 0.2
+        }
+      },
+      "id": "7e45f199-3b80-45b5-9223-1dbc19cf7fce",
+      "name": "Groq Llama 3.3 70B",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        160
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "4KOvTDXpvfUUkDaG",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Rank FAQ Context').item.json.session_id }}"
+      },
+      "id": "d29d42cf-4217-4ee3-88d4-1fbb9b0cd0fc",
+      "name": "Session Memory (5)",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1712,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\":\"object\",\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"ANSWERED\",\"KNOWLEDGE_GAP\",\"NEEDS_CLARIFICATION\"]},\"answer\":{\"type\":\"string\"},\"intent\":{\"type\":\"string\",\"enum\":[\"faq\",\"pricing\",\"sales_inquiry\",\"demo_request\",\"support_issue\",\"billing\",\"complaint\",\"other\"]},\"urgency\":{\"type\":\"string\",\"enum\":[\"low\",\"medium\",\"high\",\"critical\"]},\"risk_level\":{\"type\":\"string\",\"enum\":[\"low\",\"medium\",\"high\"]},\"risk_factors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"confidence\":{\"type\":\"number\"},\"requires_human\":{\"type\":\"boolean\"},\"entities\":{\"type\":\"object\",\"properties\":{\"customer_name\":{\"type\":\"string\"},\"company\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"team_size\":{\"type\":\"string\"},\"product_interest\":{\"type\":\"string\"}}},\"lead\":{\"type\":\"object\",\"properties\":{\"is_lead\":{\"type\":\"boolean\"},\"score\":{\"type\":\"number\"},\"deal_value_estimate\":{\"type\":\"number\"},\"buying_signals\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"is_lead\",\"score\",\"deal_value_estimate\"]},\"knowledge_gap\":{\"type\":\"object\",\"properties\":{\"detected\":{\"type\":\"boolean\"},\"topic\":{\"type\":\"string\"},\"missing_info\":{\"type\":\"string\"}},\"required\":[\"detected\"]}},\"required\":[\"status\",\"answer\",\"intent\",\"urgency\",\"risk_level\",\"confidence\",\"requires_human\",\"lead\",\"knowledge_gap\"]}"
+      },
+      "id": "3b4888c6-9d37-4082-b9be-bd7d66a5b4e7",
+      "name": "Structured Output Schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1840,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'error', code: 400, error: 'Bad Request', details: $json.validation_errors, execution_id: $execution.id }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "6e3890ed-a8a8-4fc0-bfa6-7cdbc449a037",
+      "name": "Reject Malformed (400)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        768,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "HZAcmAYir7VXEeN7",
+          "cachedResultName": "faq_audit_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "execution_id": "={{ $execution.id }}",
+            "session_id": "={{ $('Validate Request').item.json.session_id }}",
+            "route": "rejected",
+            "final_status": "REJECTED_400",
+            "processing_ms": "={{ $now.toMillis() - $('Validate Request').item.json.received_at_ms }}",
+            "token_estimate": 0,
+            "error_message": "={{ $('Validate Request').item.json.validation_errors.join('; ') }}",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_status",
+              "displayName": "final_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk_level",
+              "displayName": "risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_score",
+              "displayName": "lead_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deal_value_estimate",
+              "displayName": "deal_value_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_ms",
+              "displayName": "processing_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token_estimate",
+              "displayName": "token_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4d506e50-a2b9-44a9-874f-4a578e7b2bc4",
+      "name": "Log Rejected Request",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "c2",
+              "name": "session_id",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.session_id }}"
+            },
+            {
+              "id": "c3",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.message }}"
+            },
+            {
+              "id": "c4",
+              "name": "customer_email",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.customer_email }}"
+            },
+            {
+              "id": "c5",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $json.output.entities?.customer_name || $('Rank FAQ Context').item.json.customer_name }}"
+            },
+            {
+              "id": "c6",
+              "name": "company",
+              "type": "string",
+              "value": "={{ $json.output.entities?.company || $('Rank FAQ Context').item.json.company }}"
+            },
+            {
+              "id": "c7",
+              "name": "received_at_ms",
+              "type": "number",
+              "value": "={{ $('Rank FAQ Context').item.json.received_at_ms }}"
+            },
+            {
+              "id": "c8",
+              "name": "status",
+              "type": "string",
+              "value": "={{ $json.output.status }}"
+            },
+            {
+              "id": "c9",
+              "name": "answer",
+              "type": "string",
+              "value": "={{ $json.output.answer }}"
+            },
+            {
+              "id": "c10",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ $json.output.intent }}"
+            },
+            {
+              "id": "c11",
+              "name": "urgency",
+              "type": "string",
+              "value": "={{ $json.output.urgency }}"
+            },
+            {
+              "id": "c12",
+              "name": "risk_level",
+              "type": "string",
+              "value": "={{ $json.output.risk_level }}"
+            },
+            {
+              "id": "c13",
+              "name": "risk_factors",
+              "type": "string",
+              "value": "={{ ($json.output.risk_factors || []).join(', ') }}"
+            },
+            {
+              "id": "c14",
+              "name": "confidence",
+              "type": "number",
+              "value": "={{ Number($json.output.confidence || 0) }}"
+            },
+            {
+              "id": "c15",
+              "name": "is_lead",
+              "type": "boolean",
+              "value": "={{ $json.output.lead?.is_lead === true }}"
+            },
+            {
+              "id": "c16",
+              "name": "lead_score",
+              "type": "number",
+              "value": "={{ Number($json.output.lead?.score || 0) }}"
+            },
+            {
+              "id": "c17",
+              "name": "deal_value_estimate",
+              "type": "number",
+              "value": "={{ Number($json.output.lead?.deal_value_estimate || 0) }}"
+            },
+            {
+              "id": "c18",
+              "name": "buying_signals",
+              "type": "string",
+              "value": "={{ ($json.output.lead?.buying_signals || []).join(', ') }}"
+            },
+            {
+              "id": "c19",
+              "name": "gap_topic",
+              "type": "string",
+              "value": "={{ $json.output.knowledge_gap?.topic || '' }}"
+            },
+            {
+              "id": "c20",
+              "name": "gap_missing_info",
+              "type": "string",
+              "value": "={{ $json.output.knowledge_gap?.missing_info || '' }}"
+            },
+            {
+              "id": "c21",
+              "name": "route",
+              "type": "string",
+              "value": "={{ (() => { const o = $json.output || {}; const DEAL_THRESHOLD = 10000; const CONF_MIN = 0.6; if (o.risk_level === 'high' || o.urgency === 'critical' || o.requires_human === true || Number(o.lead?.deal_value_estimate || 0) >= DEAL_THRESHOLD) return 'approval'; if (o.status === 'KNOWLEDGE_GAP' || o.knowledge_gap?.detected === true || (o.status === 'ANSWERED' && Number(o.confidence || 0) < CONF_MIN)) return 'knowledge_gap'; return 'auto'; })() }}"
+            },
+            {
+              "id": "c22",
+              "name": "error_message",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "c23",
+              "name": "token_estimate",
+              "type": "number",
+              "value": "={{ Math.ceil((2200 + String($('Rank FAQ Context').item.json.faq_context || '').length + String($('Rank FAQ Context').item.json.message || '').length + JSON.stringify($json.output || {}).length) / 4) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c31171e8-94b9-4ffb-b606-b041e39e61e5",
+      "name": "Compute Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2048,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "processing_ms",
+              "type": "number",
+              "value": "={{ $now.toMillis() - Number($json.received_at_ms || $now.toMillis()) }}"
+            },
+            {
+              "id": "f2",
+              "name": "processed_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "id": "f3",
+              "name": "final_status",
+              "type": "string",
+              "value": "={{ $json.route === 'approval' ? 'PENDING_APPROVAL' : $json.route === 'knowledge_gap' ? 'KNOWLEDGE_GAP' : $json.route === 'error' ? 'AI_PROVIDER_ERROR' : ($json.status === 'NEEDS_CLARIFICATION' ? 'NEEDS_CLARIFICATION' : 'AUTO_ANSWERED') }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "aba2b645-543c-4c1b-8f55-ae03e07f32e2",
+      "name": "Finalize Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2272,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i1",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "i2",
+              "name": "session_id",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.session_id }}"
+            },
+            {
+              "id": "i3",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.message }}"
+            },
+            {
+              "id": "i4",
+              "name": "customer_email",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.customer_email }}"
+            },
+            {
+              "id": "i5",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.customer_name }}"
+            },
+            {
+              "id": "i6",
+              "name": "company",
+              "type": "string",
+              "value": "={{ $('Rank FAQ Context').item.json.company }}"
+            },
+            {
+              "id": "i7",
+              "name": "received_at_ms",
+              "type": "number",
+              "value": "={{ $('Rank FAQ Context').item.json.received_at_ms }}"
+            },
+            {
+              "id": "i8",
+              "name": "status",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "id": "i9",
+              "name": "answer",
+              "type": "string",
+              "value": "Sorry, our assistant is temporarily unavailable. A team member has been notified and will follow up shortly."
+            },
+            {
+              "id": "i10",
+              "name": "intent",
+              "type": "string",
+              "value": "unknown"
+            },
+            {
+              "id": "i11",
+              "name": "urgency",
+              "type": "string",
+              "value": "high"
+            },
+            {
+              "id": "i12",
+              "name": "risk_level",
+              "type": "string",
+              "value": "unknown"
+            },
+            {
+              "id": "i13",
+              "name": "confidence",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "i14",
+              "name": "lead_score",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "i15",
+              "name": "deal_value_estimate",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "i16",
+              "name": "route",
+              "type": "string",
+              "value": "error"
+            },
+            {
+              "id": "i17",
+              "name": "incident_id",
+              "type": "string",
+              "value": "={{ 'INC-' + $now.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id }}"
+            },
+            {
+              "id": "i18",
+              "name": "error_message",
+              "type": "string",
+              "value": "={{ (() => { const e = $json['error']; if (!e) return 'Unknown AI agent failure'; if (typeof e === 'object') return String(e.message || JSON.stringify(e)).slice(0, 1000); return String(e).slice(0, 1000); })() }}"
+            },
+            {
+              "id": "i19",
+              "name": "token_estimate",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "57689527-d309-49d1-bb3c-ef9dd86ec5e9",
+      "name": "Build Incident Ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2048,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "HZAcmAYir7VXEeN7",
+          "cachedResultName": "faq_audit_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "execution_id": "={{ $json.execution_id }}",
+            "session_id": "={{ $json.session_id }}",
+            "route": "={{ $json.route }}",
+            "final_status": "={{ $json.final_status }}",
+            "intent": "={{ $json.intent }}",
+            "urgency": "={{ $json.urgency }}",
+            "risk_level": "={{ $json.risk_level }}",
+            "confidence": "={{ $json.confidence }}",
+            "lead_score": "={{ $json.lead_score }}",
+            "deal_value_estimate": "={{ $json.deal_value_estimate }}",
+            "processing_ms": "={{ $json.processing_ms }}",
+            "token_estimate": "={{ $json.token_estimate }}",
+            "error_message": "={{ $json.error_message }}",
+            "processed_at": "={{ $json.processed_at }}"
+          },
+          "schema": [
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_status",
+              "displayName": "final_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk_level",
+              "displayName": "risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_score",
+              "displayName": "lead_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deal_value_estimate",
+              "displayName": "deal_value_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_ms",
+              "displayName": "processing_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token_estimate",
+              "displayName": "token_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b0f55f4f-476a-4f28-8c9e-121f441526f9",
+      "name": "Write Audit Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2496,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Finalize Decision').item.json.route }}",
+                    "rightValue": "approval",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "B: human approval"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Finalize Decision').item.json.route }}",
+                    "rightValue": "knowledge_gap",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "knowledge gap"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Finalize Decision').item.json.route }}",
+                    "rightValue": "error",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "C: error"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "A: auto reply"
+        }
+      },
+      "id": "817d883f-3d0d-4d4e-8b1c-88674e07bc3c",
+      "name": "Route Decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2288,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'PENDING_APPROVAL', session_id: $('Finalize Decision').item.json.session_id, answer: 'Thanks for reaching out! A specialist is reviewing your request and will get back to you shortly.', execution_id: $('Finalize Decision').item.json.execution_id }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "07399d81-f295-4a08-9f24-18b938853b3a",
+      "name": "Respond Pending Review (202)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0C9ZL2PEBX",
+          "mode": "list",
+          "cachedResultName": "active-projects"
+        },
+        "message": "=*High-risk conversation needs approval*\n*Customer:* {{ $('Finalize Decision').item.json.customer_name || 'unknown' }} ({{ $('Finalize Decision').item.json.customer_email || 'no email' }}) - {{ $('Finalize Decision').item.json.company || 'unknown company' }}\n*Intent:* {{ $('Finalize Decision').item.json.intent }} | *Urgency:* {{ $('Finalize Decision').item.json.urgency }} | *Risk:* {{ $('Finalize Decision').item.json.risk_level }}\n*Risk factors:* {{ $('Finalize Decision').item.json.risk_factors || 'n/a' }}\n*Lead score:* {{ $('Finalize Decision').item.json.lead_score }} | *Est. deal value:* ${{ $('Finalize Decision').item.json.deal_value_estimate }}\n*Customer message:* {{ $('Finalize Decision').item.json.message }}\n*Draft reply:* {{ $('Finalize Decision').item.json.answer }}\nExecution: {{ $('Finalize Decision').item.json.execution_id }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve & hand off",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 4
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "2ce8bfa1-87c8-4398-a87c-e7226af26576",
+      "name": "Request Human Approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2736,
+        672
+      ],
+      "webhookId": "88be0c11-d0b1-4a95-a9bf-222e93518053",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Hr3NqqX19zmq0Gn9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ap1",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8bb9e1c0-6ad1-497e-9c1c-838a32cac6be",
+      "name": "Is Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2960,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0C9ZL2PEBX",
+          "mode": "list",
+          "cachedResultName": "active-projects"
+        },
+        "text": "=*Approved handoff* - please reply to the customer\n*Customer:* {{ $('Finalize Decision').item.json.customer_name || 'unknown' }} <{{ $('Finalize Decision').item.json.customer_email || 'no email' }}> - {{ $('Finalize Decision').item.json.company || 'unknown company' }}\n*Lead score:* {{ $('Finalize Decision').item.json.lead_score }} | *Est. deal value:* ${{ $('Finalize Decision').item.json.deal_value_estimate }} | *Signals:* {{ $('Finalize Decision').item.json.buying_signals || 'n/a' }}\n*Message:* {{ $('Finalize Decision').item.json.message }}\n*Approved reply:* {{ $('Finalize Decision').item.json.answer }}\nSession: {{ $('Finalize Decision').item.json.session_id }} | Execution: {{ $('Finalize Decision').item.json.execution_id }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "df7b02ca-6a40-4e77-8a41-046f4dd77646",
+      "name": "Sync Approved Handoff",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3184,
+        592
+      ],
+      "webhookId": "fb6321dd-e5a3-45de-ab8a-0b23a50fe510",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Hr3NqqX19zmq0Gn9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "HZAcmAYir7VXEeN7",
+          "cachedResultName": "faq_audit_log"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "execution_id",
+              "keyValue": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "final_status": "={{ $('Request Human Approval').item.json.data?.approved === true ? 'APPROVED' : 'DECLINED_OR_TIMED_OUT' }}"
+          },
+          "schema": [
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_status",
+              "displayName": "final_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk_level",
+              "displayName": "risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_score",
+              "displayName": "lead_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deal_value_estimate",
+              "displayName": "deal_value_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_ms",
+              "displayName": "processing_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token_estimate",
+              "displayName": "token_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0eb16801-9a0a-4c20-bfc8-61b50cbff1c8",
+      "name": "Record Approval Outcome",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3408,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'KNOWLEDGE_GAP', session_id: $('Finalize Decision').item.json.session_id, answer: $('Finalize Decision').item.json.answer, execution_id: $('Finalize Decision').item.json.execution_id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "2f1c2efc-8477-41ae-b857-451aafe4ecab",
+      "name": "Respond Holding Reply (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "knSjRbUyOcwIrJxN",
+          "cachedResultName": "faq_knowledge_gaps"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "question": "={{ $('Finalize Decision').item.json.message }}",
+            "session_id": "={{ $('Finalize Decision').item.json.session_id }}",
+            "customer_email": "={{ $('Finalize Decision').item.json.customer_email }}",
+            "detected_topic": "={{ $('Finalize Decision').item.json.gap_topic || 'uncategorized' }}",
+            "missing_info": "={{ $('Finalize Decision').item.json.gap_missing_info }}",
+            "confidence": "={{ $('Finalize Decision').item.json.confidence }}",
+            "status": "open",
+            "execution_id": "={{ $('Finalize Decision').item.json.execution_id }}",
+            "detected_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_email",
+              "displayName": "customer_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detected_topic",
+              "displayName": "detected_topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "missing_info",
+              "displayName": "missing_info",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detected_at",
+              "displayName": "detected_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b7258225-9e6e-4b4e-b2ca-921814244f3a",
+      "name": "Log Knowledge Gap",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2736,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0C9ZL2PEBX",
+          "mode": "list",
+          "cachedResultName": "active-projects"
+        },
+        "message": "=*Missing knowledge detected* - the FAQ bot could not answer this question.\n*Topic:* {{ $('Finalize Decision').item.json.gap_topic || 'uncategorized' }}\n*What is missing:* {{ $('Finalize Decision').item.json.gap_missing_info || 'n/a' }}\n*Customer question:* {{ $('Finalize Decision').item.json.message }}\n*Customer:* {{ $('Finalize Decision').item.json.customer_email || 'anonymous' }} | Session {{ $('Finalize Decision').item.json.session_id }}\nClick Respond and write the correct answer - it will be added to the knowledge base automatically.",
+        "responseType": "freeText",
+        "options": {
+          "messageButtonLabel": "Add answer to KB",
+          "responseFormTitle": "Teach the FAQ bot",
+          "responseFormDescription": "Write the answer customers should receive for this question.",
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 24
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "af2f5eec-aa14-4497-9093-86abc988d537",
+      "name": "Knowledge Gap Alert (Ask SME)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2960,
+        912
+      ],
+      "webhookId": "11dec0bf-5f38-4d3a-8eb1-4dd9e22ad78f",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Hr3NqqX19zmq0Gn9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "sm1",
+              "leftValue": "={{ String($json.data?.text || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "610ce235-d702-4ee1-aecf-a0fb05ad08fd",
+      "name": "Has SME Answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3184,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hNGfu61F4EME5VOI",
+          "cachedResultName": "faq_knowledge_base"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "question": "={{ $('Finalize Decision').item.json.message }}",
+            "answer": "={{ String($json.data.text).trim() }}",
+            "category": "={{ $('Finalize Decision').item.json.gap_topic || 'learned' }}",
+            "keywords": "={{ (String($('Finalize Decision').item.json.message) + ' ' + String($('Finalize Decision').item.json.gap_topic || '')).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(w => w.length > 3).slice(0, 15).join(' ') }}",
+            "source": "sme_slack",
+            "is_active": true
+          },
+          "schema": [
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answer",
+              "displayName": "answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keywords",
+              "displayName": "keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_active",
+              "displayName": "is_active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "eb2719d2-9864-4fc2-b899-cf0b1293ad8d",
+      "name": "Add Answer to Knowledge Base",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3408,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "knSjRbUyOcwIrJxN",
+          "cachedResultName": "faq_knowledge_gaps"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "execution_id",
+              "keyValue": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "resolved",
+            "sme_answer": "={{ String($('Knowledge Gap Alert (Ask SME)').item.json.data.text).trim() }}"
+          },
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sme_answer",
+              "displayName": "sme_answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cf428bb2-df6b-4083-b092-034604c8a6a4",
+      "name": "Mark Gap Resolved",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3632,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'AI_PROVIDER_ERROR', session_id: $('Finalize Decision').item.json.session_id, answer: $('Finalize Decision').item.json.answer, incident_id: $('Finalize Decision').item.json.incident_id, execution_id: $('Finalize Decision').item.json.execution_id }) }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "4dd7682b-b6db-4547-a5b4-6ddc7244d94c",
+      "name": "Respond Degraded (503)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO ai_incident_log (incident_id, execution_id, session_id, workflow_name, error_message, customer_message, created_at) VALUES ($1, $2, $3, $4, $5, $6, NOW());",
+        "options": {
+          "queryReplacement": "={{ [ $('Finalize Decision').item.json.incident_id, $('Finalize Decision').item.json.execution_id, $('Finalize Decision').item.json.session_id, $workflow.name, $('Finalize Decision').item.json.error_message, $('Finalize Decision').item.json.message ] }}"
+        }
+      },
+      "id": "20b5030e-fb54-47d0-8ee9-347391b25936",
+      "name": "Log Incident to Fallback DB",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        2736,
+        1104
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "F24RMIIDn9yZNxUG",
+          "name": "Postgres account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0C9ZL2PEBX",
+          "mode": "list",
+          "cachedResultName": "active-projects"
+        },
+        "text": "=*AI provider degraded - FAQ bot incident {{ $('Finalize Decision').item.json.incident_id }}*\n*Error:* {{ $('Finalize Decision').item.json.error_message }}\n*Session:* {{ $('Finalize Decision').item.json.session_id }} | *Execution:* {{ $('Finalize Decision').item.json.execution_id }}\n*Fallback DB write:* {{ $json.error ? 'FAILED - ' + ($json.error.message || $json.error) : 'ok' }}\nCustomer received a 503 holding reply.",
+        "otherOptions": {
+          "includeLinkToWorkflow": true
+        }
+      },
+      "id": "84f03a83-218b-4189-9a78-9a25a3e4062c",
+      "name": "Alert Engineering",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2960,
+        1104
+      ],
+      "webhookId": "b19ea632-a7ee-4c01-b28f-a506072d1410",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Hr3NqqX19zmq0Gn9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $('Finalize Decision').item.json.final_status, session_id: $('Finalize Decision').item.json.session_id, answer: $('Finalize Decision').item.json.answer, intent: $('Finalize Decision').item.json.intent, confidence: $('Finalize Decision').item.json.confidence, execution_id: $('Finalize Decision').item.json.execution_id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "2df9ad85-a3f2-453d-a2c5-bcaa02802a52",
+      "name": "Respond With Answer (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        1296
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## [PROD] Self-Learning FAQ Bot with Missing Knowledge Gap Alerts\n**Zone 1 (Blue)** Ingestion, payload verification & health check\n**Zone 2 (Purple)** AI agent processing, FAQ retrieval & decision logic\n**Zone 3 (Green)** Downstream sync, human-in-the-loop gateway & telemetry\n\nPOST /webhook/v1/chatbots-conversational/045 (Header Auth)\nRoutes: A = auto reply, B = Slack approval (high risk / deal >= $10k), C = AI error -> incident, plus knowledge-gap self-learning loop.",
+        "height": 260,
+        "width": 520,
+        "color": 7
+      },
+      "id": "041b4c49-67f8-436c-8247-eb9357756217",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 1 - Ingestion & Verification\nHeader-auth webhook, schema validation (400 on malformed), health_check action.",
+        "height": 256,
+        "width": 384,
+        "color": 5
+      },
+      "id": "093f317c-edf9-493c-a6fe-b9c69203f50c",
+      "name": "Zone 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        288,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 2 - AI Processing & Decision\nFAQ retrieval from data table, Llama 3.3 70B via Groq, structured JSON, 5-turn memory, routing rules, audit log.",
+        "height": 224,
+        "width": 576,
+        "color": 6
+      },
+      "id": "feb1c7f1-6f4b-44fb-8ee8-b31dd91e909f",
+      "name": "Zone 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Zone 3 - Sync, Approval & Telemetry\nAuto reply, Slack approval gateway, knowledge-gap SME loop that writes back to the KB, incident fallback to Postgres.",
+        "height": 288,
+        "width": 160,
+        "color": 4
+      },
+      "id": "f4afff41-6b5e-4a85-9c69-2a51b40081e6",
+      "name": "Zone 3 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        880
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Webhook (POST)": {
+      "main": [
+        [
+          {
+            "node": "Validate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Request": {
+      "main": [
+        [
+          {
+            "node": "Route Request Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Request Type": {
+      "main": [
+        [
+          {
+            "node": "Respond Health OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load FAQ Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Malformed (400)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load FAQ Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Rank FAQ Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank FAQ Context": {
+      "main": [
+        [
+          {
+            "node": "FAQ & Lead Qualification Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ & Lead Qualification Agent": {
+      "main": [
+        [
+          {
+            "node": "Compute Decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Incident Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Llama 3.3 70B": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "FAQ & Lead Qualification Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Session Memory (5)": {
+      "ai_memory": [
+        [
+          {
+            "node": "FAQ & Lead Qualification Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Schema": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "FAQ & Lead Qualification Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject Malformed (400)": {
+      "main": [
+        [
+          {
+            "node": "Log Rejected Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Decision": {
+      "main": [
+        [
+          {
+            "node": "Finalize Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Decision": {
+      "main": [
+        [
+          {
+            "node": "Write Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Incident Ticket": {
+      "main": [
+        [
+          {
+            "node": "Finalize Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Audit Log": {
+      "main": [
+        [
+          {
+            "node": "Route Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Decision": {
+      "main": [
+        [
+          {
+            "node": "Respond Pending Review (202)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Holding Reply (200)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Degraded (503)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond With Answer (200)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Pending Review (202)": {
+      "main": [
+        [
+          {
+            "node": "Request Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Is Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Approved?": {
+      "main": [
+        [
+          {
+            "node": "Sync Approved Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Approval Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Approved Handoff": {
+      "main": [
+        [
+          {
+            "node": "Record Approval Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Holding Reply (200)": {
+      "main": [
+        [
+          {
+            "node": "Log Knowledge Gap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Knowledge Gap": {
+      "main": [
+        [
+          {
+            "node": "Knowledge Gap Alert (Ask SME)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Gap Alert (Ask SME)": {
+      "main": [
+        [
+          {
+            "node": "Has SME Answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has SME Answer?": {
+      "main": [
+        [
+          {
+            "node": "Add Answer to Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Answer to Knowledge Base": {
+      "main": [
+        [
+          {
+            "node": "Mark Gap Resolved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Degraded (503)": {
+      "main": [
+        [
+          {
+            "node": "Log Incident to Fallback DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Incident to Fallback DB": {
+      "main": [
+        [
+          {
+            "node": "Alert Engineering",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "786c5a17-c575-4fa9-b83f-3dab2de2ff1d",
+  "meta": {
+    "instanceId": "7a99742df6448ea940e71d52f2a498cd20003d9e4eba5669b92c98e73ec4e6e8"
+  },
+  "nodeGroups": [
+    {
+      "id": "e440e75e-e9b7-4117-88f4-83c0fbcf68cf",
+      "name": "Verify incoming request",
+      "nodeIds": [
+        "4e25c036-6b51-437f-8ca9-f5e698eeb181",
+        "b3c2a885-0566-472a-a615-4c2345a890ae",
+        "75389e7f-44a7-477c-a599-fa72dfadf87b",
+        "6e3890ed-a8a8-4fc0-bfa6-7cdbc449a037",
+        "4d506e50-a2b9-44a9-874f-4a578e7b2bc4",
+        "24b2032e-b597-4f73-9052-3805a83e83bd",
+        "093f317c-edf9-493c-a6fe-b9c69203f50c"
+      ],
+      "description": "Zone 1: checks each chat payload, answers health checks, rejects malformed requests with a 400, and loads the FAQ library"
+    },
+    {
+      "id": "77eb95f4-c740-4e94-bed2-eddd9f3bcb53",
+      "name": "Answer and classify",
+      "nodeIds": [
+        "43cfe129-969c-42a1-b267-7f3f421a109b",
+        "e3e0f5eb-0096-4743-b5ac-e79efcbb39fa",
+        "7e45f199-3b80-45b5-9223-1dbc19cf7fce",
+        "d29d42cf-4217-4ee3-88d4-1fbb9b0cd0fc",
+        "3b4888c6-9d37-4082-b9be-bd7d66a5b4e7",
+        "c31171e8-94b9-4ffb-b606-b041e39e61e5",
+        "57689527-d309-49d1-bb3c-ef9dd86ec5e9",
+        "aba2b645-543c-4c1b-8f55-ae03e07f32e2",
+        "b0f55f4f-476a-4f28-8c9e-121f441526f9",
+        "feb1c7f1-6f4b-44fb-8ee8-b31dd91e909f"
+      ],
+      "description": "Zone 2: finds matching FAQs, drafts a grounded reply, scores lead and risk, picks a route, and writes the audit log"
+    },
+    {
+      "id": "59d20388-60c3-4170-873d-108e4cd22e66",
+      "name": "Deliver, escalate and learn",
+      "nodeIds": [
+        "817d883f-3d0d-4d4e-8b1c-88674e07bc3c",
+        "2df9ad85-a3f2-453d-a2c5-bcaa02802a52",
+        "07399d81-f295-4a08-9f24-18b938853b3a",
+        "2ce8bfa1-87c8-4398-a87c-e7226af26576",
+        "8bb9e1c0-6ad1-497e-9c1c-838a32cac6be",
+        "df7b02ca-6a40-4e77-8a41-046f4dd77646",
+        "0eb16801-9a0a-4c20-bfc8-61b50cbff1c8",
+        "2f1c2efc-8477-41ae-b857-451aafe4ecab",
+        "b7258225-9e6e-4b4e-b2ca-921814244f3a",
+        "af2f5eec-aa14-4497-9093-86abc988d537",
+        "610ce235-d702-4ee1-aecf-a0fb05ad08fd",
+        "eb2719d2-9864-4fc2-b899-cf0b1293ad8d",
+        "cf428bb2-df6b-4083-b092-034604c8a6a4",
+        "4dd7682b-b6db-4547-a5b4-6ddc7244d94c",
+        "20b5030e-fb54-47d0-8ee9-347391b25936",
+        "84f03a83-218b-4189-9a78-9a25a3e4062c",
+        "f4afff41-6b5e-4a85-9c69-2a51b40081e6"
+      ],
+      "description": "Zone 3: replies to the customer, gets Slack approval for risky chats, teaches the KB from SME answers, and alerts on outages"
+    }
+  ],
+  "id": "hpVFl3PLbgUCHq98",
+  "tags": []
+}
