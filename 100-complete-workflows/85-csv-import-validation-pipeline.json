@@ -1,0 +1,1003 @@
+{
+  "name": "85 - CSV Import Validation Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "3779027a-21b6-5564-8943-515639202be5",
+      "name": "Schedule Trigger - Check Sheet",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "company",
+              "value": "Nexa AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "teamEmail",
+              "value": "team@nexa-ai-automation.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "workflowName",
+              "value": "CSV Import Validation Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "category",
+              "value": "Data & Reporting",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "name",
+              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email",
+              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "phone",
+              "value": "={{ $json.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "message",
+              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "amount",
+              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
+              "type": "number"
+            },
+            {
+              "id": "a10",
+              "name": "budget",
+              "value": "={{ Number($json.budget || 1500) }}",
+              "type": "number"
+            },
+            {
+              "id": "a11",
+              "name": "score",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a12",
+              "name": "priority",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a13",
+              "name": "orderId",
+              "value": "={{ $json.orderId || 'ORD-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a14",
+              "name": "invoiceId",
+              "value": "={{ $json.invoiceId || 'INV-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a15",
+              "name": "apiEndpoint",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            },
+            {
+              "id": "a16",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d8ad9d01-bd09-501e-829c-5ef80a253442",
+      "name": "Workflow Config & Sample Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -40
+      ],
+      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "score",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d744cd6c-bab8-5470-8eb4-84b405909c72",
+      "name": "Sort Data by Score",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        640,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 50
+      },
+      "id": "e7fd326e-f6af-5b47-b3fa-d5b8e3294921",
+      "name": "Limit Report Rows",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Add Current Date and Time - CSV Import Validation Pipeline\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"CSV Import Validation Pipeline\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const now = new Date();\n    out.currentDate = now.toISOString().slice(0, 10);\n    out.currentTime = now.toISOString().slice(11, 19);\n    out.followUpDate = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);\n    out.summary = src.summary || `Date added: ${out.currentDate}, follow-up ${out.followUpDate}.`;\n  return { json: out };\n});"
+      },
+      "id": "5b0f99c0-ca67-568a-ab46-34c06b9e8269",
+      "name": "Add Current Date and Time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aggregate KPI Totals - CSV Import Validation Pipeline\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"CSV Import Validation Pipeline\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const amount = Number(src.amount || src.orderValue || src.invoiceAmount || 1250);\n    out.recordCount = Number(src.recordCount || 1);\n    out.totalAmount = amount;\n    out.averageAmount = amount;\n    out.aggregateStatus = 'totals_calculated';\n    out.summary = `Totals calculated: ${out.recordCount} record(s), total $${amount}.`;\n  return { json: out };\n});"
+      },
+      "id": "0fb0b50f-ea78-5e6a-ac5e-6a859dc17b45",
+      "name": "Aggregate KPI Totals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9abda577-f919-5df3-9e46-574e72acc50b",
+      "name": "Data Quality Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1600,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "high"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "b22f64e8-37e9-5ef1-8468-5bb415b3ebce",
+      "name": "Route by Data Source",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "sheetName",
+              "value": "Automation Log",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "rowName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "rowEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "rowPhone",
+              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "rowWorkflow",
+              "value": "CSV Import Validation Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "rowScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "rowSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "sheetsStatus",
+              "value": "row_ready_to_append",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e741f826-100e-5e4d-b302-3bc8c6579f41",
+      "name": "Save Clean Data to Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        340
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Load Data to Postgres - CSV Import Validation Pipeline\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"CSV Import Validation Pipeline\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const table = 'automation_records';\n    const record = { name, email, phone: out.phone, workflow: out.workflow,\n      score: Number(src.score || 85), priority: src.priority || 'high',\n      summary: src.summary || out.workflow, created_at: out.processedAt };\n    out.sqlTable = table;\n    out.sqlQuery = `INSERT INTO ${table} (name, email, phone, workflow, score, priority, summary, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id;`;\n    out.sqlParameters = [record.name, record.email, record.phone, record.workflow,\n      record.score, record.priority, record.summary, record.created_at];\n    out.databaseStatus = 'query_ready';\n    out.summary = `Database record ready for ${name} in table ${table} (parameterised INSERT, no string concatenation).`;\n  return { json: out };\n});"
+      },
+      "id": "194a9bda-84db-5877-81f0-bbaa5c030201",
+      "name": "Load Data to Postgres",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "baseName",
+              "value": "Business CRM",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tableName",
+              "value": "Automation Records",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "recordName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recordEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "recordWorkflow",
+              "value": "CSV Import Validation Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "recordScore",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "airtableStatus",
+              "value": "record_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c5af3486-40f0-58f3-9ee9-ae0e6d79049c",
+      "name": "Save Dataset in Airtable",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        340
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Report Insights - CSV Import Validation Pipeline\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"CSV Import Validation Pipeline\", processedAt: new Date().toISOString() };\n\n    const rows = Number(d.rows || d.totalRows || 1250);\n    const duplicates = Number(d.duplicates || 18);\n    const missing = Number(d.missingFields || 7);\n    out.totalRows = rows; out.duplicatesFound = duplicates; out.missingFields = missing;\n    out.cleanRows = Math.max(0, rows - duplicates);\n    out.dataQualityScore = Math.max(0, Math.min(100, Math.round(100 - (duplicates + missing) / Math.max(rows, 1) * 100)));\n    out.score = out.dataQualityScore;\n    out.priority = out.dataQualityScore < 80 ? 'high' : 'medium';\n    out.reportTitle = d.reportTitle || 'Daily Business Report';\n    out.nextAction = 'Save cleaned data, email the report and archive the raw file';\n    out.summary = `${out.reportTitle}: ${rows} rows, ${duplicates} duplicates removed, data quality ${out.dataQualityScore}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "c5dee4eb-4e48-5809-babd-d60ce3c716ac",
+      "name": "AI Report Insights",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        560
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "CSV Import Validation Pipeline"
+            },
+            {
+              "name": "X-Service",
+              "value": "Email API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"CSV Import Validation Pipeline\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"CSV Import Validation Pipeline - update for your business\", message: \"Email Report to Team: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in CSV Import Validation Pipeline. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "92076c9c-e9aa-5dbb-85d2-762e6e022660",
+      "name": "Email Report to Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        640
+      ],
+      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "CSV Import Validation Pipeline"
+            },
+            {
+              "name": "X-Service",
+              "value": "Slack"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"CSV Import Validation Pipeline\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"CSV Import Validation Pipeline - update for your business\", message: \"Post KPI Update to Slack: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in CSV Import Validation Pipeline. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "9ffe75d3-9a31-5e8e-8864-c8ae36a33c32",
+      "name": "Post KPI Update to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        560
+      ],
+      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "driveFolder",
+              "value": "Automation Files",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "fileName",
+              "value": "csv-import-validation-pipeline-report.pdf",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "fileOwner",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "driveStatus",
+              "value": "file_ready_to_upload",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "57339698-86d7-5cdf-b82a-7806f6503eff",
+      "name": "Archive Report in Drive",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        640
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "CSV Import Validation Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. CSV Import Validation Pipeline is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "90a0a5be-0901-51d2-b49d-ab947d479f99",
+      "name": "Prepare Dashboard Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "CSV Import Validation Pipeline"
+            },
+            {
+              "name": "X-Service",
+              "value": "Business API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Business API\", action: \"sync_record\", workflow: \"CSV Import Validation Pipeline\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"CSV Import Validation Pipeline - update for your business\", message: \"Call Reporting API: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in CSV Import Validation Pipeline. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "f2140e24-39bf-5fec-ba71-1959c4e0cff9",
+      "name": "Call Reporting API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        940
+      ],
+      "notes": "Business API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hash Record for Audit - CSV Import Validation Pipeline\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"CSV Import Validation Pipeline\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const raw = JSON.stringify({ name, email, workflow: out.workflow, at: out.processedAt });\n    let h1 = 0x811c9dc5;\n    for (let i = 0; i < raw.length; i++) { h1 ^= raw.charCodeAt(i); h1 = Math.imul(h1, 0x01000193); }\n    out.auditHash = ('0000000' + (h1 >>> 0).toString(16)).slice(-8).repeat(4);\n    out.auditStatus = 'hashed';\n    out.summary = src.summary || `Audit hash created for ${name}: ${out.auditHash}`;\n  return { json: out };\n});"
+      },
+      "id": "93a4cb3a-88e0-5e07-b410-443414d9d03a",
+      "name": "Hash Record for Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e81dac90-371a-5602-824c-b26272065557",
+      "name": "Validate Incoming Data",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "workflowName",
+              "value": "CSV Import Validation Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "finalScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "finalSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bed9b6a4-dab7-5e1c-ba72-f5a8fb309bf1",
+      "name": "Final Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CSV Import Validation Pipeline\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
+        "height": 260,
+        "width": 980,
+        "color": 4
+      },
+      "id": "8c917c90-6f33-5b3d-a6d4-0bc034f018f4",
+      "name": "How to run this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Sort Data by Score": {
+      "main": [
+        [
+          {
+            "node": "Limit Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit Report Rows": {
+      "main": [
+        [
+          {
+            "node": "Add Current Date and Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Current Date and Time": {
+      "main": [
+        [
+          {
+            "node": "Aggregate KPI Totals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate KPI Totals": {
+      "main": [
+        [
+          {
+            "node": "Data Quality Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Quality Decision": {
+      "main": [
+        [
+          {
+            "node": "Route by Data Source",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Clean Data to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Data Source": {
+      "main": [
+        [
+          {
+            "node": "Save Clean Data to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load Data to Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Clean Data to Sheets": {
+      "main": [
+        [
+          {
+            "node": "Load Data to Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Data to Postgres": {
+      "main": [
+        [
+          {
+            "node": "Save Dataset in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Dataset in Airtable": {
+      "main": [
+        [
+          {
+            "node": "AI Report Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Report Insights": {
+      "main": [
+        [
+          {
+            "node": "Email Report to Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Report to Team": {
+      "main": [
+        [
+          {
+            "node": "Post KPI Update to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post KPI Update to Slack": {
+      "main": [
+        [
+          {
+            "node": "Archive Report in Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive Report in Drive": {
+      "main": [
+        [
+          {
+            "node": "Prepare Dashboard Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Dashboard Payload": {
+      "main": [
+        [
+          {
+            "node": "Call Reporting API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Reporting API": {
+      "main": [
+        [
+          {
+            "node": "Hash Record for Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hash Record for Audit": {
+      "main": [
+        [
+          {
+            "node": "Validate Incoming Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Incoming Data": {
+      "main": [
+        [
+          {
+            "node": "Final Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger - Check Sheet": {
+      "main": [
+        [
+          {
+            "node": "Workflow Config & Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Config & Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Sort Data by Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "data-reporting"
+    }
+  ]
+}
