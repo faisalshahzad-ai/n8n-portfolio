@@ -1,0 +1,1198 @@
+{
+  "name": "36 - Influencer Outreach Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "influencer-outreach-tracker",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "58ac1919-d90a-5055-a041-299da63ade74",
+      "name": "Telegram Message Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -40
+      ],
+      "webhookId": "2b9c59a9-ccc3-5950-997a-8ba1247a19e5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "company",
+              "value": "Nexa AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "teamEmail",
+              "value": "team@nexa-ai-automation.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "workflowName",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "category",
+              "value": "Marketing & Social",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "name",
+              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email",
+              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "phone",
+              "value": "={{ $json.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "message",
+              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "amount",
+              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
+              "type": "number"
+            },
+            {
+              "id": "a10",
+              "name": "budget",
+              "value": "={{ Number($json.budget || 1500) }}",
+              "type": "number"
+            },
+            {
+              "id": "a11",
+              "name": "score",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a12",
+              "name": "priority",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a13",
+              "name": "orderId",
+              "value": "={{ $json.orderId || 'ORD-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a14",
+              "name": "invoiceId",
+              "value": "={{ $json.invoiceId || 'INV-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a15",
+              "name": "apiEndpoint",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            },
+            {
+              "id": "a16",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "09e99c12-0161-5f9e-ae40-ec64db5b4256",
+      "name": "Workflow Config & Sample Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -40
+      ],
+      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Influencer Outreach Tracker is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d89031b8-9cfe-5136-970e-6f98851fd4a5",
+      "name": "Collect Campaign Inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Content Generation - Influencer Outreach Tracker\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Influencer Outreach Tracker\", processedAt: new Date().toISOString() };\n\n    const audience = Number(d.audience || d.followers || 5200);\n    const engagementRate = Number(d.engagementRate || 4.8);\n    out.estimatedReach = Math.round(audience * engagementRate / 100);\n    out.score = Math.min(100, Math.round(engagementRate * 12));\n    out.priority = out.score >= 70 ? 'high' : 'medium';\n    out.bestPostTime = '18:30';\n    out.hashtags = '#AIAutomation #n8n #SmallBusiness #Automation #NexaAI';\n    out.caption = `${d.title || 'Automate your business and save hours every week'} - message us to get started. ${out.hashtags}`;\n    out.nextAction = 'Publish at 18:30, reply to first comments within 1 hour';\n    out.summary = `Campaign for ${name}: estimated reach ${out.estimatedReach}, engagement score ${out.score}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "69e36c7e-7df8-588f-a73a-0331ff386c12",
+      "name": "AI Content Generation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -40
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "NexaAIAutomation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "responseFormat": "text"
+          }
+        }
+      },
+      "id": "12df9ea7-d115-5c68-9513-a02c65997e2d",
+      "name": "Research Latest Trends",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "id": "9cd54d8a-41bb-53b9-8cd3-98e50ef5e091",
+      "name": "Process in Safe Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1600,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean Content Data - Influencer Outreach Tracker\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Influencer Outreach Tracker\", processedAt: new Date().toISOString() };\n\n    const audience = Number(d.audience || d.followers || 5200);\n    const engagementRate = Number(d.engagementRate || 4.8);\n    out.estimatedReach = Math.round(audience * engagementRate / 100);\n    out.score = Math.min(100, Math.round(engagementRate * 12));\n    out.priority = out.score >= 70 ? 'high' : 'medium';\n    out.bestPostTime = '18:30';\n    out.hashtags = '#AIAutomation #n8n #SmallBusiness #Automation #NexaAI';\n    out.caption = `${d.title || 'Automate your business and save hours every week'} - message us to get started. ${out.hashtags}`;\n    out.nextAction = 'Publish at 18:30, reply to first comments within 1 hour';\n    out.summary = `Campaign for ${name}: estimated reach ${out.estimatedReach}, engagement score ${out.score}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "271f16a8-cf8b-5854-a7d9-6244e410c9e3",
+      "name": "Clean Content Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge Processed Results - Influencer Outreach Tracker\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Influencer Outreach Tracker\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    out.mergedAt = out.processedAt;\n    out.mergeStatus = 'combined';\n    out.summary = src.summary || `Results combined for ${name} in ${out.workflow}.`;\n  return { json: out };\n});"
+      },
+      "id": "42497db8-75d6-5016-88bd-79770d1d72f1",
+      "name": "Merge Processed Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "364f1974-cc14-5001-915c-4d64aa2e4d62",
+      "name": "Approval Needed Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "high"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "a8ef272f-a2bb-59db-b456-8852cc73611e",
+      "name": "Route by Platform",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        640,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "sheetName",
+              "value": "Automation Log",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "rowName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "rowEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "rowPhone",
+              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "rowWorkflow",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "rowScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "rowSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "sheetsStatus",
+              "value": "row_ready_to_append",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "aefa6422-5a4c-5a2f-874c-58b99f600703",
+      "name": "Save Content Calendar",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        340
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "databaseName",
+              "value": "Business Operations",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "pageTitle",
+              "value": "={{ \"Influencer Outreach Tracker - \" + ($json.name || 'Ahmed Khan') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "pageStatus",
+              "value": "In Progress",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "pageSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "notionStatus",
+              "value": "page_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ad88fc2c-8333-5e39-a7aa-50b00c44f412",
+      "name": "Save Draft in Notion",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        560
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "boardName",
+              "value": "Sales Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "listName",
+              "value": "To Do",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "cardTitle",
+              "value": "={{ \"Influencer Outreach Tracker: follow up \" + ($json.name || 'Ahmed Khan') }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "cardDescription",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "cardDue",
+              "value": "={{ $now.plus({days: 1}).toISODate() }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "cardLabel",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "trelloStatus",
+              "value": "card_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "13fbc7ec-0f45-50dc-ba3d-882deb5cf0ad",
+      "name": "Create Design Task",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        640
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Influencer Outreach Tracker"
+            },
+            {
+              "name": "X-Service",
+              "value": "Email API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"Influencer Outreach Tracker\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Influencer Outreach Tracker - update for your business\", message: \"Send Campaign Email: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Influencer Outreach Tracker. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "44b73027-6975-513b-9c25-bddbeb5fe4fa",
+      "name": "Send Campaign Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        560
+      ],
+      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Influencer Outreach Tracker"
+            },
+            {
+              "name": "X-Service",
+              "value": "Slack"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"Influencer Outreach Tracker\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Influencer Outreach Tracker - update for your business\", message: \"Post Team Update: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Influencer Outreach Tracker. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "c9da85b0-384e-5ec7-9bd9-a337557b62c4",
+      "name": "Post Team Update",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        640
+      ],
+      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Influencer Outreach Tracker"
+            },
+            {
+              "name": "X-Service",
+              "value": "Telegram"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Telegram\", action: \"send_message\", workflow: \"Influencer Outreach Tracker\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Influencer Outreach Tracker - update for your business\", message: \"Send Telegram Broadcast: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Influencer Outreach Tracker. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "6d5baa68-7140-5098-b11e-707e77489387",
+      "name": "Send Telegram Broadcast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        560
+      ],
+      "notes": "Telegram step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Influencer Outreach Tracker"
+            },
+            {
+              "name": "X-Service",
+              "value": "Discord"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Discord\", action: \"post_message\", workflow: \"Influencer Outreach Tracker\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Influencer Outreach Tracker - update for your business\", message: \"Post Discord Announcement: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Influencer Outreach Tracker. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "0bf979a1-010b-5a15-838a-3ab55cb7e7df",
+      "name": "Post Discord Announcement",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        940
+      ],
+      "notes": "Discord step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "88794c9e-c1ab-5c54-a253-8e07b857d634",
+      "name": "Wait for Best Posting Time",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        860
+      ],
+      "notes": "5 seconds so test executions finish quickly. In production set this to the real follow-up delay (for example 2 hours or 1 day)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "baseName",
+              "value": "Business CRM",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tableName",
+              "value": "Automation Records",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "recordName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recordEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "recordWorkflow",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "recordScore",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "airtableStatus",
+              "value": "record_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5ef9639e-bbbf-5f03-8ff4-00d2eac06f6a",
+      "name": "Log Campaign Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        940
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Influencer Outreach Tracker"
+            },
+            {
+              "name": "X-Service",
+              "value": "Business API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Business API\", action: \"sync_record\", workflow: \"Influencer Outreach Tracker\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Influencer Outreach Tracker - update for your business\", message: \"Call Social Media API: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Influencer Outreach Tracker. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "e8e20a9e-7449-528a-a5b1-9eb7fce1a7ca",
+      "name": "Call Social Media API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        860
+      ],
+      "notes": "Business API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Influencer Outreach Tracker is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bbdd5696-ffe4-5842-afc1-46bc35c5e647",
+      "name": "Prepare Post Caption",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "workflowName",
+              "value": "Influencer Outreach Tracker",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "finalScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "finalSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f1bd5aaf-8fb0-5234-bdf9-5a9d342b0044",
+      "name": "Final Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Influencer Outreach Tracker\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
+        "height": 260,
+        "width": 980,
+        "color": 4
+      },
+      "id": "18c45875-5a02-5d5d-b5a5-ba91a5fea55e",
+      "name": "How to run this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Collect Campaign Inputs": {
+      "main": [
+        [
+          {
+            "node": "AI Content Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Generation": {
+      "main": [
+        [
+          {
+            "node": "Research Latest Trends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Latest Trends": {
+      "main": [
+        [
+          {
+            "node": "Process in Safe Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process in Safe Batches": {
+      "main": [
+        [
+          {
+            "node": "Merge Processed Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clean Content Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Content Data": {
+      "main": [
+        [
+          {
+            "node": "Process in Safe Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Processed Results": {
+      "main": [
+        [
+          {
+            "node": "Approval Needed Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Needed Decision": {
+      "main": [
+        [
+          {
+            "node": "Route by Platform",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Content Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Platform": {
+      "main": [
+        [
+          {
+            "node": "Save Content Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Draft in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Content Calendar": {
+      "main": [
+        [
+          {
+            "node": "Save Draft in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Draft in Notion": {
+      "main": [
+        [
+          {
+            "node": "Create Design Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Design Task": {
+      "main": [
+        [
+          {
+            "node": "Send Campaign Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Campaign Email": {
+      "main": [
+        [
+          {
+            "node": "Post Team Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Team Update": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram Broadcast": {
+      "main": [
+        [
+          {
+            "node": "Post Discord Announcement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Discord Announcement": {
+      "main": [
+        [
+          {
+            "node": "Wait for Best Posting Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Best Posting Time": {
+      "main": [
+        [
+          {
+            "node": "Log Campaign Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Campaign Results": {
+      "main": [
+        [
+          {
+            "node": "Call Social Media API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Social Media API": {
+      "main": [
+        [
+          {
+            "node": "Prepare Post Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Post Caption": {
+      "main": [
+        [
+          {
+            "node": "Final Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Message Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Config & Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Config & Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Collect Campaign Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "marketing-social"
+    }
+  ]
+}
