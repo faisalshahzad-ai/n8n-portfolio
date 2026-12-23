@@ -1,0 +1,1102 @@
+{
+  "name": "102 - Master Business Control WhatsApp Telegram",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f1f5310-cc6b-466c-9e55-9a1d55172807",
+      "name": "Manual Test Command",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a82863ac-546f-4650-bfe5-0f02e192b690",
+              "name": "source",
+              "value": "WhatsApp",
+              "type": "string"
+            },
+            {
+              "id": "a9377088-5493-4fc2-8565-9559211b7ea2",
+              "name": "command",
+              "value": "Upwork par n8n job ke liye proposal banao, pehle mujhe dikhao",
+              "type": "string"
+            },
+            {
+              "id": "7e00f321-9b0c-4552-9b70-8fa4f506278a",
+              "name": "approved",
+              "value": "false",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e27f5bed-843a-4038-8d95-81314eb23752",
+      "name": "Sample Faisal Command",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "faisal-whatsapp-command",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c667c4fa-e0d6-4240-827e-f9e311beb3bd",
+      "name": "WhatsApp Command Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "faisal-telegram-command",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "abfae2ed-22a5-4254-ab19-e7922e3068f9",
+      "name": "Telegram Command Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j=$input.first().json;const body=j.body||j;const text=(body.command||body.text||body.message?.text||body.messages?.[0]?.text?.body||'').toString();const source=body.source||(body.message?'Telegram':'WhatsApp');const t=text.toLowerCase();let category='general';let platform='Muse / PC';if(/gmail|email|mail/.test(t)){category='gmail';platform='Gmail'}else if(/upwork|fiverr|guru|peopleperhour|joblead|contra|careerhub|freelancer|proposal|job/.test(t)){category='freelancing';platform='Freelancing Platforms'}else if(/linkedin|facebook|instagram|youtube|social|post|reel/.test(t)){category='social';platform='Social Media'}else if(/shopify|wordpress|squarespace|wix|website|store|ecommerce|e-commerce/.test(t)){category='website';platform='Website / Store'}else if(/n8n|make\\.com|zapier|workflow|automation/.test(t)){category='automation';platform='Automation Tools'}else if(/chatgpt|claude|gemini|ai studio|elevenlabs|figma|canva|graphic|logo|thumbnail|video/.test(t)){category='ai_creation';platform='AI Creation Tools'}else if(/github|code|app|mobile|flutter/.test(t)){category='development';platform='GitHub / Development'}const needsApproval=/proposal|apply|send|reply|publish|post|upload|delete|payment|buy|order|message/.test(t);return [{json:{source,command:text,category,platform,needsApproval,approved:body.approved===true||body.approved==='true',status:needsApproval?'Faisal approval required before external action':'Ready for internal preparation',receivedAt:new Date().toISOString()}}];"
+      },
+      "id": "fc4063e9-5036-4778-ac7b-df6f8f3f9b78",
+      "name": "Understand Faisal Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "gmail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gmail"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "freelancing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "freelancing"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "social",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "social"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "website",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "website"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "automation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "automation"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "ai_creation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ai_creation"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "development",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "development"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "1cf1d83e-1a55-4f67-841d-81558a66eecd",
+      "name": "Route by Work Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e6b98e67-b7e7-43c8-8312-b19cd01530ed",
+              "name": "desk",
+              "value": "Gmail Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "44aa1173-011b-423a-8093-f919368c8385",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "2347c47b-a936-4b0f-81bc-323f4734e8cb",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "6d8d4d1a-9842-4f68-873a-f2c079a06104",
+              "name": "workPlan",
+              "value": "15 Gmail check, categorize, count, read mark, important summary; reply sirf Faisal approval se",
+              "type": "string"
+            },
+            {
+              "id": "cb97ac5d-a710-446e-9828-183526df2484",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "e8d7b8d2-738c-4e85-8e06-894b429dde1f",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7d195e7e-6b4b-4dc4-9fdc-56ba24d44eab",
+      "name": "Gmail Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -900
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f711060-673b-4765-b2f2-f2b11c21c620",
+              "name": "desk",
+              "value": "Freelancing Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "8c490ba6-dd6c-401e-bf5e-e7fde286ae05",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "f4b3c183-ed7e-4606-b85d-dcbb23f96f0b",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "43693ea9-fdb5-453c-8912-83e20d832bb5",
+              "name": "workPlan",
+              "value": "LinkedIn, Fiverr, Upwork, Guru, JobLeads, PeoplePerHour, Contra, CareerHub, Freelancer: jobs, messages, notifications, proposal draft; apply/send approval se",
+              "type": "string"
+            },
+            {
+              "id": "43c0ff6c-5db4-4380-bc8f-f98c70e38bc0",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "2e88da19-71c4-4c24-abee-480eedd9e494",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "79bbccc1-4700-4c08-8f62-0f1051a6bfb6",
+      "name": "Freelancing Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -600
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "393f3998-510d-41cb-a4fd-369bcabc5c58",
+              "name": "desk",
+              "value": "Social Media Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "72e7b5b9-add9-4ebc-b119-b1dee7170669",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "7300b8b5-a5ff-47dc-acd7-d31a246deb72",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "755e590d-7e07-4eb9-aea6-80a5cac40cef",
+              "name": "workPlan",
+              "value": "LinkedIn, Facebook, Instagram, YouTube: post/video plan, caption, hashtags, comments/messages summary; publish approval se",
+              "type": "string"
+            },
+            {
+              "id": "aff49297-edca-4ab2-a6f9-dd8ca353fc6a",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "62e5be35-3f71-4a16-8dce-e60a515d55b1",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "20bc508d-dca9-462f-a103-6cd60cbe0c57",
+      "name": "Social Media Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a485ba8c-6e20-4d06-87e7-a95e8fddc9bd",
+              "name": "desk",
+              "value": "Website Store Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "45d91e80-b8eb-4fd6-94ff-f6307eda82e7",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "99cf2b44-4c09-444a-b428-2a52083e5f43",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "6b7c982d-d6df-4728-bf4b-bf83cc94a86c",
+              "name": "workPlan",
+              "value": "Shopify, WordPress, Squarespace, Wix: store/site pages, products, SEO, images, orders summary; publish/payment approval se",
+              "type": "string"
+            },
+            {
+              "id": "94b7be89-9512-4b7b-a0c3-9cebf7bc155e",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "3fbefd91-83f1-4ffb-a2a2-c2f0987b2193",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d4c924f2-7d86-4629-80fc-f621162a4a60",
+      "name": "Website Store Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1c9b898a-3942-4b01-b225-afd33b7f7990",
+              "name": "desk",
+              "value": "Automation Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "96abaa70-9d8f-49d1-a963-55af07c79f8c",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "fece52b6-7633-49c2-90a2-abbd7a567978",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "0699b5a3-2305-4daa-9c55-cdb5afba4109",
+              "name": "workPlan",
+              "value": "n8n, Make.com, Zapier: workflow banana, test, error fix, GitHub save; live credentials alag connect honge",
+              "type": "string"
+            },
+            {
+              "id": "1c2dbe82-7a0c-4062-ae48-dd6f21e87e89",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "36912514-704e-44de-858c-342472f74460",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3823d862-e59b-4b2a-84ed-cf2eb1e8202f",
+      "name": "Automation Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29efc0da-5336-4510-8649-284d71f4bdf5",
+              "name": "desk",
+              "value": "AI Creation Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "85802850-88f7-4780-8cfb-8de4a8a12742",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "270d8870-53b3-484a-b613-3f59dbeb8c43",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "e71cfbbd-f5a0-4f1c-af67-5baedf7f0491",
+              "name": "workPlan",
+              "value": "ChatGPT/Claude master prompt, Gemini/Google AI Studio creation, ElevenLabs voice, Figma/Canva design; final file gallery/GitHub/platform ke liye tayyar",
+              "type": "string"
+            },
+            {
+              "id": "136c6d62-1740-4967-9ec8-29b87c9dcde7",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "9155e71f-4fd2-41da-a86d-3740f95eb3a1",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b8458eb-0c02-4e45-bf1b-6460f85ebb3f",
+      "name": "AI Creation Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a174ac0-6579-4131-a8ba-b6280d4f69f4",
+              "name": "desk",
+              "value": "Development Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "4e6919ef-19f6-483f-925f-15308cbda627",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "b45cc21b-0e8e-44d1-a6dd-2aba7a26b29f",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "86639718-8ff9-4abc-9da3-93e981b0a3f0",
+              "name": "workPlan",
+              "value": "GitHub, web/mobile app code, portfolio projects, README, screenshots/video proof; push/publish approval se",
+              "type": "string"
+            },
+            {
+              "id": "649c83bb-b8f1-43a4-b40e-51d2ff02496d",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "d81bc4b5-4d10-4171-ba2a-c1d270edcb4e",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "29d03718-a54f-4e2a-b5a1-7586880817e8",
+      "name": "Development Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "084b906a-d7a5-45b1-a795-e1050b151d71",
+              "name": "desk",
+              "value": "General Work Desk",
+              "type": "string"
+            },
+            {
+              "id": "f84552c3-6d8d-4f76-ab54-07c53cded175",
+              "name": "command",
+              "value": "={{ $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "03506753-cf84-49b7-bdad-a2e508549c95",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "cd81b789-2c12-4514-995b-e880687c6b0d",
+              "name": "workPlan",
+              "value": "General kaam ko samajh kar sahi desk par bhejna aur Faisal ko summary dena",
+              "type": "string"
+            },
+            {
+              "id": "cc2336d1-1482-464a-a7ef-9a0c15f0df39",
+              "name": "approval",
+              "value": "={{ $json.needsApproval ? 'Required' : 'Not required for preparation' }}",
+              "type": "string"
+            },
+            {
+              "id": "14b6cda3-d9d4-45cf-852c-c71b46fe605e",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e9811944-545f-43bc-b790-d1de30c211c7",
+      "name": "General Work Desk",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.approval }}",
+              "rightValue": "Required",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d94f8d1f-aa0f-4a8e-9443-eee15c0162e5",
+      "name": "Approval Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1450,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6bda3d13-4310-40d0-9e87-df75d75def8c",
+              "name": "message",
+              "value": "={{ 'Approval chahiye: ' + $json.command }}",
+              "type": "string"
+            },
+            {
+              "id": "8818da16-0825-496c-8dcb-3f091a1f9069",
+              "name": "nextStep",
+              "value": "WhatsApp/Telegram par G ya approved likhen, phir external action hoga",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b0518866-586a-41d8-acd0-f72d6bebd54c",
+      "name": "Wait for Faisal Approval",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1750,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5265fdef-d83f-4432-9d75-2ca9448342d6",
+              "name": "message",
+              "value": "={{ 'Kaam tayyar hai: ' + $json.desk }}",
+              "type": "string"
+            },
+            {
+              "id": "5610c9ec-79a4-42e6-81ca-0402af344677",
+              "name": "nextStep",
+              "value": "Result Faisal ko WhatsApp/Telegram summary mein bhejna",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b492527c-729f-4036-b655-b60d0c8c998c",
+      "name": "Prepare Work and Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1750,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "575e5c9a-5397-4255-83db-1eb28656f5aa",
+              "name": "summary",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "f5982b96-9524-4e74-b898-59a11b1ebb67",
+              "name": "detail",
+              "value": "={{ $json.nextStep }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75765f14-aa46-4b6e-a7bd-e43aee80959c",
+      "name": "Final WhatsApp Telegram Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2050,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "0bee9f88-d582-4115-9578-0a21806a4db0",
+      "name": "Respond to Command Sender",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2350,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "102 MASTER BUSINESS CONTROL\nWhatsApp/Telegram command -> samajh -> sahi work desk -> approval gate -> summary.\nPlatform par asal login/API action ke liye har platform ka official API ya browser connection alag lagana hoga. Proposal, message, publish, payment aur delete Faisal approval ke baghair nahi hoga.",
+        "height": 260,
+        "width": 720,
+        "color": 4
+      },
+      "id": "131320cc-d41a-45a4-98df-40e10c16d65e",
+      "name": "Master Workflow Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -650
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test Command": {
+      "main": [
+        [
+          {
+            "node": "Sample Faisal Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Faisal Command": {
+      "main": [
+        [
+          {
+            "node": "Understand Faisal Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Command Webhook": {
+      "main": [
+        [
+          {
+            "node": "Understand Faisal Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Command Webhook": {
+      "main": [
+        [
+          {
+            "node": "Understand Faisal Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Understand Faisal Command": {
+      "main": [
+        [
+          {
+            "node": "Route by Work Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Work Type": {
+      "main": [
+        [
+          {
+            "node": "Gmail Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Freelancing Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Social Media Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Website Store Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Automation Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Creation Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Development Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "General Work Desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Freelancing Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Media Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Store Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Automation Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Creation Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Development Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "General Work Desk": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "Wait for Faisal Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Work and Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Faisal Approval": {
+      "main": [
+        [
+          {
+            "node": "Final WhatsApp Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Work and Report": {
+      "main": [
+        [
+          {
+            "node": "Final WhatsApp Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final WhatsApp Telegram Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond to Command Sender",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
