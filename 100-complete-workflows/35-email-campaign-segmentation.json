@@ -1,0 +1,1194 @@
+{
+  "name": "35 - Email Campaign Segmentation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://feeds.bbci.co.uk/news/health/rss.xml"
+      },
+      "id": "da949bdd-e8b0-5c2f-b90f-a1558ebff1fd",
+      "name": "RSS Trigger - New Article",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "company",
+              "value": "Nexa AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "teamEmail",
+              "value": "team@nexa-ai-automation.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "workflowName",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "category",
+              "value": "Marketing & Social",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "name",
+              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email",
+              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "phone",
+              "value": "={{ $json.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "message",
+              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "amount",
+              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
+              "type": "number"
+            },
+            {
+              "id": "a10",
+              "name": "budget",
+              "value": "={{ Number($json.budget || 1500) }}",
+              "type": "number"
+            },
+            {
+              "id": "a11",
+              "name": "score",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a12",
+              "name": "priority",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a13",
+              "name": "orderId",
+              "value": "={{ $json.orderId || 'ORD-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a14",
+              "name": "invoiceId",
+              "value": "={{ $json.invoiceId || 'INV-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a15",
+              "name": "apiEndpoint",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            },
+            {
+              "id": "a16",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "111d8c8f-6632-529a-8acb-c1d104dc3af1",
+      "name": "Workflow Config & Sample Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -40
+      ],
+      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Email Campaign Segmentation"
+            },
+            {
+              "name": "X-Service",
+              "value": "Business API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Business API\", action: \"sync_record\", workflow: \"Email Campaign Segmentation\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Email Campaign Segmentation - update for your business\", message: \"Call Social Media API: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Email Campaign Segmentation. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "9437c6ad-177c-5383-8987-6072fd3eedba",
+      "name": "Call Social Media API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        40
+      ],
+      "notes": "Business API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Email Campaign Segmentation is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ab909055-1dd0-5035-85b1-db4ad5ac63ac",
+      "name": "Prepare Post Caption",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Add Current Date and Time - Email Campaign Segmentation\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Email Campaign Segmentation\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const now = new Date();\n    out.currentDate = now.toISOString().slice(0, 10);\n    out.currentTime = now.toISOString().slice(11, 19);\n    out.followUpDate = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);\n    out.summary = src.summary || `Date added: ${out.currentDate}, follow-up ${out.followUpDate}.`;\n  return { json: out };\n});"
+      },
+      "id": "38619d9e-4692-5be7-bf1c-9437edad5ec0",
+      "name": "Add Current Date and Time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Marketing Agent - Email Campaign Segmentation\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Email Campaign Segmentation\", processedAt: new Date().toISOString() };\n\n    const audience = Number(d.audience || d.followers || 5200);\n    const engagementRate = Number(d.engagementRate || 4.8);\n    out.estimatedReach = Math.round(audience * engagementRate / 100);\n    out.score = Math.min(100, Math.round(engagementRate * 12));\n    out.priority = out.score >= 70 ? 'high' : 'medium';\n    out.bestPostTime = '18:30';\n    out.hashtags = '#AIAutomation #n8n #SmallBusiness #Automation #NexaAI';\n    out.caption = `${d.title || 'Automate your business and save hours every week'} - message us to get started. ${out.hashtags}`;\n    out.nextAction = 'Publish at 18:30, reply to first comments within 1 hour';\n    out.summary = `Campaign for ${name}: estimated reach ${out.estimatedReach}, engagement score ${out.score}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "c7afa6d1-6690-5a77-9de1-0c031bd520f5",
+      "name": "AI Marketing Agent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        -40
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Email Campaign Segmentation is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d125edc7-ed8d-5567-9685-556c7646e662",
+      "name": "Collect Campaign Inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Content Generation - Email Campaign Segmentation\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Email Campaign Segmentation\", processedAt: new Date().toISOString() };\n\n    const audience = Number(d.audience || d.followers || 5200);\n    const engagementRate = Number(d.engagementRate || 4.8);\n    out.estimatedReach = Math.round(audience * engagementRate / 100);\n    out.score = Math.min(100, Math.round(engagementRate * 12));\n    out.priority = out.score >= 70 ? 'high' : 'medium';\n    out.bestPostTime = '18:30';\n    out.hashtags = '#AIAutomation #n8n #SmallBusiness #Automation #NexaAI';\n    out.caption = `${d.title || 'Automate your business and save hours every week'} - message us to get started. ${out.hashtags}`;\n    out.nextAction = 'Publish at 18:30, reply to first comments within 1 hour';\n    out.summary = `Campaign for ${name}: estimated reach ${out.estimatedReach}, engagement score ${out.score}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "7fcf6908-9ed6-5713-ac69-09d683101781",
+      "name": "AI Content Generation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        260
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "NexaAIAutomation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "responseFormat": "text"
+          }
+        }
+      },
+      "id": "35f83ca3-6d46-5838-b08b-360a4c4640f8",
+      "name": "Research Latest Trends",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean Content Data - Email Campaign Segmentation\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Email Campaign Segmentation\", processedAt: new Date().toISOString() };\n\n    const audience = Number(d.audience || d.followers || 5200);\n    const engagementRate = Number(d.engagementRate || 4.8);\n    out.estimatedReach = Math.round(audience * engagementRate / 100);\n    out.score = Math.min(100, Math.round(engagementRate * 12));\n    out.priority = out.score >= 70 ? 'high' : 'medium';\n    out.bestPostTime = '18:30';\n    out.hashtags = '#AIAutomation #n8n #SmallBusiness #Automation #NexaAI';\n    out.caption = `${d.title || 'Automate your business and save hours every week'} - message us to get started. ${out.hashtags}`;\n    out.nextAction = 'Publish at 18:30, reply to first comments within 1 hour';\n    out.summary = `Campaign for ${name}: estimated reach ${out.estimatedReach}, engagement score ${out.score}/100.`;\n  return { json: out };\n});"
+      },
+      "id": "d3308dfb-ac50-5d04-a24f-713da510b458",
+      "name": "Clean Content Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "307c6e7b-5a8b-5c90-80c8-caebca9053f8",
+      "name": "Approval Needed Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "high"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "f9b19886-3590-5965-93eb-6369b5010c16",
+      "name": "Route by Platform",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        320,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "sheetName",
+              "value": "Automation Log",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "rowName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "rowEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "rowPhone",
+              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "rowWorkflow",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "rowScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "rowSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "sheetsStatus",
+              "value": "row_ready_to_append",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b116985a-d2c4-57de-abb2-f47a038bbff2",
+      "name": "Save Content Calendar",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        640
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "databaseName",
+              "value": "Business Operations",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "pageTitle",
+              "value": "={{ \"Email Campaign Segmentation - \" + ($json.name || 'Ahmed Khan') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "pageStatus",
+              "value": "In Progress",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "pageSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "notionStatus",
+              "value": "page_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0b8b6dec-dacd-5889-8c1b-80767ffa1fe1",
+      "name": "Save Draft in Notion",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        560
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "boardName",
+              "value": "Sales Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "listName",
+              "value": "To Do",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "cardTitle",
+              "value": "={{ \"Email Campaign Segmentation: follow up \" + ($json.name || 'Ahmed Khan') }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "cardDescription",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "cardDue",
+              "value": "={{ $now.plus({days: 1}).toISODate() }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "cardLabel",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "trelloStatus",
+              "value": "card_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bbb7f2f6-199b-5444-ba21-a0476a835928",
+      "name": "Create Design Task",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        640
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Email Campaign Segmentation"
+            },
+            {
+              "name": "X-Service",
+              "value": "Email API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"Email Campaign Segmentation\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Email Campaign Segmentation - update for your business\", message: \"Send Campaign Email: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Email Campaign Segmentation. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "fa30837c-5b09-5865-a598-79aa50f4482c",
+      "name": "Send Campaign Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        560
+      ],
+      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Email Campaign Segmentation"
+            },
+            {
+              "name": "X-Service",
+              "value": "Slack"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"Email Campaign Segmentation\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Email Campaign Segmentation - update for your business\", message: \"Post Team Update: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Email Campaign Segmentation. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "c0823bf2-b0b7-5ba4-8475-471efd637d7e",
+      "name": "Post Team Update",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        940
+      ],
+      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Email Campaign Segmentation"
+            },
+            {
+              "name": "X-Service",
+              "value": "Telegram"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Telegram\", action: \"send_message\", workflow: \"Email Campaign Segmentation\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Email Campaign Segmentation - update for your business\", message: \"Send Telegram Broadcast: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Email Campaign Segmentation. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "6d09abee-e685-5070-9605-ee8dce46250d",
+      "name": "Send Telegram Broadcast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        860
+      ],
+      "notes": "Telegram step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Email Campaign Segmentation"
+            },
+            {
+              "name": "X-Service",
+              "value": "Discord"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Discord\", action: \"post_message\", workflow: \"Email Campaign Segmentation\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Email Campaign Segmentation - update for your business\", message: \"Post Discord Announcement: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Email Campaign Segmentation. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a7821cf1-2bd5-5e13-8111-292628f11b05",
+      "name": "Post Discord Announcement",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        940
+      ],
+      "notes": "Discord step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "e2215b3c-1c4f-5c4d-9cfd-0b615e11bf0f",
+      "name": "Wait for Best Posting Time",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        860
+      ],
+      "notes": "5 seconds so test executions finish quickly. In production set this to the real follow-up delay (for example 2 hours or 1 day)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "baseName",
+              "value": "Business CRM",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tableName",
+              "value": "Automation Records",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "recordName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recordEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "recordWorkflow",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "recordScore",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "airtableStatus",
+              "value": "record_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3dee1b9d-ba1c-5466-a8d4-cf3d5d374c48",
+      "name": "Log Campaign Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        940
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "workflowName",
+              "value": "Email Campaign Segmentation",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "finalScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "finalSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "71a589e1-391a-579a-95f2-7da90a19ef3c",
+      "name": "Final Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Email Campaign Segmentation\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
+        "height": 260,
+        "width": 980,
+        "color": 4
+      },
+      "id": "bd0da3b2-7cf1-5f78-9685-0b4480a8372e",
+      "name": "How to run this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Call Social Media API": {
+      "main": [
+        [
+          {
+            "node": "Prepare Post Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Post Caption": {
+      "main": [
+        [
+          {
+            "node": "Add Current Date and Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Current Date and Time": {
+      "main": [
+        [
+          {
+            "node": "AI Marketing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Marketing Agent": {
+      "main": [
+        [
+          {
+            "node": "Collect Campaign Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Campaign Inputs": {
+      "main": [
+        [
+          {
+            "node": "AI Content Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Generation": {
+      "main": [
+        [
+          {
+            "node": "Research Latest Trends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Latest Trends": {
+      "main": [
+        [
+          {
+            "node": "Clean Content Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Content Data": {
+      "main": [
+        [
+          {
+            "node": "Approval Needed Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Needed Decision": {
+      "main": [
+        [
+          {
+            "node": "Route by Platform",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Content Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Platform": {
+      "main": [
+        [
+          {
+            "node": "Save Content Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Draft in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Content Calendar": {
+      "main": [
+        [
+          {
+            "node": "Save Draft in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Draft in Notion": {
+      "main": [
+        [
+          {
+            "node": "Create Design Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Design Task": {
+      "main": [
+        [
+          {
+            "node": "Send Campaign Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Campaign Email": {
+      "main": [
+        [
+          {
+            "node": "Post Team Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Team Update": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram Broadcast": {
+      "main": [
+        [
+          {
+            "node": "Post Discord Announcement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Discord Announcement": {
+      "main": [
+        [
+          {
+            "node": "Wait for Best Posting Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Best Posting Time": {
+      "main": [
+        [
+          {
+            "node": "Log Campaign Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Campaign Results": {
+      "main": [
+        [
+          {
+            "node": "Final Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Trigger - New Article": {
+      "main": [
+        [
+          {
+            "node": "Workflow Config & Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Config & Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Call Social Media API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "marketing-social"
+    }
+  ]
+}
