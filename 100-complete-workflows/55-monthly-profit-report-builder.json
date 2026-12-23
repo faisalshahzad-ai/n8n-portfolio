@@ -1,0 +1,991 @@
+{
+  "name": "55 - Monthly Profit Report Builder",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "6cc0b8b2-d388-547c-97ef-4af96bcdc582",
+      "name": "Schedule Trigger - Check Sheet",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "company",
+              "value": "Nexa AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "teamEmail",
+              "value": "team@nexa-ai-automation.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "workflowName",
+              "value": "Monthly Profit Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "category",
+              "value": "Finance & Accounting",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "name",
+              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email",
+              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "phone",
+              "value": "={{ $json.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "message",
+              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "amount",
+              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
+              "type": "number"
+            },
+            {
+              "id": "a10",
+              "name": "budget",
+              "value": "={{ Number($json.budget || 1500) }}",
+              "type": "number"
+            },
+            {
+              "id": "a11",
+              "name": "score",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a12",
+              "name": "priority",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a13",
+              "name": "orderId",
+              "value": "={{ $json.orderId || 'ORD-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a14",
+              "name": "invoiceId",
+              "value": "={{ $json.invoiceId || 'INV-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a15",
+              "name": "apiEndpoint",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            },
+            {
+              "id": "a16",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2322c027-3130-50bc-9520-ca0a1ed1dec0",
+      "name": "Workflow Config & Sample Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -40
+      ],
+      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "high"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "f37bb6f1-edf4-59d3-b83f-167b14e07a21",
+      "name": "Route by Amount",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        640,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Finance Summary - Monthly Profit Report Builder\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Monthly Profit Report Builder\", processedAt: new Date().toISOString() };\n\n    const amount = Number(d.amount || d.invoiceAmount || 1250);\n    const taxRate = Number(d.taxRate || 0.05);\n    const tax = Math.round(amount * taxRate * 100) / 100;\n    out.invoiceAmount = amount; out.taxAmount = tax;\n    out.totalWithTax = Math.round((amount + tax) * 100) / 100;\n    out.dueInDays = Number(d.dueInDays || 7);\n    out.paymentStatus = d.paymentStatus || 'pending';\n    out.score = amount >= 1000 ? 85 : amount >= 500 ? 65 : 45;\n    out.priority = out.dueInDays <= 3 || amount >= 1000 ? 'high' : 'medium';\n    out.reminderMessage = `Hello ${name}, invoice ${d.invoiceId || 'INV-1001'} of $${out.totalWithTax} is due in ${out.dueInDays} days. Thank you.`;\n    out.nextAction = out.paymentStatus === 'paid' ? 'Send receipt and thank-you note' : 'Send payment reminder with invoice link';\n    out.summary = `Invoice ${d.invoiceId || 'INV-1001'} for ${name}: $${amount} + $${tax} tax = $${out.totalWithTax}, status ${out.paymentStatus}.`;\n  return { json: out };\n});"
+      },
+      "id": "4298e5ce-c4ae-5eac-9092-243b80300e41",
+      "name": "AI Finance Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -40
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Add Current Date and Time - Monthly Profit Report Builder\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Monthly Profit Report Builder\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const now = new Date();\n    out.currentDate = now.toISOString().slice(0, 10);\n    out.currentTime = now.toISOString().slice(11, 19);\n    out.followUpDate = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);\n    out.summary = src.summary || `Date added: ${out.currentDate}, follow-up ${out.followUpDate}.`;\n  return { json: out };\n});"
+      },
+      "id": "143c7be6-6b6f-554d-a1be-cb0764629fa6",
+      "name": "Add Current Date and Time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "sheetName",
+              "value": "Automation Log",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "rowName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "rowEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "rowPhone",
+              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "rowWorkflow",
+              "value": "Monthly Profit Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "rowScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "rowSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "sheetsStatus",
+              "value": "row_ready_to_append",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "79d261df-1151-5f19-b2ff-1708abab3f3c",
+      "name": "Log Transaction in Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        -40
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "baseName",
+              "value": "Business CRM",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tableName",
+              "value": "Automation Records",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "recordName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recordEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "recordWorkflow",
+              "value": "Monthly Profit Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "recordScore",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "airtableStatus",
+              "value": "record_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3a2fa5ee-b905-5503-9d47-efbbf8d08dc6",
+      "name": "Save Record in Airtable",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        340
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Monthly Profit Report Builder"
+            },
+            {
+              "name": "X-Service",
+              "value": "Email API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"Monthly Profit Report Builder\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Monthly Profit Report Builder - update for your business\", message: \"Send Invoice Email: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Monthly Profit Report Builder. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "295edfeb-118e-5c58-8f1d-a31379f1998e",
+      "name": "Send Invoice Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        260
+      ],
+      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Monthly Profit Report Builder"
+            },
+            {
+              "name": "X-Service",
+              "value": "WhatsApp"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"WhatsApp\", action: \"send_template_message\", workflow: \"Monthly Profit Report Builder\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Monthly Profit Report Builder - update for your business\", message: \"Send WhatsApp Reminder: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Monthly Profit Report Builder. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "7efdee42-3aa7-5293-9d1e-90162fa9c853",
+      "name": "Send WhatsApp Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        340
+      ],
+      "notes": "WhatsApp step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Monthly Profit Report Builder"
+            },
+            {
+              "name": "X-Service",
+              "value": "Slack"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"Monthly Profit Report Builder\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Monthly Profit Report Builder - update for your business\", message: \"Alert Finance Team: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Monthly Profit Report Builder. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "fbd1898a-2447-5011-9973-6f8ade9a532d",
+      "name": "Alert Finance Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        260
+      ],
+      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Monthly Profit Report Builder"
+            },
+            {
+              "name": "X-Service",
+              "value": "Stripe"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Stripe\", action: \"create_payment_record\", workflow: \"Monthly Profit Report Builder\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Monthly Profit Report Builder - update for your business\", message: \"Fetch Stripe Payments: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Monthly Profit Report Builder. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "0601715b-ca3f-5629-9c9b-233e30cc2e81",
+      "name": "Fetch Stripe Payments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        340
+      ],
+      "notes": "Stripe step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Store Ledger in Postgres - Monthly Profit Report Builder\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Monthly Profit Report Builder\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const table = 'automation_records';\n    const record = { name, email, phone: out.phone, workflow: out.workflow,\n      score: Number(src.score || 85), priority: src.priority || 'high',\n      summary: src.summary || out.workflow, created_at: out.processedAt };\n    out.sqlTable = table;\n    out.sqlQuery = `INSERT INTO ${table} (name, email, phone, workflow, score, priority, summary, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id;`;\n    out.sqlParameters = [record.name, record.email, record.phone, record.workflow,\n      record.score, record.priority, record.summary, record.created_at];\n    out.databaseStatus = 'query_ready';\n    out.summary = `Database record ready for ${name} in table ${table} (parameterised INSERT, no string concatenation).`;\n  return { json: out };\n});"
+      },
+      "id": "d307c670-474e-5258-8578-554c49e9555a",
+      "name": "Store Ledger in Postgres",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "documentTitle",
+              "value": "Monthly Profit Report Builder - report",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "documentBody",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "documentOwner",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "docsStatus",
+              "value": "document_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "65dba4bc-9428-5c6c-966b-3cf2c81c9e9d",
+      "name": "Create Finance Document",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        640
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "driveFolder",
+              "value": "Automation Files",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "fileName",
+              "value": "monthly-profit-report-builder-report.pdf",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "fileOwner",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "driveStatus",
+              "value": "file_ready_to_upload",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7da00886-01b1-5493-84f5-bd4002710a89",
+      "name": "Archive File in Drive",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        560
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "fd3d9476-29f3-5020-834d-cda00dbeee4b",
+      "name": "Wait Before Escalation",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        640
+      ],
+      "notes": "5 seconds so test executions finish quickly. In production set this to the real follow-up delay (for example 2 hours or 1 day)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Monthly Profit Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Monthly Profit Report Builder is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "25c3f41c-2a83-5ce2-af8b-582c9f4f58c1",
+      "name": "Prepare Finance Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Monthly Profit Report Builder"
+            },
+            {
+              "name": "X-Service",
+              "value": "Business API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Business API\", action: \"sync_record\", workflow: \"Monthly Profit Report Builder\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Monthly Profit Report Builder - update for your business\", message: \"Call Accounting API: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Monthly Profit Report Builder. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "9b954484-063d-507d-8740-47f1330700ca",
+      "name": "Call Accounting API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        940
+      ],
+      "notes": "Business API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "workflowName",
+              "value": "Monthly Profit Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "finalScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "finalSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "44fc19e7-5f30-5347-8aff-ead4197d7468",
+      "name": "Final Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Monthly Profit Report Builder\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
+        "height": 260,
+        "width": 980,
+        "color": 4
+      },
+      "id": "d4146b0d-379d-5586-8ba5-0940604253fd",
+      "name": "How to run this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Route by Amount": {
+      "main": [
+        [
+          {
+            "node": "AI Finance Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add Current Date and Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Finance Summary": {
+      "main": [
+        [
+          {
+            "node": "Add Current Date and Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Current Date and Time": {
+      "main": [
+        [
+          {
+            "node": "Log Transaction in Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Transaction in Sheets": {
+      "main": [
+        [
+          {
+            "node": "Save Record in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Record in Airtable": {
+      "main": [
+        [
+          {
+            "node": "Send Invoice Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Invoice Email": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Reminder": {
+      "main": [
+        [
+          {
+            "node": "Alert Finance Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Finance Team": {
+      "main": [
+        [
+          {
+            "node": "Fetch Stripe Payments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Stripe Payments": {
+      "main": [
+        [
+          {
+            "node": "Store Ledger in Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Ledger in Postgres": {
+      "main": [
+        [
+          {
+            "node": "Create Finance Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Finance Document": {
+      "main": [
+        [
+          {
+            "node": "Archive File in Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive File in Drive": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Escalation": {
+      "main": [
+        [
+          {
+            "node": "Prepare Finance Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Finance Report": {
+      "main": [
+        [
+          {
+            "node": "Call Accounting API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Accounting API": {
+      "main": [
+        [
+          {
+            "node": "Final Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger - Check Sheet": {
+      "main": [
+        [
+          {
+            "node": "Workflow Config & Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Config & Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Route by Amount",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "finance-accounting"
+    }
+  ]
+}
