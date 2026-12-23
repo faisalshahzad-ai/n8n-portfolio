@@ -3,246 +3,85 @@
   "nodes": [
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "ai-lead-scoring-and-sales-routing",
-        "responseMode": "responseNode",
-        "options": {}
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
       },
-      "id": "3995fd32-f7af-5b8e-966f-e99a89f0abc9",
+      "id": "afc27592-21d2-4208-8757-c09283548778",
       "name": "Schedule Trigger - Every 15 Minutes",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
       "position": [
         0,
-        -40
-      ],
-      "webhookId": "3fc72860-ab63-554f-8abd-e9e984004a0e"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a1",
-              "name": "company",
-              "value": "Nexa AI Automation",
-              "type": "string"
-            },
-            {
-              "id": "a2",
-              "name": "teamEmail",
-              "value": "team@nexa-ai-automation.com",
-              "type": "string"
-            },
-            {
-              "id": "a3",
-              "name": "workflowName",
-              "value": "AI Lead Scoring and Sales Routing",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "category",
-              "value": "Leads & CRM",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "name",
-              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "email",
-              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
-              "type": "string"
-            },
-            {
-              "id": "a7",
-              "name": "phone",
-              "value": "={{ $json.phone || '+923001234567' }}",
-              "type": "string"
-            },
-            {
-              "id": "a8",
-              "name": "message",
-              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
-              "type": "string"
-            },
-            {
-              "id": "a9",
-              "name": "amount",
-              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
-              "type": "number"
-            },
-            {
-              "id": "a10",
-              "name": "budget",
-              "value": "={{ Number($json.budget || 1500) }}",
-              "type": "number"
-            },
-            {
-              "id": "a11",
-              "name": "score",
-              "value": "={{ Number($json.score || 85) }}",
-              "type": "number"
-            },
-            {
-              "id": "a12",
-              "name": "priority",
-              "value": "={{ $json.priority || 'high' }}",
-              "type": "string"
-            },
-            {
-              "id": "a13",
-              "name": "orderId",
-              "value": "={{ $json.orderId || 'ORD-1001' }}",
-              "type": "string"
-            },
-            {
-              "id": "a14",
-              "name": "invoiceId",
-              "value": "={{ $json.invoiceId || 'INV-1001' }}",
-              "type": "string"
-            },
-            {
-              "id": "a15",
-              "name": "apiEndpoint",
-              "value": "https://httpbin.org/post",
-              "type": "string"
-            },
-            {
-              "id": "a16",
-              "name": "status",
-              "value": "received",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {
-          "includeOtherFields": true
-        }
-      },
-      "id": "1fafebb5-bbf7-505d-926f-a09117f97e93",
-      "name": "Workflow Config & Sample Data",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        320,
-        -40
-      ],
-      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
-    },
-    {
-      "parameters": {
-        "jsCode": "// AI Lead Analysis - AI Lead Scoring and Sales Routing\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString() };\n\n    const budget = Number(d.budget || d.amount || 1500);\n    const hasPhone = Boolean(d.phone); const hasCompany = Boolean(d.company);\n    let score = 40 + (hasPhone ? 15 : 0) + (hasCompany ? 15 : 0)\n      + (budget >= 1000 ? 20 : budget >= 500 ? 10 : 0)\n      + (/urgent|asap|ready|buy/i.test(text) ? 10 : 0);\n    score = Math.min(100, score);\n    out.leadScore = score; out.score = score;\n    out.leadStage = score >= 70 ? 'hot' : score >= 50 ? 'warm' : 'nurture';\n    out.priority = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';\n    out.nextAction = score >= 70 ? 'Call within 15 minutes and send proposal'\n      : score >= 50 ? 'Send WhatsApp follow-up today' : 'Add to nurture campaign';\n    out.summary = `${name} from ${d.company || 'a new company'} scored ${score}/100 (${out.leadStage}). Next: ${out.nextAction}.`;\n  return { json: out };\n});"
-      },
-      "id": "f26575c4-ff5e-5901-a379-e75a5f0bd7c9",
-      "name": "Read 15 Gmail Inboxes",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        640,
-        40
-      ],
-      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
-    },
-    {
-      "parameters": {
-        "jsCode": "// Score Lead Intent - AI Lead Scoring and Sales Routing\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString() };\n\n    const budget = Number(d.budget || d.amount || 1500);\n    const hasPhone = Boolean(d.phone); const hasCompany = Boolean(d.company);\n    let score = 40 + (hasPhone ? 15 : 0) + (hasCompany ? 15 : 0)\n      + (budget >= 1000 ? 20 : budget >= 500 ? 10 : 0)\n      + (/urgent|asap|ready|buy/i.test(text) ? 10 : 0);\n    score = Math.min(100, score);\n    out.leadScore = score; out.score = score;\n    out.leadStage = score >= 70 ? 'hot' : score >= 50 ? 'warm' : 'nurture';\n    out.priority = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';\n    out.nextAction = score >= 70 ? 'Call within 15 minutes and send proposal'\n      : score >= 50 ? 'Send WhatsApp follow-up today' : 'Add to nurture campaign';\n    out.summary = `${name} from ${d.company || 'a new company'} scored ${score}/100 (${out.leadStage}). Next: ${out.nextAction}.`;\n  return { json: out };\n});"
-      },
-      "id": "657f45c5-3c7a-55e0-8421-0214b3823190",
-      "name": "Categorize Job Messages",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        960,
-        -40
+        0
       ]
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true
-          },
-          "conditions": [
-            {
-              "id": "c1",
-              "leftValue": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
-              "rightValue": 70,
-              "operator": {
-                "type": "number",
-                "operation": "gte"
-              }
-            }
-          ],
-          "combinator": "and"
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 50,
+        "simple": false,
+        "filters": {
+          "readStatus": "unread",
+          "labelIds": [
+            "INBOX"
+          ]
         },
         "options": {}
       },
-      "id": "5d5c788b-55bf-5127-ae3e-3fe18eedeb14",
-      "name": "Count Messages by Category",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
+      "id": "b1aec933-275c-45fa-afdf-53aeadc5031a",
+      "name": "Read SG Gmail Unread",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
       "position": [
-        1280,
-        40
+        260,
+        -80
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": null,
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all().map(i=>i.json);\nconst cats={job:0,client:0,platform:0,important:0,other:0};\nconst msgs=items.map(m=>{\n const text=((m.subject||'')+' '+(m.snippet||'')+' '+(m.from||'')).toLowerCase();\n let c='other';\n if(/job|hiring|proposal|interview|upwork|fiverr|freelancer|linkedin|contra|guru|peopleperhour|careerhub|indeed/.test(text))c='job';\n else if(/client|project|order|payment|invoice|meeting|contract/.test(text))c='client';\n else if(/security|verify|verification|account|password|alert|urgent/.test(text))c='important';\n else if(/notification|update|newsletter|digest/.test(text))c='platform';\n cats[c]++;\n return {id:m.id,from:m.from||'',subject:m.subject||'',snippet:m.snippet||'',category:c};\n});\nconst alertText=`Gmail Alert: ${items.length} unread. Job ${cats.job}, Client ${cats.client}, Important ${cats.important}, Platform ${cats.platform}, Other ${cats.other}.`;\nreturn [{json:{account:'sg6616640@gmail.com',totalUnread:items.length,categories:cats,messages:msgs,alertText,whatsappStatus:'WhatsApp API connect hone par ye alert bheja jayega'}}];"
+      },
+      "id": "daa37130-3ebd-4ba0-b755-2879ba53e928",
+      "name": "Categorize and Count Messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        -160
       ]
     },
     {
       "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true
-                },
-                "conditions": [
-                  {
-                    "id": "s1",
-                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
-                    "rightValue": "high",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "high"
-            }
-          ]
-        },
-        "options": {
-          "fallbackOutput": "extra"
-        }
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
       },
-      "id": "a8dd7dfa-b9a2-522b-966c-b76872d27066",
+      "id": "b09e3110-2063-45ba-af23-09fa4f49bfd3",
       "name": "Mark Messages as Read",
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
       "position": [
-        1600,
-        -40
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Save Lead to HubSpot - AI Lead Scoring and Sales Routing\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const properties = { firstname: name.split(' ')[0], lastname: name.split(' ').slice(1).join(' ') || '-',\n      email, phone: out.phone, company: out.company,\n      lifecyclestage: 'lead', hs_lead_status: src.priority === 'high' ? 'OPEN_DEAL' : 'NEW' };\n    out.crmProvider = 'HubSpot';\n    out.crmEndpoint = 'https://api.hubapi.com/crm/v3/objects/contacts';\n    out.crmMethod = 'POST';\n    out.crmPayload = { properties };\n    out.crmStatus = 'payload_ready';\n    out.summary = `HubSpot contact payload ready for ${name} (${email}), lead status ${properties.hs_lead_status}.`;\n  return { json: out };\n});"
-      },
-      "id": "2573ba89-feb1-5aa2-a308-8a3db7d5ecad",
-      "name": "Important Job Decision",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1600,
-        340
-      ]
+        540,
+        80
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": null,
+          "name": "Gmail account"
+        }
+      }
     },
     {
       "parameters": {
@@ -250,803 +89,69 @@
           "assignments": [
             {
               "id": "a1",
-              "name": "sheetName",
-              "value": "Automation Log",
+              "name": "alertText",
+              "value": "={{ $json.alertText }}",
               "type": "string"
             },
             {
               "id": "a2",
-              "name": "rowName",
-              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
-              "type": "string"
-            },
-            {
-              "id": "a3",
-              "name": "rowEmail",
-              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "rowPhone",
-              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "rowWorkflow",
-              "value": "AI Lead Scoring and Sales Routing",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "rowScore",
-              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "name": "totalUnread",
+              "value": "={{ $json.totalUnread }}",
               "type": "number"
             },
             {
-              "id": "a7",
-              "name": "rowSummary",
-              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
-              "type": "string"
-            },
-            {
-              "id": "a8",
-              "name": "sheetsStatus",
-              "value": "row_ready_to_append",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {
-          "includeOtherFields": true
-        }
-      },
-      "id": "34f79156-6958-56d2-99dd-cccf53226c07",
-      "name": "Send WhatsApp Alert",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1280,
-        260
-      ],
-      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://httpbin.org/post",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "name": "X-Workflow",
-              "value": "AI Lead Scoring and Sales Routing"
-            },
-            {
-              "name": "X-Service",
-              "value": "Slack"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"AI Lead Scoring and Sales Routing\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"AI Lead Scoring and Sales Routing - update for your business\", message: \"Alert Sales on Slack: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in AI Lead Scoring and Sales Routing. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
-        "options": {
-          "timeout": 15000
-        }
-      },
-      "id": "3bbb2901-cccd-524b-bf44-32faa94ee7a7",
-      "name": "Wait for Faisal Instruction",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        340
-      ],
-      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://httpbin.org/post",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "name": "X-Workflow",
-              "value": "AI Lead Scoring and Sales Routing"
-            },
-            {
-              "name": "X-Service",
-              "value": "Email API"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"AI Lead Scoring and Sales Routing\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"AI Lead Scoring and Sales Routing - update for your business\", message: \"Send Welcome Email: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in AI Lead Scoring and Sales Routing. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
-        "options": {
-          "timeout": 15000
-        }
-      },
-      "id": "058a41ec-491c-5072-a59b-6b0df406c2cb",
-      "name": "Reply on Gmail",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        640,
-        260
-      ],
-      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://httpbin.org/post",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "name": "X-Workflow",
-              "value": "AI Lead Scoring and Sales Routing"
-            },
-            {
-              "name": "X-Service",
-              "value": "WhatsApp"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ service: \"WhatsApp\", action: \"send_template_message\", workflow: \"AI Lead Scoring and Sales Routing\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"AI Lead Scoring and Sales Routing - update for your business\", message: \"Send WhatsApp Follow Up: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in AI Lead Scoring and Sales Routing. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
-        "options": {
-          "timeout": 15000
-        }
-      },
-      "id": "9c0bd0cc-826a-59f9-873f-4d9d0f590a00",
-      "name": "Prepare Daily Summary",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        320,
-        340
-      ],
-      "notes": "WhatsApp step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a1",
-              "name": "calendarName",
-              "value": "Sales Calendar",
-              "type": "string"
-            },
-            {
-              "id": "a2",
-              "name": "eventTitle",
-              "value": "={{ \"AI Lead Scoring and Sales Routing - meeting with \" + ($json.name || 'Ahmed Khan') }}",
-              "type": "string"
-            },
-            {
               "id": "a3",
-              "name": "eventAttendee",
-              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "eventStart",
-              "value": "={{ $json.appointmentDate || $now.plus({days: 1}).toISODate() }}",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "eventTime",
-              "value": "={{ $json.appointmentTime || '11:00' }}",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "eventDurationMinutes",
-              "value": 30,
-              "type": "number"
-            },
-            {
-              "id": "a7",
-              "name": "calendarStatus",
-              "value": "event_ready_to_create",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {
-          "includeOtherFields": true
-        }
-      },
-      "id": "579cbef9-2f25-5996-8d0f-3c1a2544ba73",
-      "name": "Final Completion Summary",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        320,
-        560
-      ],
-      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
-    },
-    {
-      "parameters": {
-        "amount": 5,
-        "unit": "seconds"
-      },
-      "id": "740d5446-5e23-59d8-8b1f-28c2ee4fab90",
-      "name": "Wait Before Follow Up",
-      "type": "n8n-nodes-base.wait",
-      "typeVersion": 1.1,
-      "position": [
-        640,
-        640
-      ],
-      "notes": "5 seconds so test executions finish quickly. In production set this to the real follow-up delay (for example 2 hours or 1 day)."
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a1",
-              "name": "boardName",
-              "value": "Sales Pipeline",
-              "type": "string"
-            },
-            {
-              "id": "a2",
-              "name": "listName",
-              "value": "To Do",
-              "type": "string"
-            },
-            {
-              "id": "a3",
-              "name": "cardTitle",
-              "value": "={{ \"AI Lead Scoring and Sales Routing: follow up \" + ($json.name || 'Ahmed Khan') }}",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "cardDescription",
-              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "cardDue",
-              "value": "={{ $now.plus({days: 1}).toISODate() }}",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "cardLabel",
-              "value": "={{ $json.priority || 'high' }}",
-              "type": "string"
-            },
-            {
-              "id": "a7",
-              "name": "trelloStatus",
-              "value": "card_ready_to_create",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {
-          "includeOtherFields": true
-        }
-      },
-      "id": "41f2bf4c-2db4-5e9c-8feb-e3b873338d9f",
-      "name": "Create Sales Task",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        960,
-        560
-      ],
-      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://httpbin.org/post",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "name": "X-Workflow",
-              "value": "AI Lead Scoring and Sales Routing"
-            },
-            {
-              "name": "X-Service",
-              "value": "Telegram"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ service: \"Telegram\", action: \"send_message\", workflow: \"AI Lead Scoring and Sales Routing\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"AI Lead Scoring and Sales Routing - update for your business\", message: \"Notify Team on Telegram: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in AI Lead Scoring and Sales Routing. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
-        "options": {
-          "timeout": 15000
-        }
-      },
-      "id": "2c7dfd57-3888-52ca-87ea-7db731fd6846",
-      "name": "Notify Team on Telegram",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1280,
-        640
-      ],
-      "notes": "Telegram step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
-    },
-    {
-      "parameters": {
-        "jsCode": "// Store Lead in Postgres - AI Lead Scoring and Sales Routing\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const table = 'automation_records';\n    const record = { name, email, phone: out.phone, workflow: out.workflow,\n      score: Number(src.score || 85), priority: src.priority || 'high',\n      summary: src.summary || out.workflow, created_at: out.processedAt };\n    out.sqlTable = table;\n    out.sqlQuery = `INSERT INTO ${table} (name, email, phone, workflow, score, priority, summary, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id;`;\n    out.sqlParameters = [record.name, record.email, record.phone, record.workflow,\n      record.score, record.priority, record.summary, record.created_at];\n    out.databaseStatus = 'query_ready';\n    out.summary = `Database record ready for ${name} in table ${table} (parameterised INSERT, no string concatenation).`;\n  return { json: out };\n});"
-      },
-      "id": "5243bba2-e42e-523f-ab3c-e90972cd1aee",
-      "name": "Store Lead in Postgres",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1600,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a1",
               "name": "status",
-              "value": "processed",
-              "type": "string"
-            },
-            {
-              "id": "a2",
-              "name": "source",
-              "value": "AI Lead Scoring and Sales Routing",
-              "type": "string"
-            },
-            {
-              "id": "a3",
-              "name": "customerName",
-              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "customerEmail",
-              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "preparedMessage",
-              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. AI Lead Scoring and Sales Routing is in progress and our team will update you shortly.' }}",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "summary",
-              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "value": "={{ $json.whatsappStatus }}",
               "type": "string"
             }
           ]
         },
-        "options": {
-          "includeOtherFields": true
-        }
+        "options": {}
       },
-      "id": "a797c59a-8477-5a3c-825c-c5f60d0efb3b",
-      "name": "Prepare Lead Summary",
+      "id": "6d47a8a9-152e-4ab8-9574-3f918242d7f0",
+      "name": "Prepare WhatsApp Alert",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1600,
-        940
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true
-          },
-          "conditions": [
-            {
-              "id": "f1",
-              "leftValue": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "31ff33b7-efa4-5700-a7cb-e27389e0e972",
-      "name": "Validate Contact Details",
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.2,
-      "position": [
-        1280,
-        860
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Clean and Enrich Lead - AI Lead Scoring and Sales Routing\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString() };\n\n    const budget = Number(d.budget || d.amount || 1500);\n    const hasPhone = Boolean(d.phone); const hasCompany = Boolean(d.company);\n    let score = 40 + (hasPhone ? 15 : 0) + (hasCompany ? 15 : 0)\n      + (budget >= 1000 ? 20 : budget >= 500 ? 10 : 0)\n      + (/urgent|asap|ready|buy/i.test(text) ? 10 : 0);\n    score = Math.min(100, score);\n    out.leadScore = score; out.score = score;\n    out.leadStage = score >= 70 ? 'hot' : score >= 50 ? 'warm' : 'nurture';\n    out.priority = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';\n    out.nextAction = score >= 70 ? 'Call within 15 minutes and send proposal'\n      : score >= 50 ? 'Send WhatsApp follow-up today' : 'Add to nurture campaign';\n    out.summary = `${name} from ${d.company || 'a new company'} scored ${score}/100 (${out.leadStage}). Next: ${out.nextAction}.`;\n  return { json: out };\n});"
-      },
-      "id": "3cee431d-d72a-588e-9db3-2bad507bf11e",
-      "name": "Clean and Enrich Lead",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        960,
-        940
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "removeDuplicateInputItems",
-        "compare": "selectedFields",
-        "fieldsToCompare": "email",
-        "options": {}
-      },
-      "id": "9485825a-072d-51ff-b639-a6a487859c87",
-      "name": "Remove Duplicate Leads",
-      "type": "n8n-nodes-base.removeDuplicates",
-      "typeVersion": 2,
-      "position": [
-        640,
-        860
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// AI Lead Analysis 2 - AI Lead Scoring and Sales Routing\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString() };\n\n    const budget = Number(d.budget || d.amount || 1500);\n    const hasPhone = Boolean(d.phone); const hasCompany = Boolean(d.company);\n    let score = 40 + (hasPhone ? 15 : 0) + (hasCompany ? 15 : 0)\n      + (budget >= 1000 ? 20 : budget >= 500 ? 10 : 0)\n      + (/urgent|asap|ready|buy/i.test(text) ? 10 : 0);\n    score = Math.min(100, score);\n    out.leadScore = score; out.score = score;\n    out.leadStage = score >= 70 ? 'hot' : score >= 50 ? 'warm' : 'nurture';\n    out.priority = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';\n    out.nextAction = score >= 70 ? 'Call within 15 minutes and send proposal'\n      : score >= 50 ? 'Send WhatsApp follow-up today' : 'Add to nurture campaign';\n    out.summary = `${name} from ${d.company || 'a new company'} scored ${score}/100 (${out.leadStage}). Next: ${out.nextAction}.`;\n  return { json: out };\n});"
-      },
-      "id": "7e2a12e3-fb00-5b65-8ca9-6e09dcfa0b38",
-      "name": "AI Lead Analysis 2",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        320,
-        940
-      ],
-      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
-    },
-    {
-      "parameters": {
-        "jsCode": "// Score Lead Intent 2 - AI Lead Scoring and Sales Routing\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"AI Lead Scoring and Sales Routing\", processedAt: new Date().toISOString() };\n\n    const budget = Number(d.budget || d.amount || 1500);\n    const hasPhone = Boolean(d.phone); const hasCompany = Boolean(d.company);\n    let score = 40 + (hasPhone ? 15 : 0) + (hasCompany ? 15 : 0)\n      + (budget >= 1000 ? 20 : budget >= 500 ? 10 : 0)\n      + (/urgent|asap|ready|buy/i.test(text) ? 10 : 0);\n    score = Math.min(100, score);\n    out.leadScore = score; out.score = score;\n    out.leadStage = score >= 70 ? 'hot' : score >= 50 ? 'warm' : 'nurture';\n    out.priority = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';\n    out.nextAction = score >= 70 ? 'Call within 15 minutes and send proposal'\n      : score >= 50 ? 'Send WhatsApp follow-up today' : 'Add to nurture campaign';\n    out.summary = `${name} from ${d.company || 'a new company'} scored ${score}/100 (${out.leadStage}). Next: ${out.nextAction}.`;\n  return { json: out };\n});"
-      },
-      "id": "4b184263-b323-5417-ab9b-b4bbe1cdc972",
-      "name": "Score Lead Intent 2",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        320,
-        1160
-      ]
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ success: true, workflow: \"AI Lead Scoring and Sales Routing\", message: 'Thank you, your request has been received. Our team will contact you shortly.', summary: $json.summary || 'Processed successfully' }) }}",
-        "options": {
-          "responseCode": 200
-        }
-      },
-      "id": "cfaaa589-b514-5ea2-aa04-052031479563",
-      "name": "Respond Success to Customer",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.4,
-      "position": [
-        640,
-        1240
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## AI Lead Scoring and Sales Routing\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
-        "height": 260,
-        "width": 980,
-        "color": 4
-      },
-      "id": "1b5d3ce7-2851-5464-a42e-2ca16a784544",
-      "name": "How to run this workflow",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        0,
-        -380
+        820,
+        -160
       ]
     }
   ],
-  "pinData": {},
   "connections": {
-    "AI Lead Analysis": {
+    "Schedule Trigger - Every 15 Minutes": {
       "main": [
         [
           {
-            "node": "Score Lead Intent",
+            "node": "Read SG Gmail Unread",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Score Lead Intent": {
+    "Read SG Gmail Unread": {
       "main": [
         [
           {
-            "node": "Hot Lead Decision",
+            "node": "Categorize and Count Messages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mark Messages as Read",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Hot Lead Decision": {
+    "Categorize and Count Messages": {
       "main": [
         [
           {
-            "node": "Route by Lead Priority",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Save Lead to HubSpot",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Route by Lead Priority": {
-      "main": [
-        [
-          {
-            "node": "Save Lead to HubSpot",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Log Lead in Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Save Lead to HubSpot": {
-      "main": [
-        [
-          {
-            "node": "Log Lead in Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Log Lead in Google Sheets": {
-      "main": [
-        [
-          {
-            "node": "Alert Sales on Slack",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Alert Sales on Slack": {
-      "main": [
-        [
-          {
-            "node": "Send Welcome Email",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send Welcome Email": {
-      "main": [
-        [
-          {
-            "node": "Send WhatsApp Follow Up",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send WhatsApp Follow Up": {
-      "main": [
-        [
-          {
-            "node": "Book Discovery Call",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Book Discovery Call": {
-      "main": [
-        [
-          {
-            "node": "Wait Before Follow Up",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Wait Before Follow Up": {
-      "main": [
-        [
-          {
-            "node": "Create Sales Task",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create Sales Task": {
-      "main": [
-        [
-          {
-            "node": "Notify Team on Telegram",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notify Team on Telegram": {
-      "main": [
-        [
-          {
-            "node": "Store Lead in Postgres",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Store Lead in Postgres": {
-      "main": [
-        [
-          {
-            "node": "Prepare Lead Summary",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Lead Summary": {
-      "main": [
-        [
-          {
-            "node": "Validate Contact Details",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Validate Contact Details": {
-      "main": [
-        [
-          {
-            "node": "Clean and Enrich Lead",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Clean and Enrich Lead": {
-      "main": [
-        [
-          {
-            "node": "Remove Duplicate Leads",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Remove Duplicate Leads": {
-      "main": [
-        [
-          {
-            "node": "AI Lead Analysis 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Lead Analysis 2": {
-      "main": [
-        [
-          {
-            "node": "Score Lead Intent 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Score Lead Intent 2": {
-      "main": [
-        [
-          {
-            "node": "Respond Success to Customer",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Webhook Trigger - New Request": {
-      "main": [
-        [
-          {
-            "node": "Workflow Config & Sample Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Workflow Config & Sample Data": {
-      "main": [
-        [
-          {
-            "node": "AI Lead Analysis",
+            "node": "Prepare WhatsApp Alert",
             "type": "main",
             "index": 0
           }
@@ -1054,18 +159,8 @@
       ]
     }
   },
-  "active": false,
   "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true
+    "executionOrder": "v1"
   },
-  "meta": {
-    "whatsapp": "03091520784",
-    "check_every_minutes": 15
-  },
-  "tags": [
-    {
-      "name": "leads-crm"
-    }
-  ]
+  "pinData": {}
 }
