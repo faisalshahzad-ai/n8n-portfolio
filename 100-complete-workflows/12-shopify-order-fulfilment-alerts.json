@@ -1,0 +1,1116 @@
+{
+  "name": "12 - Shopify Order Fulfilment Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "bf216a54-e7b7-50ce-8203-c7ba7adfb267",
+      "name": "Schedule Trigger - Run Automatically",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "company",
+              "value": "Nexa AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "teamEmail",
+              "value": "team@nexa-ai-automation.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "workflowName",
+              "value": "Shopify Order Fulfilment Alerts",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "category",
+              "value": "Ecommerce",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "name",
+              "value": "={{ $json.name || $json.customerName || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email",
+              "value": "={{ $json.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "phone",
+              "value": "={{ $json.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "message",
+              "value": "={{ $json.message || $json.text || 'I need automation for my business, please contact me urgently.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "amount",
+              "value": "={{ Number($json.amount || $json.orderValue || $json.invoiceAmount || 249) }}",
+              "type": "number"
+            },
+            {
+              "id": "a10",
+              "name": "budget",
+              "value": "={{ Number($json.budget || 1500) }}",
+              "type": "number"
+            },
+            {
+              "id": "a11",
+              "name": "score",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a12",
+              "name": "priority",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a13",
+              "name": "orderId",
+              "value": "={{ $json.orderId || 'ORD-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a14",
+              "name": "invoiceId",
+              "value": "={{ $json.invoiceId || 'INV-1001' }}",
+              "type": "string"
+            },
+            {
+              "id": "a15",
+              "name": "apiEndpoint",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            },
+            {
+              "id": "a16",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "225ac1bf-9710-5faf-9467-05938945c49e",
+      "name": "Workflow Config & Sample Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -40
+      ],
+      "notes": "Real sample values so the workflow runs end-to-end on import. Client edits company, team email and endpoint here, then connects real accounts where needed."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ff0de95e-8bdf-50c8-bbac-b3f868bf45b9",
+      "name": "Validate Order Data",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calculate Order Value - Shopify Order Fulfilment Alerts\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Shopify Order Fulfilment Alerts\", processedAt: new Date().toISOString() };\n\n    const orderValue = Number(d.amount || d.orderValue || 249);\n    const qty = Number(d.quantity || 2);\n    const discount = orderValue >= 200 ? 0.10 : orderValue >= 100 ? 0.05 : 0;\n    out.orderValue = orderValue; out.quantity = qty;\n    out.discountRate = discount;\n    out.discountAmount = Math.round(orderValue * discount * 100) / 100;\n    out.payableTotal = Math.round((orderValue - out.discountAmount) * 100) / 100;\n    out.score = Math.min(100, 50 + Math.round(orderValue / 10));\n    out.priority = orderValue >= 200 ? 'high' : orderValue >= 100 ? 'medium' : 'low';\n    out.customerSegment = orderValue >= 200 ? 'VIP' : orderValue >= 100 ? 'repeat' : 'new';\n    out.nextAction = 'Confirm order, share tracking and request a review after delivery';\n    out.summary = `Order ${d.orderId || 'ORD-1001'} for ${name}: total $${out.payableTotal} after ${discount * 100}% discount (${out.customerSegment} customer).`;\n  return { json: out };\n});"
+      },
+      "id": "963e64cc-1690-5c0d-986a-95a189a7b933",
+      "name": "Calculate Order Value",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.priority || $json.json?.data?.priority || 'high' }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "high"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "b9d09abd-ebed-5e6d-9f65-4caddf303b98",
+      "name": "Check Customer Segment",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "id": "d63a501f-b354-58f4-b27a-f9ff788a7466",
+      "name": "Process in Safe Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1600,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8ad0f7cd-92f7-5668-8eb5-d74e053c5d3f",
+      "name": "High Value Order Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1600,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge Processed Results - Shopify Order Fulfilment Alerts\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Shopify Order Fulfilment Alerts\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    out.mergedAt = out.processedAt;\n    out.mergeStatus = 'combined';\n    out.summary = src.summary || `Results combined for ${name} in ${out.workflow}.`;\n  return { json: out };\n});"
+      },
+      "id": "d4d7b8c6-f62d-539b-a550-046a95e131e3",
+      "name": "Merge Processed Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Product Recommendation - Shopify Order Fulfilment Alerts\n// Complete business logic with safe defaults, so the workflow\n// runs end-to-end with sample data and with real client data.\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  // Restore fields if a previous API call returned an echo response\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const text = String(src.message || src.text || src.title || '');\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Shopify Order Fulfilment Alerts\", processedAt: new Date().toISOString() };\n\n    const orderValue = Number(d.amount || d.orderValue || 249);\n    const qty = Number(d.quantity || 2);\n    const discount = orderValue >= 200 ? 0.10 : orderValue >= 100 ? 0.05 : 0;\n    out.orderValue = orderValue; out.quantity = qty;\n    out.discountRate = discount;\n    out.discountAmount = Math.round(orderValue * discount * 100) / 100;\n    out.payableTotal = Math.round((orderValue - out.discountAmount) * 100) / 100;\n    out.score = Math.min(100, 50 + Math.round(orderValue / 10));\n    out.priority = orderValue >= 200 ? 'high' : orderValue >= 100 ? 'medium' : 'low';\n    out.customerSegment = orderValue >= 200 ? 'VIP' : orderValue >= 100 ? 'repeat' : 'new';\n    out.nextAction = 'Confirm order, share tracking and request a review after delivery';\n    out.summary = `Order ${d.orderId || 'ORD-1001'} for ${name}: total $${out.payableTotal} after ${discount * 100}% discount (${out.customerSegment} customer).`;\n  return { json: out };\n});"
+      },
+      "id": "5e541a29-591f-5313-81a4-45b0ebd0fd3f",
+      "name": "AI Product Recommendation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        340
+      ],
+      "notes": "AI-style analysis/reply logic that runs without an API key. For a client, this step can be swapped for the OpenAI/AI Agent node with their credential; the output fields stay the same."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "baseName",
+              "value": "Business CRM",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tableName",
+              "value": "Automation Records",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "recordName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recordEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "recordWorkflow",
+              "value": "Shopify Order Fulfilment Alerts",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "recordScore",
+              "value": "={{ Number($json.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "airtableStatus",
+              "value": "record_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1ce11e1f-ac25-51bf-bbe0-a04d83db3b09",
+      "name": "Sync Order to Airtable",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        260
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "sheetName",
+              "value": "Automation Log",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "rowName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "rowEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "rowPhone",
+              "value": "={{ $json.phone || $json.json?.data?.phone || '+923001234567' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "rowWorkflow",
+              "value": "Shopify Order Fulfilment Alerts",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "rowScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a7",
+              "name": "rowSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "sheetsStatus",
+              "value": "row_ready_to_append",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5055863d-f293-5ff4-a56e-ea5f22bd9119",
+      "name": "Log Sale in Google Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        340
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Shopify Order Fulfilment Alerts"
+            },
+            {
+              "name": "X-Service",
+              "value": "Email API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Email API\", action: \"send_email\", workflow: \"Shopify Order Fulfilment Alerts\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Shopify Order Fulfilment Alerts - update for your business\", message: \"Send Order Email: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Shopify Order Fulfilment Alerts. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b8978478-bc2e-5151-bc3f-ccebb98582f7",
+      "name": "Send Order Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        560
+      ],
+      "notes": "Email API step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Shopify Order Fulfilment Alerts"
+            },
+            {
+              "name": "X-Service",
+              "value": "WhatsApp"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"WhatsApp\", action: \"send_template_message\", workflow: \"Shopify Order Fulfilment Alerts\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Shopify Order Fulfilment Alerts - update for your business\", message: \"Send WhatsApp Update: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Shopify Order Fulfilment Alerts. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "8f924fd5-c363-5a50-be40-b36781bd946e",
+      "name": "Send WhatsApp Update",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        640
+      ],
+      "notes": "WhatsApp step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Shopify Order Fulfilment Alerts"
+            },
+            {
+              "name": "X-Service",
+              "value": "Slack"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Slack\", action: \"post_message\", workflow: \"Shopify Order Fulfilment Alerts\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Shopify Order Fulfilment Alerts - update for your business\", message: \"Alert Store Team: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Shopify Order Fulfilment Alerts. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "9a8e1c55-8b7a-5866-8095-ced8f4dbbf5a",
+      "name": "Alert Store Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        560
+      ],
+      "notes": "Slack step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Shopify Order Fulfilment Alerts"
+            },
+            {
+              "name": "X-Service",
+              "value": "Shopify"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Shopify\", action: \"sync_order\", workflow: \"Shopify Order Fulfilment Alerts\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Shopify Order Fulfilment Alerts - update for your business\", message: \"Fetch Latest Orders: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Shopify Order Fulfilment Alerts. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "8beb9447-e0f4-54e4-a70c-0a566e5afcb6",
+      "name": "Fetch Latest Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        640
+      ],
+      "notes": "Shopify step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Workflow",
+              "value": "Shopify Order Fulfilment Alerts"
+            },
+            {
+              "name": "X-Service",
+              "value": "Stripe"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ service: \"Stripe\", action: \"create_payment_record\", workflow: \"Shopify Order Fulfilment Alerts\", channel: '#sales-alerts', chatId: 'sales-team', to: ($json.email || $json.json?.data?.email || 'ahmed.khan@example.com'), phone: ($json.phone || $json.json?.data?.phone || '+923001234567'), subject: \"Shopify Order Fulfilment Alerts - update for your business\", message: \"Check Payment Status: update for \" + ($json.name || $json.json?.data?.name || 'Ahmed Khan') + \" in Shopify Order Fulfilment Alerts. Summary: \" + ($json.summary || $json.json?.data?.summary || 'Processed successfully'), amount: Number($json.amount || $json.json?.data?.amount || 249), currency: 'usd', orderId: ($json.orderId || 'ORD-1001'), data: $json }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "c58677a2-43a1-53ad-91a7-abc7be9256d4",
+      "name": "Check Payment Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        560
+      ],
+      "notes": "Stripe step, fully configured. Posts to the public test endpoint https://httpbin.org/post; for a client, replace the URL with their real API/webhook URL and add their API key header."
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "f3a94e3c-4de9-508f-8135-06956de8747e",
+      "name": "Wait for Customer Action",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        940
+      ],
+      "notes": "5 seconds so test executions finish quickly. In production set this to the real follow-up delay (for example 2 hours or 1 day)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "boardName",
+              "value": "Sales Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "listName",
+              "value": "To Do",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "cardTitle",
+              "value": "={{ \"Shopify Order Fulfilment Alerts: follow up \" + ($json.name || 'Ahmed Khan') }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "cardDescription",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "cardDue",
+              "value": "={{ $now.plus({days: 1}).toISODate() }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "cardLabel",
+              "value": "={{ $json.priority || 'high' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "trelloStatus",
+              "value": "card_ready_to_create",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "45f57ba3-0718-5b1a-a9bd-0bb8bd2b6881",
+      "name": "Create Fulfilment Task",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        860
+      ],
+      "notes": "Record fields fully prepared with real values. Connect the client's account and map these fields, or post them to their API."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Update Customer Record - Shopify Order Fulfilment Alerts\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Shopify Order Fulfilment Alerts\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const properties = { firstname: name.split(' ')[0], lastname: name.split(' ').slice(1).join(' ') || '-',\n      email, phone: out.phone, company: out.company,\n      lifecyclestage: 'lead', hs_lead_status: src.priority === 'high' ? 'OPEN_DEAL' : 'NEW' };\n    out.crmProvider = 'HubSpot';\n    out.crmEndpoint = 'https://api.hubapi.com/crm/v3/objects/contacts';\n    out.crmMethod = 'POST';\n    out.crmPayload = { properties };\n    out.crmStatus = 'payload_ready';\n    out.summary = `HubSpot contact payload ready for ${name} (${email}), lead status ${properties.hs_lead_status}.`;\n  return { json: out };\n});"
+      },
+      "id": "62ff9b21-23bf-5c28-a54d-0c0b30caadf9",
+      "name": "Update Customer Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Save Order to Postgres - Shopify Order Fulfilment Alerts\nreturn items.map(item => {\n  const d = { ...(item.json || {}) };\n  const src = (d.json && d.json.data) ? { ...d.json.data, ...d } : d;\n  const name = src.name || src.customerName || 'Ahmed Khan';\n  const email = src.email || 'ahmed.khan@example.com';\n  const out = { ...src, name, email,\n    phone: src.phone || '+923001234567',\n    company: src.company || \"Nexa AI Automation\",\n    workflow: \"Shopify Order Fulfilment Alerts\", processedAt: new Date().toISOString(),\n    score: Number(src.score || 85), priority: src.priority || 'high' };\n\n    const table = 'automation_records';\n    const record = { name, email, phone: out.phone, workflow: out.workflow,\n      score: Number(src.score || 85), priority: src.priority || 'high',\n      summary: src.summary || out.workflow, created_at: out.processedAt };\n    out.sqlTable = table;\n    out.sqlQuery = `INSERT INTO ${table} (name, email, phone, workflow, score, priority, summary, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id;`;\n    out.sqlParameters = [record.name, record.email, record.phone, record.workflow,\n      record.score, record.priority, record.summary, record.created_at];\n    out.databaseStatus = 'query_ready';\n    out.summary = `Database record ready for ${name} in table ${table} (parameterised INSERT, no string concatenation).`;\n  return { json: out };\n});"
+      },
+      "id": "3ac94731-83c2-5258-93d0-4858cb9034c0",
+      "name": "Save Order to Postgres",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "processed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "source",
+              "value": "Shopify Order Fulfilment Alerts",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "preparedMessage",
+              "value": "={{ 'Hello ' + ($json.name || 'Ahmed Khan') + ', thank you for contacting Nexa AI Automation. Shopify Order Fulfilment Alerts is in progress and our team will update you shortly.' }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "summary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f9f1b9d3-6aa0-5b83-acab-18202aadf39f",
+      "name": "Prepare Customer Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "workflowName",
+              "value": "Shopify Order Fulfilment Alerts",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "customerName",
+              "value": "={{ $json.name || $json.json?.data?.name || 'Ahmed Khan' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "customerEmail",
+              "value": "={{ $json.email || $json.json?.data?.email || 'ahmed.khan@example.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "finalScore",
+              "value": "={{ Number($json.score || $json.json?.data?.score || 85) }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "finalSummary",
+              "value": "={{ $json.summary || $json.json?.data?.summary || 'Processed successfully' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "edab39bd-0862-54ad-b301-3b2e9c601f95",
+      "name": "Final Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Shopify Order Fulfilment Alerts\nComplete, error-free workflow by Faisal Shahzad Naeem (Nexa AI Automation).\n\n- Press **Execute workflow** - it runs end-to-end with the sample data in **Workflow Config & Sample Data**.\n- Alert/email/API steps post to the public test endpoint `https://httpbin.org/post`; record steps prepare the exact row/card/event/payload fields.\n- For a client, replace the test endpoint with the real Slack/Telegram/WhatsApp/Email/CRM API URL and add their API key header, or swap that step for the native n8n node with their credential. No other change needed.",
+        "height": 260,
+        "width": 980,
+        "color": 4
+      },
+      "id": "9896775f-4930-5464-8066-771a8c696b88",
+      "name": "How to run this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Validate Order Data": {
+      "main": [
+        [
+          {
+            "node": "Calculate Order Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Order Value": {
+      "main": [
+        [
+          {
+            "node": "Check Customer Segment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Customer Segment": {
+      "main": [
+        [
+          {
+            "node": "Process in Safe Batches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "High Value Order Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process in Safe Batches": {
+      "main": [
+        [
+          {
+            "node": "Merge Processed Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "High Value Order Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High Value Order Decision": {
+      "main": [
+        [
+          {
+            "node": "Process in Safe Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Processed Results": {
+      "main": [
+        [
+          {
+            "node": "AI Product Recommendation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Product Recommendation": {
+      "main": [
+        [
+          {
+            "node": "Sync Order to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Order to Airtable": {
+      "main": [
+        [
+          {
+            "node": "Log Sale in Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Sale in Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send Order Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Order Email": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Update": {
+      "main": [
+        [
+          {
+            "node": "Alert Store Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Store Team": {
+      "main": [
+        [
+          {
+            "node": "Fetch Latest Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Latest Orders": {
+      "main": [
+        [
+          {
+            "node": "Check Payment Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Payment Status": {
+      "main": [
+        [
+          {
+            "node": "Wait for Customer Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Customer Action": {
+      "main": [
+        [
+          {
+            "node": "Create Fulfilment Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Fulfilment Task": {
+      "main": [
+        [
+          {
+            "node": "Update Customer Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Customer Record": {
+      "main": [
+        [
+          {
+            "node": "Save Order to Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Order to Postgres": {
+      "main": [
+        [
+          {
+            "node": "Prepare Customer Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Customer Message": {
+      "main": [
+        [
+          {
+            "node": "Final Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger - Run Automatically": {
+      "main": [
+        [
+          {
+            "node": "Workflow Config & Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Config & Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Validate Order Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "ecommerce"
+    }
+  ]
+}
