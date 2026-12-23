@@ -52,15 +52,15 @@
     },
     {
       "parameters": {
-        "jsCode": "const items=$input.all().map(i=>i.json);\nconst cats={job:0,client:0,platform:0,important:0,other:0};\nconst msgs=items.map(m=>{\n const text=((m.subject||'')+' '+(m.snippet||'')+' '+(m.from||'')).toLowerCase();\n let c='other';\n if(/job|hiring|proposal|interview|upwork|fiverr|freelancer|linkedin|contra|guru|peopleperhour|careerhub|indeed/.test(text))c='job';\n else if(/client|project|order|payment|invoice|meeting|contract/.test(text))c='client';\n else if(/security|verify|verification|account|password|alert|urgent/.test(text))c='important';\n else if(/notification|update|newsletter|digest/.test(text))c='platform';\n cats[c]++;\n return {id:m.id,from:m.from||'',subject:m.subject||'',snippet:m.snippet||'',category:c};\n});\nconst alertText=`Gmail Alert: ${items.length} unread. Job ${cats.job}, Client ${cats.client}, Important ${cats.important}, Platform ${cats.platform}, Other ${cats.other}.`;\nreturn [{json:{account:'sg6616640@gmail.com',totalUnread:items.length,categories:cats,messages:msgs,alertText,whatsappStatus:'WhatsApp API connect hone par ye alert bheja jayega'}}];"
+        "jsCode": "const sg=$('Read SG Gmail Unread').all().map(i=>({...i.json,account:'sg6616640@gmail.com'}));\nconst ali=$('Read Ali Gmail Unread').all().map(i=>({...i.json,account:'alikhna3524616146@gmail.com'}));\nconst items=[...sg,...ali];\nconst cats={job:0,client:0,platform:0,important:0,other:0};\nconst msgs=items.map(m=>{const text=((m.subject||'')+' '+(m.snippet||'')+' '+(m.from||'')).toLowerCase();let c='other';if(/job|hiring|proposal|interview|upwork|fiverr|freelancer|linkedin|contra|guru|peopleperhour|careerhub|indeed/.test(text))c='job';else if(/client|project|order|payment|invoice|meeting|contract/.test(text))c='client';else if(/security|verify|verification|account|password|alert|urgent/.test(text))c='important';else if(/notification|update|newsletter|digest/.test(text))c='platform';cats[c]++;return {account:m.account,id:m.id,from:m.from||'',subject:m.subject||'',snippet:m.snippet||'',category:c};});\nconst alertText=`Gmail Alert: SG ${sg.length}, Ali ${ali.length}, Total ${items.length}. Job ${cats.job}, Client ${cats.client}, Important ${cats.important}, Platform ${cats.platform}, Other ${cats.other}.`;\nreturn [{json:{accounts:['sg6616640@gmail.com','alikhna3524616146@gmail.com'],sgUnread:sg.length,aliUnread:ali.length,totalUnread:items.length,categories:cats,messages:msgs,alertText,whatsappStatus:'WhatsApp API connect hone par ye alert bheja jayega'}}];"
       },
       "id": "daa37130-3ebd-4ba0-b755-2879ba53e928",
       "name": "Categorize and Count Messages",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        540,
-        -160
+        820,
+        40
       ]
     },
     {
@@ -114,8 +114,71 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        820,
-        -160
+        1100,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 50,
+        "simple": false,
+        "filters": {
+          "readStatus": "unread",
+          "labelIds": [
+            "INBOX"
+          ]
+        },
+        "options": {}
+      },
+      "id": "33320c82-3663-4f39-a670-1d97cdaf8b06",
+      "name": "Read Ali Gmail Unread",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        260
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": null,
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "id": "caaa6f7b-2e6a-424b-b018-a9e5694585ee",
+      "name": "Mark Ali Messages as Read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        540,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": null,
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll"
+      },
+      "id": "7df8e1d0-9fe7-44cf-ba3d-7140805bd497",
+      "name": "Merge SG and Ali",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        620,
+        40
       ]
     }
   ],
@@ -127,6 +190,11 @@
             "node": "Read SG Gmail Unread",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Read Ali Gmail Unread",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -135,12 +203,12 @@
       "main": [
         [
           {
-            "node": "Categorize and Count Messages",
+            "node": "Mark Messages as Read",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Mark Messages as Read",
+            "node": "Merge SG and Ali",
             "type": "main",
             "index": 0
           }
@@ -152,6 +220,33 @@
         [
           {
             "node": "Prepare WhatsApp Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Ali Gmail Unread": {
+      "main": [
+        [
+          {
+            "node": "Mark Ali Messages as Read",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge SG and Ali",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SG and Ali": {
+      "main": [
+        [
+          {
+            "node": "Categorize and Count Messages",
             "type": "main",
             "index": 0
           }
