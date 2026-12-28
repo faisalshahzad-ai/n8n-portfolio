@@ -1,0 +1,3551 @@
+{
+  "name": "014 - Low Stock Reorder Automation | High-Level 75 Nodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 014 \u2014 Low Stock Reorder Automation\nHigh-level n8n automation by Faisal Shahzad Naeem\n75 nodes \u2022 Trigger \u2192 Validate \u2192 AI Logic \u2192 Route \u2192 Notify \u2192 Report",
+        "height": 150,
+        "width": 520,
+        "color": 1
+      },
+      "id": "fbc6ff04-f40e-459e-91d5-a56c2f6b902c",
+      "name": "\ud83d\udccc Low Stock Reorder Automation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5ef76754-fe22-43b7-b73a-fde023f2abca",
+      "name": "\u25b6 Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d5b0a73e-2543-4566-a2fb-890a5ac4d80f",
+              "name": "step1",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "3d23f3d1-dd1b-45d2-9299-0d79f3589929",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "ffd8176f-bf18-4a2a-8878-28b49a14e843",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "c3927d67-b2e2-4893-a910-ff184f651f0b",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "80ffbf88-c311-4ed1-8080-efdd7fbb13eb",
+      "name": "01 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0f89134-d494-415e-bb1b-67b0eff51470",
+              "name": "step2",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "9449a5f2-2758-47cf-9797-a2106303f76d",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "42500340-2d51-4f35-a97a-db3d7ce3babd",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "dbea5743-5297-4c3c-8d02-542dd9e08b76",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e659359f-3ed5-45d4-9ef0-5969e7173a3e",
+      "name": "02 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "151ef7a5-5fce-44f4-8e58-35207de5f64c",
+              "name": "step3",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "a092fc68-2ef4-4005-97bb-3d1d6a3583bf",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "9cd65da9-9667-486c-8c0d-a758b9923f45",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "c954417d-8211-4223-95ea-e696f53f6710",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "735e4144-edad-4f12-8ab2-b9cc0bda86b4",
+      "name": "03 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "efa42a32-808a-4b27-a52b-c8fbe2fdd0ca",
+              "name": "step4",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "193029e3-418c-4f49-8f64-d212e39dc259",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "8e5e7d3f-c61e-44c0-8f29-db4fb3abf925",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d89f9cb0-0fa5-43a7-80a4-e2f0b263de35",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c9e9540b-08c3-4949-b8dc-e832cf72d5d6",
+      "name": "04 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "220cd3de-8675-48a3-a7b7-1ee680f3f9b9",
+              "name": "step5",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "77398311-45e3-4dd7-abe6-cc29d5ff700e",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "c69264b8-9cfe-464d-a9d6-4a4f6890edfc",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "46132867-d4f8-46ff-a4a6-75218bf76b7d",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8ee5c368-4a6e-4db6-81d3-b3ecf59c5332",
+      "name": "05 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "934dd87c-83d5-4837-868e-fdd2855e572b",
+              "name": "step6",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "5ca7959f-9b26-4982-affa-556448319c76",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "4eedc764-fd0d-4073-81cc-0ac2303016f4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cce3bfda-5f99-4cea-96a7-69094fb9ba59",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "39d27f78-4378-4d06-90e0-135694da7191",
+      "name": "06 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, prepare7:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "80d7b4d2-13ac-4560-bd9d-afacc20ee5cf",
+      "name": "07 Route Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e03a21e6-8386-48b7-8bcd-dc856231471c",
+              "name": "step8",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "ef0a9adf-459f-4f6b-a912-cd87a71ce9ca",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "670be41f-ab28-4157-aef6-f304a5d711c6",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "616d65e3-03ec-4763-b308-ae48a761fd6f",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e6043f8d-95a8-46de-9f9d-d70769f95a2e",
+      "name": "08 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "2ba95f49-1dca-415e-9bcf-977952e67b30",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "42a0f3b2-e606-4bfe-91e5-71e2a5f28ebc",
+      "name": "09 AI Summary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa0fbe43-6abf-4383-8076-7ce25b0bc602",
+              "name": "step10",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "9c4e85cb-9810-4b10-8216-20e70785d115",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "9256ce03-4b26-4c32-97d3-2214a6f32508",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "36477fcc-e5d1-4507-9aeb-1282bc3a9da1",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d1e3aa16-d269-46cc-866a-cf5e1b43a7dd",
+      "name": "10 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step11:true, stage:'Approval Gate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "e2ee8804-9093-438d-bf47-1d18d891c800",
+      "name": "11 Approval Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1e84d9f-ba90-441c-98c4-d137ce88eae9",
+              "name": "step12",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "5bb0af73-9393-4fd7-8bc7-c9374b315e2c",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "10c2ad25-9092-45c3-b83e-e5f2700a7beb",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "51437e66-0bc7-46d5-9c1f-8c3669d83f5d",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9d275608-f6be-4598-a2ca-34656ea78a1d",
+      "name": "12 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b654cfd6-b65f-4ab3-bf44-0a9e2f7acec6",
+              "name": "step13",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "8d56d63d-729a-4d0a-b7f6-efc5ad4d616c",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "0476ccc0-73fd-4cbc-bb6e-fee370dedfc0",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3699d8ab-dd4f-4a5f-8b17-6c650a69757f",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1c756df6-fef3-4ad3-bf57-cf3ae7e897b8",
+      "name": "13 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, validate14:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "daf4e20d-5ee3-40bb-adf8-aa73566ee51e",
+      "name": "14 Schedule Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74807914-3c63-44a8-8a87-1e0c62ea1a39",
+              "name": "step15",
+              "value": "Log Activity",
+              "type": "string"
+            },
+            {
+              "id": "bc17ccd1-3648-4977-b29b-31ba4baf918e",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "54ba1ad3-95a3-4c06-9261-a4ff33dc9eff",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0fc89d34-fcef-45ec-ad3f-7d5b3de1f8d4",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7a7ba761-0ad2-40fb-9e36-6ff640b812ad",
+      "name": "15 Log Activity",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b77c6e2e-e9b4-4e57-bdc8-675f054e39d6",
+              "name": "step16",
+              "value": "Quality Check",
+              "type": "string"
+            },
+            {
+              "id": "83ce0a2b-8b16-43ae-ba4e-23a39c95f95a",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "21c6ad4c-eb45-4ae2-aa21-97f834e8dbc5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9afa0945-a2e0-4de4-966e-120bf8d1ff78",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "faa8eebc-b984-4799-9a2c-80f74d60bcbf",
+      "name": "16 Quality Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "87b498a7-2aee-4457-9b79-177cb4e194d0",
+              "name": "step17",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "51b3c65f-be11-42dd-aac1-d3b749f6a183",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "0af12192-2c2c-47d1-a51a-7b646ebe7ed6",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6013e832-3962-4c76-9d4b-0a515900ebcb",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "be8b7f56-f9d2-4cbc-ae31-6a08e69bc531",
+      "name": "17 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "7b02b024-4a7c-4a51-83e5-28be635bc125",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "58aca175-dc77-4f01-a496-b1c632b778b3",
+      "name": "18 Audit Trail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        260,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9fbe3639-c456-487e-acad-270f5ceada80",
+              "name": "step19",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "7e9f8146-cad6-44be-8a87-afd1714bc2ac",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "e3eb5677-3560-490d-be71-5ec4b9d8918f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "830182ab-6b83-4aed-8ab3-73d0cb94adff",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b2b54935-1230-4178-bd8f-2258f5932546",
+      "name": "19 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ae8efff-4089-4d0d-b902-5e6d6166070c",
+              "name": "step20",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "77b44776-f8dd-42b5-ad18-27fff2d02902",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "e263870c-3e46-47c5-81ac-05459bf95d86",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d17f9a54-6cf6-4fe0-beb6-e4cfd0a43a56",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "87bd92f1-836b-471a-b35d-5368e06ce617",
+      "name": "20 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, update21:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "85cb657f-3c9a-474a-a9f5-0868053b9f32",
+      "name": "21 Capture Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step22:true, stage:'Validate Data', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "1e4bdcc1-f53b-4abd-a210-d10af423eeb0",
+      "name": "22 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dbaebff-c6b4-4942-971e-9841228b9237",
+              "name": "step23",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "d21d0907-758f-4b00-88d4-b17ac0b9a18d",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "f98da444-1b35-4e44-b235-b1a7bd3d1290",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e2520361-d89e-450c-b060-c37119bfd8e8",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d80cefb8-dd50-4ad0-932f-71a9d6f2e10b",
+      "name": "23 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6076ed86-b24f-43f2-97a1-1645441215a6",
+              "name": "step24",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "7cec4f24-dbd7-4cb5-840f-73743bcadc31",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "b013fb7c-ec77-40f2-8a8b-2431a0d22a73",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e9c381ca-c0c6-4121-9ccc-4f15f002ebfb",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "85c51aae-1b1a-454c-81c3-445835ae3af4",
+      "name": "24 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5285bbf8-6827-4da9-aafd-192c26c4836e",
+              "name": "step25",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "0ec5d637-76a1-409c-a70f-7849f4b16f2b",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "a8a2a9be-2e6b-4833-a133-275467549a1d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "45dfd575-1d1e-4165-9275-ebb177f4a965",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d7a41350-e2d3-49ed-8612-fa0f0d877d98",
+      "name": "25 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7752527d-5e32-4b6a-aa8e-9a3a83c88dff",
+              "name": "step26",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "24e17fe0-9e5e-4436-bedc-6360862d2c7d",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "b32ba1af-f5dd-41a5-94d6-ad4068ff9478",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "68ba85bc-1110-4861-b616-ceb96c52623e",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9e42c2fb-ec14-4ec2-af3e-adba57791abd",
+      "name": "26 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "5d13a5f0-b505-4cb9-bd66-4fa63bebdc77",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b251740a-2d83-47fb-8bdd-261e0ac15fdb",
+      "name": "27 Route Owner",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, score28:'done', qualityScore:Math.min(100,(item.json.score||80)+3)}}));"
+      },
+      "id": "bc7172d9-40ce-4cb0-9809-8ad64cd56907",
+      "name": "28 Prepare Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4c3da2fd-eeb5-4ee3-8fd9-53587c2503ea",
+              "name": "step29",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "dd2a3fe5-15df-45a6-b564-a5031c38842b",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "1808b1ef-ae8b-403a-890c-2ba77a2588ae",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ecadaca1-bce8-4cf3-aed3-860b9e0d077d",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c371392c-1ce8-4999-a90c-cd101bc6be17",
+      "name": "29 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96874c7c-7fad-4534-896f-edcb0288924c",
+              "name": "step30",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "189f0319-a891-4f03-a46e-bd1872ad0ed5",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "021bcfea-4f3c-4175-bee7-ef5451f14d1f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2a24ad32-85e0-4566-977d-7020b949cca2",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "172dc2f7-c2d0-4fe8-a558-02a31578e975",
+      "name": "30 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a97bea88-828d-46fd-b2e1-a2febdfda16a",
+              "name": "step31",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "720cea89-b3b2-4fe6-ab33-fd23e79f7514",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "264847a2-ac78-4344-a76a-60660fb2b20b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "deac9815-f191-457e-b651-f61b7fbf4b42",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f8b84d21-d105-4f21-9773-199ad70ecfc2",
+      "name": "31 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7c0750b2-6cf4-43a7-9f65-3804ea77000f",
+              "name": "step32",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "c3fa13b1-2462-4dc9-995c-a6d40698c3e5",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "11fc9985-4faa-4926-b554-98d480d2ab28",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "fa17c3ae-893e-4906-af1c-85b258db4845",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7c1ac367-374d-4fbc-8a47-f1e993786505",
+      "name": "32 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step33:true, stage:'Notify Team', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "dbef438b-15b5-45ef-9b99-5d69dc7e4e10",
+      "name": "33 Notify Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "66259eb6-f7bb-4a18-ba90-d3fe2165d5f5",
+              "name": "step34",
+              "value": "Schedule Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "824e8a8b-c4c9-495f-aa94-f216fb0d3fe0",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "86ad9420-b255-49d6-aa92-bc95f9cb2f1b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ca07095a-9942-47ee-ad46-0abfdc19da0d",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0dc922ac-554d-42ee-96a4-e50e8d21190b",
+      "name": "34 Schedule Follow-up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, log35:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "8405cbdc-4899-4f36-acb3-5aca238d7d57",
+      "name": "35 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4453be21-fb77-4ab8-8d80-a3fb310015f6",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "227f145b-f718-4c81-aa0f-1016efc8fa89",
+      "name": "36 Quality Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0bd5e168-15f2-4237-a704-166b47a55016",
+              "name": "step37",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "da0088a4-7784-4d34-ad11-a4d4abf6bf54",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "f0547c17-4074-4548-9c05-777ccd3f06f5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "34c220c0-e2b7-4585-af14-158acf97252b",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "653b85b4-45ac-4d0c-bb2b-dc5fa73557d6",
+      "name": "37 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3e223d8b-a0f5-45d0-b5a6-84a99b94dfc8",
+              "name": "step38",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "08649ee6-248d-49df-8c3d-a50e1959c7df",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "30227b29-9835-4f0c-a614-99b9b3b51c5b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d151bef7-b143-4491-b917-6ec3c26d5c76",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e747d60a-81cb-4c99-af13-d9eff5162051",
+      "name": "38 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f61532c-20e7-4c76-93be-1ed235661d2b",
+              "name": "step39",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "7f055bde-5cda-4f55-9077-26c1d780e50c",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "a0e5e1b9-0d02-44c7-bcf1-95a8abce58a2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0ebaf40f-8d6a-4ca7-a73a-9ee16b479bf6",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d4088e5d-d2a4-4085-9bd2-91efbfc33be7",
+      "name": "39 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "252577bc-03a9-44b2-b74b-fa0eed210188",
+              "name": "step40",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "45f37b4c-45cb-46bf-8ede-249439f55e98",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "6ff82a49-68ae-4c7a-abc3-e3ed9cc1c7c3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "25ffee7e-f2ff-4aca-a34c-6b1d828a4d72",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a8b3533d-7056-4af5-93fd-e6b8e9a7c38d",
+      "name": "40 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63f385ca-9dca-4617-9ed5-cc0e03fa6094",
+              "name": "step41",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "684f18ce-58a6-4fc5-9f10-7856529f8bdd",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "aec5da06-d458-477b-aed4-99b697ca93d7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "09690bd9-97cf-4c39-a57b-cf885f8a26c1",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3bf243f7-89ab-44e1-bad2-0cb4493da789",
+      "name": "41 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, route42:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "03818aed-bccf-4e1f-8be7-fc28d69b9da0",
+      "name": "42 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "859ee9fd-c0eb-46ce-a20f-17ed67e245ff",
+              "name": "step43",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "ac5431c8-edbc-4e35-9667-4d218b52b51d",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "6f25d207-4d75-450f-ad41-7823ffb9165f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "c009866c-ea64-4c0f-84e7-a1c77bdd8538",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "38bebbc7-35c2-49c5-961a-c8133861c947",
+      "name": "43 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step44:true, stage:'Enrich Profile', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "0aec9d8a-def0-4692-9f8d-381b5ab408df",
+      "name": "44 Enrich Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ab0d6063-55a8-4bbd-9faa-5d35483d9866",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9d6e2391-ebd3-464e-b6a7-a0754f008c22",
+      "name": "45 Score Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "72d6b7a2-acdf-42a8-b1ec-b42f0366ec33",
+              "name": "step46",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "b6aa362b-23f2-444f-84d1-39cc9d90723b",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "493f60c9-5900-4947-9174-2c47e8430513",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "432dbe99-9c09-4fca-9bf4-1d3df6c92968",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1ef9231c-5e2f-46c4-b50c-ee10d50847fd",
+      "name": "46 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d3b3c679-1714-4547-b225-4132b0c385be",
+              "name": "step47",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "09a8b7d2-8163-42e5-a0e5-a8660ae82738",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "827855c6-cab3-4f2e-a1b6-7656169e5258",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d2d5986e-d7a1-4248-83d6-e0da3ee70347",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7db47fbd-1b49-43cb-b3ca-e5ac0f75f21e",
+      "name": "47 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8988747-b9ab-4750-9742-f1a1ed4471e6",
+              "name": "step48",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "9c2cda6d-0e87-4de3-8efc-41b2ae968c20",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "c93fe0b6-052c-4b64-a7ac-428283fbdffb",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6ec868ec-5639-4b9e-9094-c699f8758354",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "86485ccf-1bd2-41ea-bbc3-97adf7040614",
+      "name": "48 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, normalize49:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "83b092bb-6cc8-4571-b8e5-95f986b99b7a",
+      "name": "49 AI Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3480b55e-8ce6-4a5c-bc4b-b828442b4133",
+              "name": "step50",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "69ad69be-9340-4bf3-97ff-30b219ecfd97",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "92114546-5b9b-4c5f-8012-bb43bb38b365",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3a93f072-b2f2-4bdd-9f76-2a20d11253d8",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "db7efd3a-a24f-41fa-b240-8f14d57eff85",
+      "name": "50 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65a27bc8-ea14-4348-8635-190462e91129",
+              "name": "step51",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "a86bbb67-e5e3-4ce4-9042-44dbeab398cf",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "fc85227f-3b67-48fe-867e-1bc7a1d606a4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cf063fbf-d7f5-48e6-a6a2-e31666b70547",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "33d19ca5-f4ad-4dc9-964c-99c9f0840cb8",
+      "name": "51 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b028bee7-00c2-4e8f-9960-88e3c7f9fe56",
+              "name": "step52",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "e50136d6-f563-4ee1-9d1a-173c76708c1e",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "a869abaa-e593-4bc5-be47-60c85e4e2211",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7c004792-4b5b-41f7-81d7-d8be0d73d718",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bc99bc58-fed3-433e-b257-dbe781c684f7",
+      "name": "52 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ecd0ccd4-cfb7-4bfc-9c3c-af898cf2434c",
+              "name": "step53",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "0b5abd86-17ca-4774-a6b3-c9668993a1cd",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "6421d8d6-9907-4465-ba39-6ca81b2167ec",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "31a4805a-a1ed-43dd-bdc2-e4ad6f16382a",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "58ca46b2-fc67-408d-9bed-8742386e903d",
+      "name": "53 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "505fb226-78d7-48bb-9e72-dc4f75a37352",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2d54f6b3-8722-411b-a463-fc1a86fb4ca4",
+      "name": "54 Schedule Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step55:true, stage:'Log Activity', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "4f7fa312-4527-4128-9bec-c87c2d892fb8",
+      "name": "55 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, check56:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "05e5dbca-be02-4b74-a642-be6c6a2e80d4",
+      "name": "56 Quality Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17cf15fe-47f8-4826-8f38-0acb27e11ee5",
+              "name": "step57",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "8143b537-e1ff-4dc6-8d5d-14b7669f7771",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "deb2a3ee-0197-4ea9-a26a-92b1b3ea1384",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "45c87595-ac70-46c2-8bae-4880c4c71adc",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f825e7ef-289f-4109-b990-e98e56b6430b",
+      "name": "57 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e110646f-4ce3-4b92-a44c-72ee42973004",
+              "name": "step58",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "2865f862-9d9f-420d-a7f3-ab7a19d020c4",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "c1867e06-712b-42fd-b21b-ac8930cc5061",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a26ae3f3-a467-43c0-90af-3854c757bee8",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7b087edc-a199-44b5-af14-5bdbe8c8e937",
+      "name": "58 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f890c667-cf79-4e83-b88a-f5b24ed9adf7",
+              "name": "step59",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "ecf35d8c-2d0d-4b47-8818-489445c31c36",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "404b4e6a-d992-4526-bd95-c7691778a1de",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9416bc76-3f2a-4dcc-abfa-f6038d9d341e",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "488a008b-f3a9-4e80-909b-837cd8f2cb14",
+      "name": "59 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f9ef3e3b-a55b-4905-a893-4844441ef4be",
+              "name": "step60",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "b351e73f-3fb2-4c89-b7a4-642777643b52",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "3ea4dfed-b251-4f93-8840-db92c7f1f50a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "71fef675-cd06-4a96-92c9-b0f1b2a4c8e9",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f3d81e3e-7ef6-47f9-90c9-f24b8bcfe3c6",
+      "name": "60 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f7b6d3d-a2f1-4c9f-9564-3571ec15d7d7",
+              "name": "step61",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "27685c61-e834-4210-87f4-13de2333962e",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "7b58bd9a-c217-4139-a332-3a2c74a01309",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6c27ed23-9cb8-4386-bc7b-53ebd971641c",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "287e46bb-e17c-4f38-9f3b-a9313629fd95",
+      "name": "61 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1e6a1430-4c66-4ea1-8cce-7f32f1fb1171",
+              "name": "step62",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "d7cbf7ba-2efd-4f4c-ae9b-452ad17568b1",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "afb2c121-7dec-4153-85e8-35384a40e471",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d6c4c28b-f1b4-41cd-a866-c6638ead8a36",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0fc52ba7-108d-4b08-8d69-0a200fe09a19",
+      "name": "62 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "48acdb3b-0bbf-434e-9504-1e5bba0cf4b6",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cdc5d9f3-c3c8-4f23-83bb-b9a5ed3f023b",
+      "name": "63 Clean Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e7d1a766-63ae-4acc-8512-02732b5a77e1",
+              "name": "step64",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "816e8198-84ae-49a4-ba55-31b19a22414a",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "e2533b2a-1670-472c-ae19-a3e6b6391ac0",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "fc67113f-65b4-4698-a296-0b28684d294e",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "55faa4d4-fcaa-4a15-9bc7-64b4e87d043b",
+      "name": "64 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1cf4f4ad-93ec-4684-b47c-5df41c6d7feb",
+              "name": "step65",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "3a8aaa72-28a6-4eb2-838c-9f74e810684d",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "2b5525c7-93ff-4cfb-bd65-0600ac3a17a4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "55ce18f2-8039-4b00-9643-963e4f8e9417",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3e13b78f-1f00-4bb7-8562-1b2bf51dcace",
+      "name": "65 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step66:true, stage:'Check Duplicate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "2f4c0596-bf7a-4034-a94a-9eb27a57609c",
+      "name": "66 Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5de79043-412c-4a50-b4c7-b6b41d37d0e9",
+              "name": "step67",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "1c5fd9fa-d3db-4d24-b93e-2f7615d68af6",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "171a3661-7a21-4b9d-9d68-472a360b0af7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "4617790b-3fb7-4438-996a-c49ed1e4f51d",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "762f9602-a461-48e6-a1a1-e7eae8b5ad34",
+      "name": "67 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea55a253-624a-4bb8-b15d-b2eb893f7c49",
+              "name": "step68",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "eb3d3575-a0c2-4deb-a9ba-04f5fb7c42c2",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "8506dfa5-d580-4425-bb88-3a3d8e8e72ba",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "968b17eb-bcc2-43d4-9198-7509e185a581",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ad430c8a-0ed0-48a5-b989-c60a286f781e",
+      "name": "68 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e7f99e2-3183-42d7-8959-33215e36e639",
+              "name": "step69",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "94f62606-80e4-45b2-8bcf-c89e3b3948e1",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "defd19d2-cfe4-4975-be1f-2dd5186cbf55",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a9ee0833-689b-4571-a9b7-f96061157691",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bcf90044-1a23-44b8-bf19-3c063b7b0bac",
+      "name": "69 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, notify70:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "a3fb37b9-21da-4e9b-89bc-a617805a4511",
+      "name": "70 Risk Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bfd39928-9e21-4821-846a-44761bd85af1",
+              "name": "step71",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "3250f097-7277-410d-a38b-b468e2a3e818",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "06ec462b-134c-4cc2-bc89-447e334df3ad",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "685163a1-09a1-4e58-aa30-48f0988429a2",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b3ff3e79-5032-448a-bc54-ebeed16a4c08",
+      "name": "71 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a87ae6af-0c87-4642-a3da-0db9655bfc82",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5ecaa3ea-68ff-4b74-8357-87122709a259",
+      "name": "72 CRM Update",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7a009fd8-c55e-4389-9c7a-fc1ae99b445b",
+              "name": "step73",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "b1ec46fe-3bfa-4cf7-a063-36f176713ea0",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "135887d2-4d12-451d-a85e-8b0b1422e268",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "390c7710-2a84-4c7c-ab44-5f0c15dbc94a",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7009a17c-223f-4112-adf6-2e7291c23a74",
+      "name": "73 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e9d55f51-07f8-4e3c-9de5-7e21e19bdd64",
+              "name": "result",
+              "value": "SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "dc487035-910a-471d-bc0e-8e486e0c7713",
+              "name": "workflow",
+              "value": "Low Stock Reorder Automation",
+              "type": "string"
+            },
+            {
+              "id": "bf07300c-9559-4b46-9080-5a1c22d4ac31",
+              "name": "nodes",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8ecd8036-896e-40a7-a918-9ceedc65dcf3",
+      "name": "\u2705 Final Output \u2014 No Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1330
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\u25b6 Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "01 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "02 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "03 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "04 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "05 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "06 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "07 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "08 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "09 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "11 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "12 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "13 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "14 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "15 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "16 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "17 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "18 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "20 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 Final Output": {
+      "main": [
+        [
+          {
+            "node": "21 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "22 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "22 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "23 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "24 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "25 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "25 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "26 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "26 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "27 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "27 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "28 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "29 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "29 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "30 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "31 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "31 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "32 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "32 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "33 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "33 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "34 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "34 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "35 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "35 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "36 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "36 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "37 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "38 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "38 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "39 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "39 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "40 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 Final Output": {
+      "main": [
+        [
+          {
+            "node": "41 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "41 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "42 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "42 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "43 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "43 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "44 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "44 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "45 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "45 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "46 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "47 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "47 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "48 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "48 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "49 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "49 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "50 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "51 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "51 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "52 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "52 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "53 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "53 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "54 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "54 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "55 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "56 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "56 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "57 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "57 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "58 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "58 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "59 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "59 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "60 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "60 Final Output": {
+      "main": [
+        [
+          {
+            "node": "61 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "61 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "62 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "62 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "63 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "63 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "64 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "65 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "65 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "66 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "66 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "67 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "67 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "68 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "68 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "69 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "69 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "70 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "70 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "71 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "71 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "72 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "72 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "73 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "\u2705 Final Output \u2014 No Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

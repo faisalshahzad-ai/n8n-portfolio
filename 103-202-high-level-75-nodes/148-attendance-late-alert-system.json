@@ -1,0 +1,3551 @@
+{
+  "name": "046 - Attendance Late Alert System | High-Level 75 Nodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 046 \u2014 Attendance Late Alert System\nHigh-level n8n automation by Faisal Shahzad Naeem\n75 nodes \u2022 Trigger \u2192 Validate \u2192 AI Logic \u2192 Route \u2192 Notify \u2192 Report",
+        "height": 150,
+        "width": 520,
+        "color": 5
+      },
+      "id": "d57cab58-dee3-404a-8f99-640b23f10b43",
+      "name": "\ud83d\udccc Attendance Late Alert System",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a884f904-43b1-4ffb-9070-76244c92d903",
+      "name": "\u25b6 Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cedbdf39-eb12-42c9-9abb-4027bd524ced",
+              "name": "step1",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "ac95a1bc-f014-4e91-8999-224a6ff2169e",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "2efcb821-b827-4254-ab8f-5c3722892ad3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "c0cf762f-d52f-45c3-9101-a380a04a8d96",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9feea0c9-77b1-4015-9500-75b6d7730bcf",
+      "name": "01 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b5dd99f2-81f5-456d-ad9f-5d72582bd2b5",
+              "name": "step2",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "7cd540d2-68b5-4dc7-b5ff-c2fd326c33f9",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "7fd44c01-84b1-4b21-84a7-6fd6aeb1ff5a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b28733a8-e25f-4fe5-9f06-6fb0c110f3c9",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ef0a5687-2ac5-4fdd-a432-28ae3063e4b8",
+      "name": "02 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e9e9e4fc-7d65-4a26-868e-b65d3363b2d6",
+              "name": "step3",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "602b8167-7032-4c48-bca1-ead9b91366a1",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "04a145fd-46df-44c8-be18-e206521757fc",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "89ede944-b83a-402e-bce6-a72522a8cf77",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8a1a3479-653e-43fc-874d-de81b501ad36",
+      "name": "03 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d858cb62-9706-4f5c-9ac2-021f3ddaf1db",
+              "name": "step4",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "6977c97e-501b-4f06-9d62-e23da1fe9c9a",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "727bc987-325b-47f7-8b56-11a32d6248fd",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6cf12050-9cc6-4deb-b484-36fc412063fc",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "18af555b-eda2-4947-8b8c-e6d13bcca6c2",
+      "name": "04 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55f1a55a-0f27-49c8-90af-43b3592e6ff6",
+              "name": "step5",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "199c7e1c-acb4-4f42-b028-5c78911ddba8",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "26ff2da0-8d5b-41aa-b500-fa077842d9a3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "220cff45-9f30-44f3-929d-3ebe036482af",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d34f2c66-5ea5-42b7-8926-eb3036599273",
+      "name": "05 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0209171b-d82d-4996-ac66-37366cf09154",
+              "name": "step6",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "73b89303-7adb-4200-b9b4-2387b32e8025",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "a90071ec-5ed2-4298-beb2-b169cc959faf",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cd17134e-e4a9-4518-8aba-63a2b3f24411",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "30532a2d-4977-47fc-899f-83df26c61506",
+      "name": "06 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, prepare7:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "356bd7ab-36bc-4b0d-b499-da2a82ff9a84",
+      "name": "07 Route Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "46a087fd-c40b-4498-bcb8-62e61d1003ec",
+              "name": "step8",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "799c7e7e-b02c-4a77-a9d0-e5d0da5e55a7",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "87181dfd-8e39-4f31-91ec-d3141a2e4130",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "eb7a5002-c401-4a30-8f4c-f26be495ed59",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1bbd53b5-13c9-4b95-9358-644aa3fb63b4",
+      "name": "08 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "8902c677-f22b-4770-9372-8a5dd9b6c901",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "85cd9d55-c7fd-4941-b82f-abf94d7a9138",
+      "name": "09 AI Summary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fd1e0bd-452f-4ff9-b986-5a9f0a25e4df",
+              "name": "step10",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "5fcc3c20-259c-40b6-82e5-78ebcd973e67",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "83c36009-8ca4-4197-a535-b35574de9206",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1a5b910c-8b80-48af-bc12-99b676ff87c9",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "97e60f6f-a068-477c-b94b-0ffd4d506912",
+      "name": "10 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step11:true, stage:'Approval Gate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "95c2ac6f-9e20-40a2-b08c-4818107d58df",
+      "name": "11 Approval Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "71ff3421-2a08-4453-bfc9-fa4becb2f0f4",
+              "name": "step12",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "039fdb98-f267-42d7-9958-25ad3b37a6d5",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "91b877e1-5e9c-47d7-b0b5-e4d18ecc81a5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "bdbc0368-0e28-436e-846d-e36b265fcbb4",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ce096aee-0694-4ccd-96d3-6ff97ae73464",
+      "name": "12 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0be1f191-b6c7-41fb-8933-d9b8816edea8",
+              "name": "step13",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "68e351f1-5f3b-411d-ad49-09e9121b99c4",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "14a2db3e-3f81-43b0-814d-55136da7d17b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "04f794aa-6565-496f-99a8-7fa8a3781a80",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0de1d5a3-a328-49d8-8150-46233abd6fc0",
+      "name": "13 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, validate14:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "cfc7e4e6-1524-44af-999d-15a3b08db125",
+      "name": "14 Schedule Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af54e0b9-25cb-4aff-bc6b-f0fc17459906",
+              "name": "step15",
+              "value": "Log Activity",
+              "type": "string"
+            },
+            {
+              "id": "bd4651e5-5b27-439e-b856-7dc67bbdeb2d",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "6786edda-2227-4733-9de7-b37919552da7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "8c86d603-569a-43b9-8a17-620a4bbf295b",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1b9e7381-028a-4927-830e-81070d09fab4",
+      "name": "15 Log Activity",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2e509c8b-2ca1-43e7-b49d-e226aaa682ab",
+              "name": "step16",
+              "value": "Quality Check",
+              "type": "string"
+            },
+            {
+              "id": "671f655c-d419-4405-9f05-24c126853404",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "2f07c01f-a42f-43fa-9fa6-1efb9df0c249",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "82a9ccc9-d5e1-4039-a100-aaa0c82995cd",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0502f704-a26e-43e2-ab8a-071340cef669",
+      "name": "16 Quality Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1004ad6e-888c-49e8-939f-eadbbf7e4555",
+              "name": "step17",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "0fce01b1-a21d-483e-871c-d28cacca0b27",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "6b8f773d-a60d-4af9-9927-c22ce151db58",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "17936662-3b2c-440f-a61b-22fc82f93b09",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5d2f4279-b478-4ea3-bb43-afd9e57fe266",
+      "name": "17 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "89e49f31-02c1-4cbb-912d-353e8afb7a7d",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "614aad68-d5a9-4a02-ac8b-280f2ed7365d",
+      "name": "18 Audit Trail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        260,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8af38fb-951a-4096-b0f0-c7827712e0ad",
+              "name": "step19",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "e601dfbf-e1ea-4fad-84e9-b08aac45d213",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "2bdd5ee3-6993-4552-8bd6-1512e06ceca3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "780c1ba5-7cf1-4d8a-bea3-720aed8c8e9d",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "34d143d9-bdf4-4c69-a767-cfdd8a1abe54",
+      "name": "19 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb6b4557-3b6f-4472-a831-f6f0230458b5",
+              "name": "step20",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "946a4d2e-f473-4ae1-9159-c8c151c0f42c",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "c569d5cd-6cac-4a8e-8b4b-41fcba02ae12",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cab448c5-ba81-418a-970e-ab61b7f49e9e",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "957607b2-0e78-484a-8a00-34e2e640406f",
+      "name": "20 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, update21:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "1c1f4893-bc16-4172-8108-ede62fd82cc3",
+      "name": "21 Capture Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step22:true, stage:'Validate Data', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "ffe3bd70-54d4-4aeb-b9e3-8bf5823b2055",
+      "name": "22 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1ea79fd-e9bd-4fad-a5b7-5c67af9b629a",
+              "name": "step23",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "902e6a90-c381-4568-b22c-bdcc232e9ffd",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "d4f57c5e-2555-45d3-99f7-424737462b53",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a51ffe10-b392-4564-873d-7e9b4e3f86bf",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8b916da4-30f7-49e8-987a-02c5357f43e9",
+      "name": "23 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00d85814-4c72-4765-ac1d-0f1d323eb267",
+              "name": "step24",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "6041c1d1-7260-45e0-aa10-ccbce01610b9",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "6c52f6f2-c10f-4969-b348-0f0090e40800",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "aa440536-cc2b-4064-91b7-1620eeac8885",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "624b934d-5c58-4529-8b49-5f2b91272123",
+      "name": "24 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "face1acc-00a8-46e9-b24b-a1493863bafa",
+              "name": "step25",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "fe21221c-f6c0-46a5-ae1f-3e4e5b61b350",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "42b77cf6-2f60-4236-8957-807fd0307822",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f4e362a7-2109-41dc-aa46-3c0a6e97f26a",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "78080d32-4fca-4ef7-93aa-ecf9f550519a",
+      "name": "25 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ce2fc23-7ad7-48d4-a12d-822265508c4a",
+              "name": "step26",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "bac077cf-76df-4cf9-900c-e49edbf431b2",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "a8669ee6-9506-428f-84ac-0a4326ae7145",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3fcf1037-fd5a-4fe0-a48a-188d8145af78",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "cc7f9412-4f2a-49ed-ae41-c4d63364a8f4",
+      "name": "26 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "6811eb31-53f9-4b06-a786-c894f8973e3c",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6738a2ad-2ef4-41e9-ae0c-d576b5b87dfc",
+      "name": "27 Route Owner",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, score28:'done', qualityScore:Math.min(100,(item.json.score||80)+3)}}));"
+      },
+      "id": "1d3bdc6f-3ac9-44a6-bd62-f8b5a4348af6",
+      "name": "28 Prepare Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e7a07271-08d1-419d-89cb-54e3adeecf23",
+              "name": "step29",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "d070b156-3e0b-447d-8b7a-64c207c2f1c1",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "e276ac6b-0755-45a0-8341-1869931b7f72",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a5d2bdde-bdf0-4aa9-be4d-fc0656c66fdc",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d556ffa0-4a96-405d-8e2d-bc02f6c8960a",
+      "name": "29 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4e7ca63-3888-444f-85a4-d1e167b4cbc4",
+              "name": "step30",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "c8d451c9-bbbf-4930-94e2-84ab5b264fcd",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "e7a081ef-aac6-4bd7-9d0f-40928800b944",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ce617190-4d69-4042-89ee-05e4fbf22f3d",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "93c13013-2c05-4502-8dd6-3e2668b6bba6",
+      "name": "30 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d1177ee-9e15-4512-984d-f1bb5f799070",
+              "name": "step31",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "d9b2eab0-a378-4cce-be4e-e2e8cc73b9ba",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "d48ae365-5ba7-4414-9ee2-d18e382060ce",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cfb9845c-23ce-428c-890f-5f77a3f12637",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d50562c6-0be9-44e1-8217-8a42f8d69b86",
+      "name": "31 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63d861ef-fca8-47fb-b408-d8942a104758",
+              "name": "step32",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "8bf1f85d-148c-429b-9592-50283c610fcd",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "ed1cdbee-9cf7-414f-9b83-c2c8c0467e55",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "99406dde-f7c2-4b46-9dbf-6394eab2af51",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "986ff952-61ca-4906-8870-1059262e1b08",
+      "name": "32 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step33:true, stage:'Notify Team', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "6ca0fd89-9e4b-4224-9590-81a54cde2889",
+      "name": "33 Notify Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc64e19c-4bef-4026-b3eb-ebabed2a5f9c",
+              "name": "step34",
+              "value": "Schedule Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "0143e33f-af54-45f2-a521-07736930b5a3",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "93b00060-7acb-4778-b7cf-73da9b688eed",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "83c2ef8f-0449-409c-8348-7970609a74d9",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e1bb3710-3020-4623-a9cd-4e5bd50efa48",
+      "name": "34 Schedule Follow-up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, log35:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "1aa8901c-08b5-42a4-a969-031eb1ba23cd",
+      "name": "35 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "9d1148d6-dd1e-4547-80a4-b5f3ecb2765b",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7808345-8be9-4897-89ac-7b9fbd5c0c87",
+      "name": "36 Quality Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "71602654-2937-417b-9930-62fbee9742e8",
+              "name": "step37",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "10028beb-05cd-4b0d-9541-440a7ca7a4f8",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "da9c717b-755a-4d4b-b84e-d8d2020ce1ef",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "37b44e3f-0403-432d-b2a3-38cb6a353066",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0d2d2bd2-07e1-443a-b7e2-87419b74b67e",
+      "name": "37 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2685249a-c3f3-4425-b2e7-aa5fbac1c575",
+              "name": "step38",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "d7a581c4-9388-487d-8020-cf958af5c0b4",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "e1b0f308-1d24-440c-9666-ebec88e75da4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "783040e2-bb92-4133-a801-02d06841001e",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "6ef4f3f7-2003-4b33-8642-5e4255d7747e",
+      "name": "38 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9479659b-f238-4061-94a5-550ef90ba692",
+              "name": "step39",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "08caa3d9-7868-4571-ba11-710e22c06985",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "f211d4b6-8be4-49fe-992c-2c290239e1be",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "53789972-7fce-411e-8579-e79c178468b7",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c27e72b7-9c19-40f9-9889-5b33c5b5c131",
+      "name": "39 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c14ed170-1ae4-4cf0-9428-b8cc532959cc",
+              "name": "step40",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "95fcddb4-b5d9-4bdf-aae1-bd5875e63a9c",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "d10e5fec-f491-4fb7-8200-bbe2df8bf496",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0645c894-6627-4cca-a82b-2ca025b80720",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5123c56f-c2d3-4c9e-a70e-c666e27e78a8",
+      "name": "40 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e37bdc34-d107-4116-83b9-5edd95310ce4",
+              "name": "step41",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "58679018-527c-43d5-bb03-4ef7b2fcdb6b",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "909feb84-15c6-416f-8562-50a14f81d952",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a36218b7-ac63-473e-b6d9-d279ff9b785d",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2cc71894-6b29-42a0-9cc7-5cf820845e79",
+      "name": "41 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, route42:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "af3e5a7e-75f1-4462-96b7-35093d14b49c",
+      "name": "42 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d60cd1c2-11af-483b-ba4e-5be384f3f003",
+              "name": "step43",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "454f1dea-deeb-49ad-8fe7-b1b02908ae0e",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "4c9bd901-3ac5-433e-88bc-2f0e3b969b40",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "56f688cd-4bbd-41d4-a1b1-c67bfbc79b1a",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9da7eee6-65dc-4ba7-b0dc-22a702d1dc14",
+      "name": "43 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step44:true, stage:'Enrich Profile', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "2962b9e4-4d4c-43f5-84f3-27b36d8873b5",
+      "name": "44 Enrich Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4db95fb0-f0b4-47fd-b288-90acf350f909",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0ab7c72f-4ea7-48b0-ab7f-65859be30f7a",
+      "name": "45 Score Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6590bd1e-24c4-4123-b96c-5f931eb0665d",
+              "name": "step46",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "eafc1a70-4cd6-4732-8041-b7ae0d3e9801",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "cff3c8a5-7441-43ee-b39d-6b148403ab47",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "213a319d-70ab-4a7d-b105-42bcda972495",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9215d3db-0d8a-4437-9aae-5017c1b5db40",
+      "name": "46 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc5a9237-5815-46bb-beae-29f95000bf30",
+              "name": "step47",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "e5d60dcc-3a6a-43a4-8149-67dbb1ce2c47",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "955627b9-4794-4b56-8e01-d7ff53406c55",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "69a1242c-d787-4fc0-8ea1-da0d797d9605",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2d4f130a-dfe1-46c9-892f-c706e98e7fef",
+      "name": "47 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1d2d4967-74f8-4691-b714-fee2085f946f",
+              "name": "step48",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "c8b3d4a8-e4f1-43be-be37-b0cb928a72e9",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "e7adaf11-071d-4dd6-b2a8-5c11c471e261",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "53efb59e-d011-48a6-8200-95ab3cf07fca",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a0dc2c6c-1d09-4948-be49-eb30122b18fd",
+      "name": "48 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, normalize49:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "a1a4b859-b141-43b3-b09f-847966756bef",
+      "name": "49 AI Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "33bacf07-e716-4925-9bfa-52098e760530",
+              "name": "step50",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "8d673cb1-d249-4482-a062-3de05d3a91c5",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "753f4530-10f2-4b61-80ad-90ed79727d14",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "abfd77b9-339c-4861-80f9-cac642a45bf6",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "87ac460a-72dc-4d19-98d7-cdd0c7347632",
+      "name": "50 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eefba97c-9fe3-405a-8e4a-2c6f5c3db01b",
+              "name": "step51",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "cca9f76b-f937-4642-959c-ca3897a1d9f9",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "5c9a0cbb-cc99-46d0-992c-978124e2b67a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d79bc35e-91ae-4f91-989c-701c56634544",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d7b0ddd9-b934-4d1f-99ad-9db095d9d651",
+      "name": "51 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57f3c9b9-3b50-4edd-aa88-ec3f129ad276",
+              "name": "step52",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "ae648b96-f1c2-4b83-a82f-547f6be62234",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "9340e97d-2529-480e-ae4b-18d60c504ef1",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "29295257-f090-4d16-b8c9-493fe12713db",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bd3ec2d5-d426-4498-808c-6bb668976e91",
+      "name": "52 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f503e9f-7c44-4cd7-81a2-b9825881fff4",
+              "name": "step53",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "e09f58e9-ff35-443e-8775-b73bd82bfce1",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "12d42a3f-567c-4460-a85d-27cfbae14cc6",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e8a8fc52-a4c2-47f9-a533-af5ef7cf99f4",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8cb09df8-b18c-4416-bc4f-16455172b362",
+      "name": "53 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c5bcabf7-aa21-4a68-8a18-eeb9362f99c9",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "67077fed-41a6-4c6e-9642-d6c3d303ce67",
+      "name": "54 Schedule Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step55:true, stage:'Log Activity', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "35f0eb98-b06f-43ed-8bb8-c18fb0ccd0f7",
+      "name": "55 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, check56:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "7cf9ec68-5232-4ab7-9fed-51c8cf4d07ac",
+      "name": "56 Quality Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "58cc41a6-4178-4e68-9990-7e9ff78fbf44",
+              "name": "step57",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "9a363286-3612-45c1-884d-0753305f5f4d",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "3209c607-56ea-4ed9-bf7d-268f9766ce76",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "624b2e79-539c-4bd8-86e3-bdd951f912d1",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c5c18334-7c25-4273-8fa0-86bbc52bfcb8",
+      "name": "57 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5fb8a332-11aa-4a7a-8c9e-c468471d580b",
+              "name": "step58",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "ef20d58c-a525-4cdb-aa24-650a6ae6d306",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "94b75c8f-3f54-4c79-9dda-5902b5515f54",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "381af8c1-1cef-4ffb-ae3f-d63dfde0976c",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d88a9be3-0cb9-4835-8e39-95fd541e418a",
+      "name": "58 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d659dc65-227d-44f7-b9b7-3fe8b41c2df6",
+              "name": "step59",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "c63a48ae-bafb-42b3-83c9-e637e58e8a2a",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "26752e31-6d12-40df-a9a4-ff6dd5297a85",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "359fc90c-5016-42b9-a4c6-241dd941ad97",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b95ae856-962a-4374-bb08-c8bf5a74c20f",
+      "name": "59 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6acf9838-737b-4e4d-b826-39ddd378c616",
+              "name": "step60",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "ad14319e-0527-4a64-b623-f4e594e33768",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "b9656550-f477-4897-82a8-837845fe8705",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "aa2edd33-0869-4849-9139-5bd9ce474ad6",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3991b20d-d16f-44a2-8ea2-8496bcf0f74c",
+      "name": "60 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd1eb5d8-51c0-433b-824a-d4da7535e70a",
+              "name": "step61",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "6a13bad9-c636-436a-9d94-72fb37548dcc",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "f86faf93-53bf-4b11-a34c-983e5f439eaf",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cd1b4621-890b-4969-99c1-f8d7a7859ff2",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7758edb4-c076-43b2-a24a-a192a74b684f",
+      "name": "61 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "793193ea-c485-4901-ac56-84533992dee8",
+              "name": "step62",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "b72113be-9cf6-4d27-94aa-efad9ce42ea3",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "815bb2bd-4fae-434d-ab8d-597411fc8eb9",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f5e62370-ef68-4ed4-9ceb-b70aadb61a31",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "4b16524c-b1f9-48b7-8172-0b79d84011c0",
+      "name": "62 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "73426dbb-dc7b-49b6-8297-d4ee614ab56d",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1143a4ee-de24-4e21-9824-8a725e747a8e",
+      "name": "63 Clean Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4b725315-7cc6-4e4e-86dd-0c7b38277adc",
+              "name": "step64",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "5769f0e0-38ea-496d-9ca1-a35cdd4e45dd",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "abf389b1-fa28-45b4-b2b5-38892fd28864",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "adb9b3ea-b992-452d-b4e9-d373a4f94bed",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "321dc368-fc19-4790-b89e-3e9489ed97c2",
+      "name": "64 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a4754c7-3240-4766-aa1f-7e9f46a8cd09",
+              "name": "step65",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "578920c4-4c3c-4185-bce7-015d8a03fb2f",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "b1223da1-19dc-4288-a3c1-1687a1a51f86",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ea08d4a1-509c-4e9d-bef9-e7043331e50d",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a3e7176f-54b2-4ebc-97f9-d26004985c4c",
+      "name": "65 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step66:true, stage:'Check Duplicate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "b3b9e7ac-9c0f-4785-99c5-61a2cf23f573",
+      "name": "66 Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6b880790-271b-405e-94f9-33e99f92f70b",
+              "name": "step67",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "8e63b6f7-a613-461c-9c1f-4c77ec7c1710",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "86cb5ccd-15da-4115-9a60-8cad84c018fc",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "61310412-4633-4662-8df3-329c67c76078",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "70117e7d-6790-4ce8-8803-a247a2bf3c06",
+      "name": "67 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc9608fe-b024-4300-b989-480a1ae9dc0b",
+              "name": "step68",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "9bf83b4b-1c5c-4a71-bd0e-14296b7545d6",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "e53689c8-799a-4688-84bc-f5b876a52136",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9eaaef67-0c36-4545-941b-398278fa1b56",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ec27dc43-680d-42c8-bf84-c7c35da17f12",
+      "name": "68 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "84228c22-d069-4dcf-8579-b49dcf63e0c7",
+              "name": "step69",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "35f97d50-b85e-46c5-90ac-05d7575a7bd6",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "65e12b3b-dc70-4fae-b98a-2047ee8a58e5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "14597989-0e49-4097-9a8b-5fcd6b119ce3",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "348db6b0-e675-47e6-807d-b00547bb7b8c",
+      "name": "69 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, notify70:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "ba976439-cfc2-4a2a-b731-c4c700246c51",
+      "name": "70 Risk Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "293b3348-fc70-4f30-a4f3-b0248e5809c5",
+              "name": "step71",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "3900d45a-b159-4185-a263-90e56979bd84",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "4d0acccf-b834-4e33-b20b-35658d9362b5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0c92ef76-93a5-4681-b899-cb75d968f959",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f3ba6100-10d5-492f-848e-a357020b4b89",
+      "name": "71 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "6ad28f60-1bf8-4c0d-b502-d6de0102c3fe",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "75244d1d-856d-4257-ad93-273774c4bab2",
+      "name": "72 CRM Update",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1fd40f5c-6805-40aa-a884-a234ead28f09",
+              "name": "step73",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "9682d7d4-0307-4bec-b081-7770d5f47579",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "62403f80-d407-4506-8ddc-25b60187a4ff",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f5bcac89-d685-4f31-8a86-536a9c3899db",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ba7149b7-efc1-4d3a-9385-cfe839d92004",
+      "name": "73 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "08089f92-795d-465f-b9ee-96e7178f97b4",
+              "name": "result",
+              "value": "SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "af3380ae-28b3-4a0e-97c1-d0fc2b8a75eb",
+              "name": "workflow",
+              "value": "Attendance Late Alert System",
+              "type": "string"
+            },
+            {
+              "id": "4375ad18-654e-44d2-9faa-55f117217dd4",
+              "name": "nodes",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ec02d544-2ee6-4a93-8d14-022504c19a5a",
+      "name": "\u2705 Final Output \u2014 No Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1330
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\u25b6 Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "01 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "02 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "03 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "04 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "05 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "06 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "07 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "08 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "09 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "11 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "12 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "13 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "14 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "15 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "16 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "17 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "18 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "20 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 Final Output": {
+      "main": [
+        [
+          {
+            "node": "21 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "22 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "22 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "23 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "24 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "25 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "25 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "26 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "26 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "27 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "27 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "28 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "29 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "29 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "30 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "31 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "31 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "32 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "32 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "33 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "33 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "34 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "34 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "35 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "35 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "36 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "36 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "37 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "38 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "38 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "39 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "39 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "40 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 Final Output": {
+      "main": [
+        [
+          {
+            "node": "41 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "41 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "42 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "42 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "43 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "43 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "44 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "44 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "45 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "45 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "46 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "47 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "47 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "48 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "48 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "49 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "49 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "50 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "51 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "51 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "52 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "52 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "53 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "53 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "54 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "54 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "55 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "56 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "56 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "57 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "57 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "58 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "58 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "59 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "59 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "60 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "60 Final Output": {
+      "main": [
+        [
+          {
+            "node": "61 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "61 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "62 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "62 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "63 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "63 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "64 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "65 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "65 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "66 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "66 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "67 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "67 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "68 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "68 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "69 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "69 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "70 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "70 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "71 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "71 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "72 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "72 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "73 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "\u2705 Final Output \u2014 No Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

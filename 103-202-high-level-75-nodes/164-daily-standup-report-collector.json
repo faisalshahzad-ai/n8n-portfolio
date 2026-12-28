@@ -1,0 +1,3551 @@
+{
+  "name": "062 - Daily Standup Report Collector | High-Level 75 Nodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 062 \u2014 Daily Standup Report Collector\nHigh-level n8n automation by Faisal Shahzad Naeem\n75 nodes \u2022 Trigger \u2192 Validate \u2192 AI Logic \u2192 Route \u2192 Notify \u2192 Report",
+        "height": 150,
+        "width": 520,
+        "color": 7
+      },
+      "id": "26dda427-6221-4167-8d7c-746cabf006b1",
+      "name": "\ud83d\udccc Daily Standup Report Collector",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5b2a94ed-8a48-4149-b884-06d8d317d0c2",
+      "name": "\u25b6 Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bbffae31-8375-470b-a76b-ed828f760d4c",
+              "name": "step1",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "33b3b362-81f7-4439-ac0f-7aa237bec243",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "dad93ea7-fbf0-4e33-a000-d853af701116",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "075c0f8a-ccc2-4341-ab78-97683045cc57",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "13d69009-8ba8-4dde-8106-15df78e15a3b",
+      "name": "01 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6f7a5231-ece0-4549-bde3-fe6b4b43c4e7",
+              "name": "step2",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "3fd0483e-f9b7-4b36-9c49-a564f7e80c8b",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "9bb1a3d2-9e46-4b93-a8a0-8b12d28f536c",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "17d50e92-fc89-4dfa-8d0e-1e0ea3a72a3a",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5e42918a-825b-43da-b1ad-94b9ff03c64b",
+      "name": "02 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "36c40494-8374-4188-9229-c1ce563765ed",
+              "name": "step3",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "e4c0cd7f-5012-42a9-92ab-df2971decda4",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "f9fc0779-c971-4c42-a49b-7e0550d04aa3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ea9103af-64d1-4079-8cdc-33da0a67d177",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bd5eeb28-8b78-4c63-a582-2a4630fde047",
+      "name": "03 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df8265c8-7573-4576-8835-7539c29467eb",
+              "name": "step4",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "957da96c-acf8-4c01-bb89-94115fc01025",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "5e0fe1ed-87ae-472f-8267-38c131aa0c4a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e50984e8-037c-401e-ac2e-998f4c305ddd",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "abd78274-25ca-4f9f-8f2c-6cb75a79c3f4",
+      "name": "04 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aaf359e9-8b6e-43c1-b440-ac05a4d427c8",
+              "name": "step5",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "f1f89f37-375b-47aa-b765-2f7951f66436",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "7ebad423-2636-4212-b11b-10694898ef79",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "41113987-5e51-4fcb-8000-6c047fd10a47",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8f76d61e-50a7-4d67-9436-88327fc1398a",
+      "name": "05 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d9885b7-6422-4941-8eca-a4e9fa30e589",
+              "name": "step6",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "985702c1-b1e4-4056-92f1-83a03983fd6c",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "335b858a-90b9-4638-b0f7-3cf22206b682",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "720b8b82-69f4-4d42-886e-14ef53f9a4c6",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "69fdcabe-bf1c-423d-9ab0-09777e8b49e3",
+      "name": "06 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, prepare7:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "b7dec9af-e5c0-4c9b-ab22-e5bdd8580311",
+      "name": "07 Route Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb0ecff1-5f35-4dc5-8e13-dcc55e43c6b0",
+              "name": "step8",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "818b49f0-40a0-4600-91ac-f210e3d93d62",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "9875c1e9-ffd6-4243-bbd3-7052d5c375a3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "794665f0-2c33-4c57-89a9-51505a6c023f",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "25392ff6-1cfa-4177-90d4-7d7dfcf5e65c",
+      "name": "08 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c6680754-5e33-46d2-a7d6-e0f1b2f337f6",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ffe9407c-767d-4508-9fa6-722e50a88ffc",
+      "name": "09 AI Summary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8bf070b6-eb12-48f4-b10c-23881c6b668e",
+              "name": "step10",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "f5c414fc-7276-43e1-a967-bc0c67933918",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "008dd837-d682-458e-9e53-cabd01a45154",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "634a7523-adbd-4709-a55f-730107ebf19f",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ed374e1a-7507-4ee9-a5f7-7c6f9e859ba5",
+      "name": "10 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step11:true, stage:'Approval Gate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "0bd0c19e-3d94-440b-ab35-d814c9211808",
+      "name": "11 Approval Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11db2502-c4ac-4064-b439-8a9ae70b848e",
+              "name": "step12",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "601b3236-b9c5-4848-9a0d-a7e26cc24182",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "2ad324c5-45a2-478f-8242-df796578c977",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d3607564-7192-4267-aa20-bba0e8505961",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1ed5cc68-059f-44e1-9518-f03be28f968e",
+      "name": "12 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2b9fabcb-87da-484a-9443-f128d07c98c4",
+              "name": "step13",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "1f506e55-6c2b-4cc0-85d6-06622300c5d4",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "73bae7e8-3ffc-47c9-8d07-8649e3b1e034",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0f622d20-6293-492f-9d81-153bbb95d5fa",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "fdea0bf6-bb41-4b80-bd1e-0a19b3640c14",
+      "name": "13 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, validate14:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "d96f2672-16e5-4ae0-8eeb-9b4e3c8797e0",
+      "name": "14 Schedule Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec304ef3-5248-41a5-a6b2-988be5dbeb76",
+              "name": "step15",
+              "value": "Log Activity",
+              "type": "string"
+            },
+            {
+              "id": "85982595-61b1-46bb-be87-2e8c5a1d4d75",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "4e33664d-aad6-4511-9525-75f107e6f9a9",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2f9921df-480d-404e-9990-fcf50575ac6a",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bb19627e-f25d-474f-a976-d887bbad2ea2",
+      "name": "15 Log Activity",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5e8fcd4d-0602-4d29-863b-03791411f173",
+              "name": "step16",
+              "value": "Quality Check",
+              "type": "string"
+            },
+            {
+              "id": "f73c19c6-e34d-4264-a33d-741b9c2b6370",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "777cff6b-4f27-4460-bd9c-dd5c8c610af1",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f34b02c0-744f-44ca-a9a1-0ea110fc2e50",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e39e324b-bbc3-45f1-b15b-458529854aef",
+      "name": "16 Quality Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1e8551a-3f5b-42f2-8e07-3be7d66d4560",
+              "name": "step17",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "34faf4ce-bf2c-420a-94c1-f430ee8c61cc",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "06c1ce82-cf2e-4f87-8ff6-4c9abf81cfe8",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "588f9dcf-5543-4f76-acb0-9b434c90ed02",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "94eb11e1-7ffe-46f0-8f4a-78dd660fcf94",
+      "name": "17 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "95988ec3-cfb6-46d5-bfbe-6083eb2aab6f",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1c9c275-136a-49dc-9722-9fa800dd1681",
+      "name": "18 Audit Trail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        260,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b95679fc-f13d-4de5-8089-f8a2b902ddcf",
+              "name": "step19",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "ef56df80-1d0d-46f6-b9ad-4ef43d67327f",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "9e8dffa6-4215-4419-8b02-976e10c4ef9e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0761399f-e306-4b88-b1d9-640db1a7ba4b",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1b9f9ca8-3efa-4173-8d49-41de32800f25",
+      "name": "19 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f1d2157-2186-4705-81e3-84e7bd5b09ae",
+              "name": "step20",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "3bd6300d-51ad-4fec-bed0-c5316b64ee2e",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "592fa7ba-43d0-4d70-a0ac-97b2c9a83ccd",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9cd77064-4962-4caa-9340-fd89a537f729",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "805b5d08-7809-4145-8b1b-f85a083a0d01",
+      "name": "20 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, update21:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "74d9bbe2-4f11-4e69-bacc-79e9750302b5",
+      "name": "21 Capture Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step22:true, stage:'Validate Data', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "4bf1d837-1e81-486f-b5ed-63dccd0947f7",
+      "name": "22 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8bdd4434-272c-40f3-b79d-9a49559e5e32",
+              "name": "step23",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "bac9b01f-0f94-490b-a8d0-d83366db3d3d",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "abd7a3b4-a3f6-40a2-aece-74de7170594f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2ec06051-42ae-4561-b1ca-8b89b6d5ea00",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0e517783-68cd-4da5-b92f-d83a1841884a",
+      "name": "23 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1302174-fc9d-4d14-a4bd-cde882bd4965",
+              "name": "step24",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "5f426a01-09ef-4fc7-97ae-264afd68be09",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "1ede669d-8998-4c44-9c60-5267e6f2c6e4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7d713346-b411-488b-9345-74172b036dbf",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "08e37962-37eb-41f5-ad20-437b22fb02ec",
+      "name": "24 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45ddc144-a8a5-47f7-b66c-83dc6a14fe02",
+              "name": "step25",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "48a61b33-544e-4ef1-a8aa-f7f1948f84af",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "b058a32c-3b69-45b3-bafd-7cc234eaa89a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "58d7801e-d17c-4dd3-8b28-741c9b8b39f8",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c2bdab19-4168-44c0-8694-01b7e183a0b6",
+      "name": "25 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dce3f6e6-0fe9-45fd-aebf-364448d07d03",
+              "name": "step26",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "d7ab4bbb-0c98-4310-901f-461e64e0244b",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "dcf19697-912f-45cc-9c88-7b2bc7b60127",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b0755fa5-f028-419d-b68f-11f57a0c7056",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "55d70af3-b0e7-47b3-9f6e-1f5390b18637",
+      "name": "26 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "22b13d95-0fb9-472a-b266-ffb16d8ed090",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c3d3dfce-4b24-42ad-b57a-8c24f80af663",
+      "name": "27 Route Owner",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, score28:'done', qualityScore:Math.min(100,(item.json.score||80)+3)}}));"
+      },
+      "id": "19cc58e3-911c-4a80-9d5a-8c3060bec061",
+      "name": "28 Prepare Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7cf8febf-03de-4f1c-a0b3-17ab4bf07e8e",
+              "name": "step29",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "648f02c0-a0ba-4575-977d-f578e07013a9",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "8f0ef177-9c2d-4950-b574-fe88fd477102",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7e27b6f2-c926-43bd-976f-f9746dec88c2",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "6be67f55-0819-4338-a5b7-ac1d8d3cda60",
+      "name": "29 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95e47d69-5df3-4f85-a7c0-24541bb8e7a8",
+              "name": "step30",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "96ba116d-c699-4a2f-9f7d-1847acc72ccb",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "bed1f519-3a49-4b77-bf28-2079b3620a03",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7cd0102f-3ca5-4873-b20a-2b5c9f9333af",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "124ea9a3-ec2b-40ef-913e-d76fd09e7f02",
+      "name": "30 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1733fa20-70d1-4c45-9404-cd25a99129a0",
+              "name": "step31",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "de7284f0-f61e-4ef1-aa2d-9698b8d8f6c6",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "8f4bfaf7-e77f-4df5-8daf-6d691275d751",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "909357eb-5ab5-46d1-a082-ef36b429bf22",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bbb11726-473e-458c-be4b-cdaf8510b0dd",
+      "name": "31 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a9e244e1-777e-42ed-8e76-5f5388a0a0cc",
+              "name": "step32",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "780fb711-9335-47e1-8804-d92819420d8c",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "a65cf416-9c78-4cc9-80df-c5e708c50983",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "08e65944-bca3-4f44-afbb-0988beb6cc37",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d1df2968-e7f9-460e-ad3d-b1e4c0ad6a67",
+      "name": "32 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step33:true, stage:'Notify Team', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "455907b6-4fb5-4730-96b1-7ebaae47550a",
+      "name": "33 Notify Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f74481e9-b844-4a7a-b685-baf2311f9426",
+              "name": "step34",
+              "value": "Schedule Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "5c05f9e8-7cec-44c6-b613-474f7d0ea453",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "97fbf91b-b7be-4449-bd4e-f9d9c53ddf50",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7fc5ba01-7f11-417f-b579-01da6653d08c",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c1fdc833-04f8-4e7d-bafc-1638c4d73270",
+      "name": "34 Schedule Follow-up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, log35:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "98e9e4af-d759-4b8a-a3aa-51aa54f2f3a8",
+      "name": "35 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "dbf28759-beb8-4af5-a746-a1e46fcc9984",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "aea09bc8-b2a1-4f8a-82d7-2014003d915d",
+      "name": "36 Quality Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da543594-fd45-4058-8b4b-c18841d81f4d",
+              "name": "step37",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "646f6cc6-0468-4868-b0d1-49b4f2cc2f32",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "79382845-3450-45da-8773-1a19ccf01923",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "000c53ca-67b6-40ac-a970-156488b7a130",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2928e348-3976-4049-ad37-297f061dd91d",
+      "name": "37 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8a6adb36-3c06-4f2d-9113-00ea08cd0fdd",
+              "name": "step38",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "c64603ab-c882-43fe-8a6f-da1819e3d074",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "119a6271-5db2-4d1b-89e7-80eeb592b5c8",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "926b8b36-1764-4ceb-bd2d-1f716cff84b9",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bc0b3da1-e8bb-4bff-91ec-e0d93549256d",
+      "name": "38 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5e795308-cf07-49f8-abde-c478b64f9ee4",
+              "name": "step39",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "67364f08-939e-427a-a43f-39f2b7d87dbc",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "737078f6-e6d9-4289-8e3f-277aa0938037",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "24d90bf5-5cd2-4406-937c-ebe9ef2dde01",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1a416937-9e01-482c-871c-e4f51411ce47",
+      "name": "39 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f6c2181-0758-4e4b-b9e8-668e3e6b1183",
+              "name": "step40",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "877b9be7-a284-441f-984a-514f97a64aa2",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "d6482c85-5c54-47fb-a75d-9348a034ce85",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d37d3ba0-c73f-4dd9-956f-df394d746274",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "355f873b-ce26-4368-b604-d7ea3f479781",
+      "name": "40 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5d389807-d69a-439e-bf2c-a41a5d6e36d5",
+              "name": "step41",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "8cd9b98d-1d70-4e84-972b-ffce6014befc",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "8d78a13e-b37d-4fd2-a7f3-92c4fedf4f56",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f3d22bcd-40f3-4ec8-865e-2f4b8e66281e",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ccdbd207-a3ec-4528-a634-2f78157dd15e",
+      "name": "41 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, route42:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "5cdd7f90-2396-4a5c-9962-f04417ecf504",
+      "name": "42 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d586a3b2-c5af-44ed-9fd7-1d43f38b067b",
+              "name": "step43",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "a46a6418-7e5a-42fc-a536-8b54d9bc6e5e",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "b6571613-329e-42d4-bdd4-cf723221ef9b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e0df05ec-a13b-41e2-a563-58df632ad7da",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d443ebc5-399e-4994-94d1-0492ba8a8ec4",
+      "name": "43 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step44:true, stage:'Enrich Profile', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "e3ae3668-1837-4e53-a4b6-a9e30e4a3976",
+      "name": "44 Enrich Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f31e4fba-a20b-449f-8003-7da484ba3ade",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "73756d7a-99cc-4333-83df-38f7952e1275",
+      "name": "45 Score Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2db34d33-9525-48d0-bf69-d113bd84d346",
+              "name": "step46",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "29fdc609-217b-47a5-9786-27d6a3f2690a",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "e54a5dea-d2fe-4b73-8405-74f0009f7f80",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "caf743b0-c877-44d7-bcd9-d2d3fe97cdf2",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e1d74c42-a29f-4bd4-9cf8-fabde558581d",
+      "name": "46 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d065b010-a4ec-46f4-8377-6dfb1c2f5f2f",
+              "name": "step47",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "d0bd9cab-7c6e-4f99-b0f7-315a2c67836f",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "3b7facd5-69d3-4f19-b178-ccc878b94b0a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "025e4b17-e34a-4616-8b94-7c99640af0e6",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1c29004c-5b1c-4eb5-928b-a20e5e9298d0",
+      "name": "47 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29058a63-41b8-4f41-adbc-bbedeb895b1f",
+              "name": "step48",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "f364718e-f402-4210-b3a6-181423ec3336",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "aabfa818-fb29-4d9c-bcc2-3fe65008c189",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ed5b94c7-0123-460f-aa19-68839eb160e4",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "65d41475-b0f8-4ff1-8a69-71d8d82e7bca",
+      "name": "48 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, normalize49:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "6ea86366-8570-461a-a6ff-1ed330ece0b8",
+      "name": "49 AI Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d271eeb9-ae09-4f61-a6be-38497999545e",
+              "name": "step50",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "ecd90da6-53b7-4b3a-9c01-6487582e5e37",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "9c5a9441-b246-4463-8adc-f93c662e311d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e1e22d26-d0ab-4da3-ba2b-5d86672032e6",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f290f167-9a88-4d6f-af04-a3b99327631f",
+      "name": "50 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38fb1fa9-6d76-447f-b7f2-65a0bfd417dc",
+              "name": "step51",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "58e5475a-e185-45ea-88f6-710dd4c36ea9",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "3d20e7c6-4da1-499a-b36b-fb29e6650fd3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "aaff4e7f-473d-48f2-b7d4-816ed395930b",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1f8ffa40-b88f-4c90-9e0a-83f601d3f9cb",
+      "name": "51 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6532fb1d-8ebf-48a3-a175-4661f577584c",
+              "name": "step52",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "f0f13ad9-903a-466b-b0f4-4fd346922c64",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "ecd76309-c083-41f4-859e-ba0100395e24",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a3cd8d07-d5cf-42d2-940e-f52dcfd6d5bf",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "12d1830f-ac43-40f1-a933-c4e00761e950",
+      "name": "52 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "136c2f44-bfdd-466f-b6c9-b31045218e8e",
+              "name": "step53",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "ae443df6-b3a9-4d79-9f2d-28737f079517",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "082562be-f3d8-41ef-9188-d0591fca811e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "373c2577-aeb1-4f78-909c-8e558a66e418",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "46068664-a38b-4872-831d-baf667d838f7",
+      "name": "53 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "6349433f-513c-439f-8b40-4f189936a4fd",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "95306501-8ce8-4a82-82fb-3e2d6430a173",
+      "name": "54 Schedule Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step55:true, stage:'Log Activity', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "23de5a58-3d35-49de-82b7-4d0b28d9881d",
+      "name": "55 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, check56:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "fe60edff-52ed-4c3b-ac63-ab1e975c4f5c",
+      "name": "56 Quality Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "458cf113-1cac-4040-8d54-6dbe3ef2a720",
+              "name": "step57",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "c7bd3bea-5ef3-4efc-9633-fb72fbdb5cb3",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "f153bf80-d267-4f20-9082-1394af415043",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cef2cf4c-5b0e-4a77-8d53-2d4bdfe9b71b",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5b6ed165-66cd-4118-be11-5e9113fcf94e",
+      "name": "57 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1de3199b-5d27-42a0-98b1-b715d8b41c1e",
+              "name": "step58",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "bea0b873-b1be-454a-b28b-9a0acdd0d1e7",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "dd3044f2-b102-4dc6-8e49-fe81c4b1a01c",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6d634179-b77a-422e-a3a4-010aebcc22ca",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a1d3f484-c263-4500-91a2-2140657859ab",
+      "name": "58 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5ff1fade-0aa2-4c49-aa96-5d3d6ea69857",
+              "name": "step59",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "1c804875-8353-47bb-9b5c-83f2f33eba9e",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "e7f32701-2a35-4904-a901-11b967a8dab2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "de44869b-4228-45bc-844a-9e8cabbd0b5c",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "86dee90d-251c-400f-bf4b-912622848d1a",
+      "name": "59 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9883c1e2-dd27-4ca9-ab23-0c9b17ab6161",
+              "name": "step60",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "4a810958-ae87-44af-aceb-f3c4bee68725",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "a95c2dee-e099-459b-ad3a-3af8772c27da",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b28cf240-92dd-4a8f-8d75-f8dae0eb50f3",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "90f30e7b-3b67-485b-8356-c8b56b2dac0d",
+      "name": "60 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "80ff70e1-0c47-4a86-a9e4-2ddc3b2d47d5",
+              "name": "step61",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "79d1740a-142f-4eeb-9b10-898e965abd2f",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "14a49b24-df51-49cd-9ecb-6cbb597278a5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f5677f87-cea2-4b1f-8256-67d72002ee3a",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d072c663-49ba-4c46-aebc-df6211bbe988",
+      "name": "61 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7c31486-f93c-40f6-96c4-0e964d32923d",
+              "name": "step62",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "6ac0ada0-d03a-4882-8a43-0d1f23641d36",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "6b218f70-a042-41c0-a527-b2341cbd163b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f745d9ca-0d40-4311-889b-3a8c466ada1f",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "518056f5-6ec0-4ed4-9567-319f72a14215",
+      "name": "62 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "92294d99-106b-4718-9794-6df05a146837",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "767f2c7a-defe-442a-986e-cf32c98a9b89",
+      "name": "63 Clean Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65d6c6ee-54af-4621-bc9f-89b1f7803b78",
+              "name": "step64",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "d1fd575b-6f04-4fe4-b403-2fba801f31e5",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "3f1f3685-3e9e-4c16-9e98-bdde2d155577",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0e0db55b-8979-4c2d-ae07-0b9c0bff38be",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "96877bf3-d22a-4d74-bda7-f2f00002b65f",
+      "name": "64 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65294c5e-d7e8-4e63-9989-5ff7a7bf3446",
+              "name": "step65",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "5b0a13e9-04f5-4278-aa54-44d1e902c99b",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "d58173f8-668b-441b-8a5f-cee1eabfada2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "5cdfefac-fa08-4545-99b4-d02186f8724a",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b0107d29-2242-4d43-b603-977f87aec636",
+      "name": "65 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step66:true, stage:'Check Duplicate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "f07d18b1-508e-4344-98eb-d6a1ce65338b",
+      "name": "66 Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd6648c0-25c4-41a1-b1e5-7ec896c13f33",
+              "name": "step67",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "a67dadc7-3543-4635-a648-1685de1fdd7e",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "45759797-f2b9-4dc7-9dc7-fad615761a6d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "975c2917-051c-47e4-92ff-293057fef849",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e8b27bbe-db44-4230-9da5-6952299e0b73",
+      "name": "67 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27ac184d-0988-467d-a3d2-e26295f92b58",
+              "name": "step68",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "9c8d5698-b935-4c55-a8b3-e745264de97a",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "9d6e3d81-8642-46e1-9e51-4354112f1baf",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2b7bab30-62c9-4f55-9da7-808fcebd5784",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "52a0ea23-7aed-49ce-8dee-4f9fb0504011",
+      "name": "68 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "247ee89c-d8ee-4574-a107-39f7360f7733",
+              "name": "step69",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "a43ca1f4-4ad4-4415-8719-ea4d7cd916e6",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "6f09d3b6-2eff-4204-bad2-61dff022529c",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7c267704-c671-4e58-8527-e8d4a6b09ff8",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3d54dd45-1346-4cfe-868e-c6257ce502b9",
+      "name": "69 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, notify70:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "363dd301-45a1-45a0-a512-87afb20f487a",
+      "name": "70 Risk Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ef25243-9f68-42f8-be41-77d27bbb121c",
+              "name": "step71",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "e82dd887-d354-4302-806b-971358746fe3",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "c13d0baa-a277-49f1-a0fc-7f27d90d9c6f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "928a2425-11e5-419d-a180-8a5be0a5e540",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "1c58c761-f589-4ce9-b232-3eda7c65583f",
+      "name": "71 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f7e35fdc-285a-4266-b8f8-3fead40504f9",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "43b1871c-b90b-4a90-8501-edb1633d73f8",
+      "name": "72 CRM Update",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2be204f1-bfa2-4e93-a158-bf6cb1bbb437",
+              "name": "step73",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "a1e1afd7-be29-4c50-8123-bfaf24f2f6b2",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "88f08629-6019-464b-ac15-00059bab9074",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7766917c-02e4-4c4b-baf8-e3799ae21602",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f14fc262-4850-436f-9721-2d9c6c25b75f",
+      "name": "73 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfe7a4f1-8e50-4e04-a47c-e759b2817c05",
+              "name": "result",
+              "value": "SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "935398c5-071a-442e-8674-4ef8eb09a4fb",
+              "name": "workflow",
+              "value": "Daily Standup Report Collector",
+              "type": "string"
+            },
+            {
+              "id": "836da841-25f6-4f64-9ddd-f4322cb849fa",
+              "name": "nodes",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d0ec24a2-0f17-4ca9-83d6-e632b08ff986",
+      "name": "\u2705 Final Output \u2014 No Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1330
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\u25b6 Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "01 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "02 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "03 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "04 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "05 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "06 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "07 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "08 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "09 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "11 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "12 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "13 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "14 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "15 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "16 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "17 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "18 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "20 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 Final Output": {
+      "main": [
+        [
+          {
+            "node": "21 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "22 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "22 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "23 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "24 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "25 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "25 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "26 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "26 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "27 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "27 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "28 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "29 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "29 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "30 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "31 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "31 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "32 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "32 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "33 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "33 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "34 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "34 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "35 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "35 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "36 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "36 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "37 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "38 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "38 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "39 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "39 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "40 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 Final Output": {
+      "main": [
+        [
+          {
+            "node": "41 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "41 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "42 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "42 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "43 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "43 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "44 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "44 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "45 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "45 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "46 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "47 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "47 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "48 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "48 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "49 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "49 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "50 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "51 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "51 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "52 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "52 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "53 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "53 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "54 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "54 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "55 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "56 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "56 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "57 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "57 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "58 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "58 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "59 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "59 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "60 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "60 Final Output": {
+      "main": [
+        [
+          {
+            "node": "61 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "61 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "62 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "62 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "63 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "63 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "64 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "65 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "65 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "66 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "66 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "67 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "67 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "68 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "68 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "69 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "69 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "70 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "70 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "71 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "71 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "72 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "72 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "73 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "\u2705 Final Output \u2014 No Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

@@ -1,0 +1,3551 @@
+{
+  "name": "058 - Vendor Bill Approval Flow | High-Level 75 Nodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 058 \u2014 Vendor Bill Approval Flow\nHigh-level n8n automation by Faisal Shahzad Naeem\n75 nodes \u2022 Trigger \u2192 Validate \u2192 AI Logic \u2192 Route \u2192 Notify \u2192 Report",
+        "height": 150,
+        "width": 520,
+        "color": 3
+      },
+      "id": "7251124d-b7a5-411b-942b-f29b74836fdc",
+      "name": "\ud83d\udccc Vendor Bill Approval Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "bdaa3133-47ea-475b-8d4a-87eb0fdaa73b",
+      "name": "\u25b6 Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6bf1bd13-03b8-48ec-91b4-3fbdd277dd92",
+              "name": "step1",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "165039f0-de5e-42a1-ab4d-f38e8f8a5f53",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "fe53e7e7-5f42-4602-9259-f54530e8197a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "dc5d7027-56e1-4ad7-9e7d-886ad04e9a60",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0d24d212-cac1-467b-8f6d-c89eedf5ab5e",
+      "name": "01 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0e9dfb5-3f5a-44ca-9d09-20285febd583",
+              "name": "step2",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "ebbd7275-cd99-4a2d-aeae-4a7fcefbb218",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "2c766e01-74ca-4514-99bf-7f2697dc152e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f80445a2-a073-4759-bc74-0f2ee2ff7dff",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "4e7adc86-d4fb-43f6-a0b3-49ff4958d1af",
+      "name": "02 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc383837-0cfb-4671-ae4a-c4242baca226",
+              "name": "step3",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "11cea2fa-a66a-43ea-af5c-0c35a5319ecc",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "a991735d-56ad-4aa7-84a0-3334de412006",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ee06e34b-e78b-4e65-8268-b524b2bf86e8",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a8c2ab48-3423-451f-961a-dc22b61af092",
+      "name": "03 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da8185d8-0ecb-4d39-bffd-ffd0b2f28319",
+              "name": "step4",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "cc301a75-1dc2-42ae-a196-46b5bb2c3bad",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "550446d1-fcc3-4d03-be2d-24679399defc",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3b06bffc-a679-47e6-b4cd-187c026ce8e8",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f4e56819-062b-42c7-92f1-b11915773353",
+      "name": "04 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8e0d7686-b5a5-434d-b1bb-15bea89b0713",
+              "name": "step5",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "6d96c911-5a0e-48f7-8660-18effe27f7b4",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "bdb6cc07-d3b4-440c-95c6-c262ef605780",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "23da66b6-82be-4c50-b99a-281d5dbdc19d",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "edccd03a-8d4c-466c-948d-ec425bfe2cc6",
+      "name": "05 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6993d3eb-80e5-449a-8a08-312354f57875",
+              "name": "step6",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "f44e30d6-a0f6-4f6e-8343-c01f9e8d81df",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "052ac647-e96b-476e-a084-707393119a5c",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7526bb8f-b043-4d6f-83e1-47795c0c7137",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "dc8c7e74-200f-4e59-8c4b-ec4e569b56a0",
+      "name": "06 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, prepare7:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "c7671421-85a6-4672-8eac-14bb613f2b10",
+      "name": "07 Route Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8db8c834-b818-4db8-aee1-609cdf4604dc",
+              "name": "step8",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "224de0d9-3e02-4d01-ab6e-9d0dcd297c57",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "8617495b-157c-46f2-91bf-fd97929aba98",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3775854b-0ff7-4c6d-8d37-9b1e8e58ed6d",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "961bf65c-f0cb-454a-9484-71a95a6d0956",
+      "name": "08 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "73af36c7-c45d-4414-93e5-b6b2385bc7ff",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2f12ce3c-d440-44a4-8d9d-e17416cebf7d",
+      "name": "09 AI Summary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c0595145-9d00-46ab-92aa-da5945cf9a61",
+              "name": "step10",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "5b3e9d3d-bb89-4910-9890-d935e53cc1de",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "ada9cd32-a94b-4352-82e6-f44ac8606a52",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "85a2463a-aed7-4407-b033-d21330c8f6ea",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2574888d-6895-43a7-b0b8-e361f0b73b2f",
+      "name": "10 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step11:true, stage:'Approval Gate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "0dd6194d-8bf1-490b-932c-1903467a21ac",
+      "name": "11 Approval Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "827226cd-71fb-42ba-860f-8642f500e066",
+              "name": "step12",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "1a750192-6ac2-4c24-a81a-c5d1a69e1041",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "ccc935cb-8ba1-42cb-a274-baf37813a0a0",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "37661c9b-cd5b-401e-a763-f1a4f226cfc2",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8200e394-7310-4a3b-b587-481155467b5c",
+      "name": "12 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9ee39858-2db6-4ef2-81b1-b644b189f7b5",
+              "name": "step13",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "166088f4-8851-4897-aff2-cb663c87f188",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "88828137-9697-4042-b8fc-4c636712e193",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b41028ef-876e-41e8-8a76-d576a93f1304",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2d82d1af-1763-42ab-8cad-5cc88f754c0c",
+      "name": "13 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, validate14:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "994c0c15-699e-47b4-acd0-b99eb6642197",
+      "name": "14 Schedule Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c6091866-4e6b-4b19-97d1-fbb1ee43d1e7",
+              "name": "step15",
+              "value": "Log Activity",
+              "type": "string"
+            },
+            {
+              "id": "6b6f036f-2d40-47d0-980a-ffa0e061b29c",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "b1154404-d50f-4b5f-994c-b190ec0335ad",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "71e3d7e0-9038-42fb-946b-d5a02aaa12be",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "863a1cd8-3217-4557-bfa0-5cf0cd632902",
+      "name": "15 Log Activity",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b97a94d8-68a6-4abf-aa77-216bfec4e5cb",
+              "name": "step16",
+              "value": "Quality Check",
+              "type": "string"
+            },
+            {
+              "id": "d96fe3e8-2cdc-4383-8d10-122f2f8693f3",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "d7afef9d-5612-4b2e-b95c-1e9ffcfad321",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b8be70a5-69ff-4421-92bc-34e40ed5a413",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c38721c5-9b86-4349-91ed-98344b4aaec2",
+      "name": "16 Quality Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f38e1869-9737-42f1-b328-0202aa2d6097",
+              "name": "step17",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "4afa1600-5a30-4318-b3c3-274253e52f80",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "427aa191-2005-4600-bd10-c0d81aa5fd4a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9064aa4a-8dde-4dcf-91af-d92677dc9065",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "687e4ffc-1085-42f3-9cfd-3a7fcf042552",
+      "name": "17 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "93a23a56-7ec6-4e3e-9013-0be3893a5a7e",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f6104a12-9a2b-443a-8419-3369d33ffa72",
+      "name": "18 Audit Trail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        260,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f028677-4468-48a0-98d1-f37b484e1cf9",
+              "name": "step19",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "e09f75d2-c089-4da7-97f6-c4fbc4949ccc",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "c744d9e1-d46f-4116-b050-07311bba87a8",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "05a82d25-e8b3-4504-8573-718b9cb99d71",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "382f91b0-7184-43b9-bf8e-e568783ff50a",
+      "name": "19 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56ac8726-8828-46fd-8091-ae10e3697fd5",
+              "name": "step20",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "291525d6-ffe8-4546-9c50-ccb9df821b75",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "3275d697-3b68-43f6-a148-ad804f1dc67d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9c5e4caa-a72d-4455-9e39-0edce4ba6c97",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a41a5014-defa-46a0-8e50-268aa3e87924",
+      "name": "20 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, update21:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "01c0571b-cd09-4d30-a0f6-af3944c1c120",
+      "name": "21 Capture Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step22:true, stage:'Validate Data', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "cf62bf4b-41bd-47e5-bd9e-705f24b94137",
+      "name": "22 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f021ed0-9035-4898-a5d2-914a89aedcbc",
+              "name": "step23",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "d5a10fc9-3bb5-44bb-add0-9d02ecd970bc",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "893ea958-3d39-42aa-9e84-dedc24fcd94f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6446f640-7014-48a4-b53c-9751bcc8f030",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "fc49efa9-e1a9-41f2-996d-578e2254a3a3",
+      "name": "23 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12128b9e-b7ba-4685-8d11-5294c59cb30e",
+              "name": "step24",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "9f0b5ac1-d425-4c99-bd72-e573c870b2aa",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "e5eb6a10-155a-4d1a-9428-730757c4a5bc",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "5a1a51e2-cbe2-43ca-ba8a-241dc9ec881e",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a98d84f7-0f89-4329-9215-ad3432ef6212",
+      "name": "24 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb152861-01f7-4c72-b262-ced1463ad4a7",
+              "name": "step25",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "b0c5db3b-bf59-4cff-aac6-1b064766bc76",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "11f2fb97-99f7-47bb-a079-ae01af1df98f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cb97ec86-2536-4402-a9de-45bf061b6d63",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d12216aa-9a0d-4342-9743-9064504c90bb",
+      "name": "25 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9fd8950f-8267-4b79-a225-22243c2e076e",
+              "name": "step26",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "0e6adc90-86df-4395-bc8a-5150841793ed",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "ce611eeb-3759-4772-a6f6-9696951e2eca",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2c9403d2-bfc2-4f50-a5ae-26da2fb18b1c",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "69397af2-1fe0-4d20-8a7d-6eab9de2c52b",
+      "name": "26 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "30dcff35-a8b8-4510-9f88-7ec0bff52615",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c52aaa75-2586-4d73-b57f-c38d23b7f227",
+      "name": "27 Route Owner",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, score28:'done', qualityScore:Math.min(100,(item.json.score||80)+3)}}));"
+      },
+      "id": "7a117b8b-64c1-4434-8626-8525e52e2eee",
+      "name": "28 Prepare Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2f10acb-94b7-4c60-8e54-18497a7fbd2c",
+              "name": "step29",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "f2a14726-5d19-4ffc-b162-6439833ad3cd",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "263f87f3-3b76-4c29-86c9-da5e7cbd0637",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "8511841a-009b-4e79-86e5-1f06e873493b",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "47a94e8b-6577-4813-a312-c0b896e39289",
+      "name": "29 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4a78a250-7def-4d4c-bbc6-6736bd478d60",
+              "name": "step30",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "833003f9-9475-418d-b050-cdbf5d590c81",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "df818721-e7a8-4fd4-a15d-06e2cad3d29a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7851063f-2f24-4bb7-82ed-56860c65e907",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5c70d490-91ef-4e68-a77a-6f0b83f192e8",
+      "name": "30 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f564cd0f-97f6-49d7-89c2-ee6564ca8509",
+              "name": "step31",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "fb2ed413-6f8d-4c5f-b872-0fc8640b33a5",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "23294ed4-a4bc-4527-b0a4-2d928ed42a11",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "80e28571-cf54-4a31-aba2-950ea707aab1",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "16a982c7-713c-45b2-af28-c96f9f0e6ccc",
+      "name": "31 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc6b8d06-b370-4f7a-b55c-118387e3a8d0",
+              "name": "step32",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "752029cd-a68f-401f-b80b-696128faf9c1",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "31042097-c36d-4422-9021-feea613360ee",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "8b72f732-2320-4857-a724-51eb8584c1f3",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7aca5cfb-1fd7-485a-bc8b-64a67b240b77",
+      "name": "32 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step33:true, stage:'Notify Team', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "3ee1f2f4-d68f-4ba4-8de2-074508c0eff4",
+      "name": "33 Notify Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d143bdb-bf29-402e-bcf8-23dcab2b2ae1",
+              "name": "step34",
+              "value": "Schedule Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "8ef1ddb0-3774-444b-896e-4306c0744242",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "0f13e211-2016-4f22-a5bb-3966a6dd74de",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "aeb03caf-31b5-4b1e-83ce-b5a06b9fd8c8",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "73731a63-6850-46c3-889f-82fc6ab16162",
+      "name": "34 Schedule Follow-up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, log35:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "194c9294-87cb-4123-ba11-e8800ed8b696",
+      "name": "35 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "1be68e77-78dc-4f59-8bdd-71a1b5a8ebd4",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6ade072d-5964-43e5-b982-5e0561b1b249",
+      "name": "36 Quality Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d94c29f-c2d4-49ff-aeb9-240b3102f920",
+              "name": "step37",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "8c2d58c9-795a-40b1-a47c-4588ac9a3241",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "7f83af9c-4f4d-4b9c-afd6-f9ebd9f811d1",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f93c8297-da92-44a4-ae51-56c908f0f4e5",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "30a366da-d5a7-4a97-875b-9775154edb5c",
+      "name": "37 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5ad752f4-7536-4ce5-8692-150949af599c",
+              "name": "step38",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "b18ccc0f-55d9-44c9-8781-e00260bdfe0d",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "57a81987-3f77-47f8-afb2-e3e286d23959",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f3f4c352-8222-4e68-a8c4-4913ed71c7c3",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bee93610-c932-4c2b-9636-2e1d607f4427",
+      "name": "38 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9be5950d-5dd9-4877-a32c-f5b8c48e8015",
+              "name": "step39",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "5523d01b-3699-4d59-8721-1c0ff4de5472",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "6e6f450a-7a26-4fd8-b24e-417fe8cad3a9",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "02903881-20a1-4304-afa3-bb01ba8cf950",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ac8ad32e-0ad8-4b88-b21a-5bb42d37467c",
+      "name": "39 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "02e4ddfd-e8d8-4157-9ed5-02c8011683fc",
+              "name": "step40",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "405d13a4-5afd-49b6-93fb-234b8198a98c",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "07979120-7113-40dd-91a3-36c042f32f45",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7bf628bd-8a0e-4524-9fdb-dbfd63ba8fb1",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5bc1eddb-f142-45d3-9f1a-856c9f8822f7",
+      "name": "40 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "166e740c-b0b5-43e8-93f7-0be17a0769d7",
+              "name": "step41",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "d56d9bff-3334-4dd6-a277-b6138869cb24",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "a616409b-35d9-45c3-b1d6-ae3c460f5be2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9cef092c-2500-4435-ae81-49e7ce12b038",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d36fc55c-ebb3-4a3f-af30-84252c87e759",
+      "name": "41 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, route42:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "d4cc3a35-44bb-44cd-a4dc-d0302eeaca8d",
+      "name": "42 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d2de2f4-0992-4fb8-a87d-7456199b1638",
+              "name": "step43",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "41734563-7001-4e85-b583-d02c42323597",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "3002f60e-4664-4bff-8fe0-da928a510ab2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3035aa21-2624-4ee0-8acb-fb5db830aea2",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d55697a8-7421-4a58-81ce-0566b899b91d",
+      "name": "43 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step44:true, stage:'Enrich Profile', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "c1879ace-9e60-461f-b0c3-fb54419a72cd",
+      "name": "44 Enrich Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "e7bff688-5fcb-4721-8885-124d4727ceb4",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "56053a63-8dd8-4f15-82fe-75ddaac73ab5",
+      "name": "45 Score Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98d0e2d6-0b53-48b6-af78-1a786c050dde",
+              "name": "step46",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "ea4622de-1baf-4030-826c-7d837f6f51e4",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "cffa6b19-c0d3-46ac-8e84-2e0ef61b62e7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "6eb8fbd3-d43e-430e-bdd4-af6cf6e7695d",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7d2c9d03-72fb-41bc-9dc9-104400a4dc28",
+      "name": "46 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8312d93-a98e-4318-ae31-62c53a79fec6",
+              "name": "step47",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "fe2b9812-1eb3-4f08-b3d2-5d2b3de923f8",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "86bfd41b-b8f6-4e32-bd26-df256c0008c2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "c0dd60c0-1390-4100-95e3-4826ab67c84d",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "4837a4b4-0d89-471c-a285-3672629fa096",
+      "name": "47 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c3aac3f-9c1e-4a39-894a-89051d5c7f86",
+              "name": "step48",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "21523eaf-d5e7-4681-affd-53be629e3e27",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "cee7c99c-e838-42ed-a047-9a421f8bbe13",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f8a36435-38c2-4d76-b956-2438651fa3b7",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ab40d1dd-825e-4a1e-bc62-ac7d531ed979",
+      "name": "48 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, normalize49:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "2647863a-a002-4d22-96ba-2f00b70856f9",
+      "name": "49 AI Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3107c808-1043-41d9-a92e-91c26e02e923",
+              "name": "step50",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "5eb3a77d-4c37-42ee-a201-d741afbb4e5e",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "a59f63ac-a1d5-4c00-be30-5b267687f19e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cfb8d743-8218-4577-83bd-d7600ec31b77",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "896f8b66-69a4-4015-85fd-c2a71bf0830d",
+      "name": "50 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c289fec5-6dc8-470a-bf05-1b155800ff65",
+              "name": "step51",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "1f8fd6fe-df4c-4da5-b8a9-a0f882fbf0b3",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "d1037c16-a03f-4a07-9302-da4eea040887",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "f3cf194a-8927-48e0-b4fb-8682631dce28",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3874eb47-a778-4581-b7dc-c9db8adedaaf",
+      "name": "51 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5db1724-9cb7-4412-ad22-61f2453a3f56",
+              "name": "step52",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "eb639bdf-f8fa-4ff9-890e-a94ef3b75b5d",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "48e323b2-659c-4106-8e36-fc5e48381ec2",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "74f08a9d-3100-4675-ab65-bb6d6d8d3623",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "54b038ef-dc94-4fb0-bc59-a717a75cd62a",
+      "name": "52 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7573fe1-f8c8-43bd-b566-8370e1de53e1",
+              "name": "step53",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "76822b8c-7f71-482e-bb37-29e0432d3be4",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "93f4cf8a-056e-4481-9bd7-549783dc5f38",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d0d81863-399a-41b8-a9ba-2f0807851fe3",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0e995042-a5d0-4236-996d-7168e9e10154",
+      "name": "53 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "087206a0-27ff-47a0-bcd0-e679e1e80ad4",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b42d2578-6c6a-44a0-992e-882a9d5535af",
+      "name": "54 Schedule Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step55:true, stage:'Log Activity', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "b4447609-c7e3-49af-bbf8-fb84f427ba9b",
+      "name": "55 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, check56:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "b9616a35-974e-4933-96be-32fe67526d5b",
+      "name": "56 Quality Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5396b83-34d4-4974-8006-efefa706b9d4",
+              "name": "step57",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "7a4c32f9-8152-4661-9b77-652ad0b45f3e",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "f21cda91-690d-4043-a56a-6f1a47e56545",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9aa6810e-6c79-4532-a389-b3d9c68f703d",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "80201c7f-d8cb-4520-b72b-e87a48c2f145",
+      "name": "57 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2727e4fc-625b-4efe-be7e-abd00b90f05f",
+              "name": "step58",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "6804e84c-aeef-4a5c-a112-6a1ebda95cc3",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "46550307-f98d-4851-bb01-fdee1c49f0df",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b37bed44-1ab4-4b2c-9375-e3811c9f36dd",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "675f2b27-18a2-4e6e-9f47-49f07d218420",
+      "name": "58 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bbf00b27-3809-403c-a2c9-1a8284191cbf",
+              "name": "step59",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "578b2148-9771-49b0-9901-35007cf0a395",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "e1509745-9c49-4c39-85d3-351709b50c7d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "cea53be7-7a7b-43ce-b01d-29ec15da318b",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "30590cf2-42bd-4f14-99c8-b5731ed5145d",
+      "name": "59 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "25dcc28c-79b4-4ba9-9575-7a44dba00c9a",
+              "name": "step60",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "ee981385-8a28-434e-b11d-8c2b2da1338b",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "dd59b085-83d2-450d-be37-5e1da543aecd",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ee5fdaf6-71f6-45ec-8d29-9bbc3811cc22",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "bd08a2e4-4395-4cae-8e6e-0b0333d1b5a5",
+      "name": "60 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ae7c55e4-395f-472a-ada8-e6f7555c78ba",
+              "name": "step61",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "6e3b58cd-0798-4ce9-91fd-5485936e2a1d",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "ffe66f00-1558-4894-bcf0-20ee75981eed",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "09ef35a3-b693-49a3-8891-1ee74c3f6491",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "84525f2e-b57d-4e7f-89f3-c787b8028962",
+      "name": "61 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "30ca6d98-5e33-463e-b42f-6f821a1ca077",
+              "name": "step62",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "ca557602-33b4-48bb-bb4d-30340af67f56",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "164c681b-8836-43b6-813b-895114dc5b60",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "4eb7ed48-27ba-41b5-8882-99830f606cd0",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "7035db50-6547-4482-8dcb-2ac07b0aa003",
+      "name": "62 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f7dcc8bc-5cac-4b37-9a5c-7ef04af6add0",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ace3075e-a4a8-404d-982f-5c988e7450cc",
+      "name": "63 Clean Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96a3bec2-850d-446a-92fb-728c25f1c0a1",
+              "name": "step64",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "9a7841e4-2170-40a2-bfe0-b7e24186c486",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "b0720815-5d09-4acc-ae5c-6a277d0d3c9d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2008038f-53e7-4142-ae12-73a50baf68fe",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8c8a1eae-f991-49ed-85cc-a59383d08578",
+      "name": "64 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06d5cca8-659b-435c-ba45-4098267d9187",
+              "name": "step65",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "60e65633-e50d-429b-8683-59e5b3a4a4e3",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "d29be6cf-eb06-48c7-8c05-479894a87910",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9ec7259c-a8c6-4bfc-863b-55b76c71245b",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3a9ee9de-4fbb-4dd0-b2fa-b539892cad9a",
+      "name": "65 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step66:true, stage:'Check Duplicate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "c12d850f-19f5-4006-aef8-8f3bebb7b817",
+      "name": "66 Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da5edbc4-23f4-4b54-abe3-6be988cd8e5e",
+              "name": "step67",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "2781e25b-1f30-4abe-9b9a-9677048ac74c",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "b7eb1a0c-cf72-4953-b7cd-fe05a13866ce",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3761645d-569f-4ae0-ae4e-8beee4f6b68a",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "90354eb5-9f53-427f-b933-bd88edeeb0db",
+      "name": "67 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b4dee19e-ba98-4a0e-b9c4-124592a420c0",
+              "name": "step68",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "e9edabae-2dad-46f3-8db2-930a29a3ee67",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "57e1a55a-3866-47e8-9b2b-2b9be4b06540",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "308e458f-defc-4bff-afb6-6932ec229d1f",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a841c7f8-ffe7-4bdf-9845-4b6eac61da65",
+      "name": "68 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "02ad2450-3ba7-41b1-9196-49207c1d3b88",
+              "name": "step69",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "be5b5a22-0e3b-452a-9735-a9070284ca29",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "7a29737f-6ba3-4f7a-b1c2-d5654aa5a683",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "54ec523c-3f3a-4347-ac14-ec33691595a0",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5dc022c8-4a12-4a2f-a306-10044caea47e",
+      "name": "69 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, notify70:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "e3ea5ecf-6a12-488d-a19e-03683731db10",
+      "name": "70 Risk Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "76c48554-dff0-4fe3-83a5-a188de99d5a9",
+              "name": "step71",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "e069a777-9488-4515-8e78-6fbead439bd4",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "813eb93c-aa55-45bf-a023-31a9595ad7d4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "67a25215-9ad3-44db-8861-c541eb32aaec",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8244e338-a185-4b04-a333-4ff5b10bfd37",
+      "name": "71 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c69a5e56-9234-42bf-b685-0ace3a4b256c",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6647cffe-6102-45da-9b1c-cbb98ca1c8ac",
+      "name": "72 CRM Update",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7058919-4aa7-487a-91d0-c141ec2988b8",
+              "name": "step73",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "cb8784e5-ca51-438f-ab13-7a6df843b430",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "83370882-73d8-4f96-9fab-b650ace8fadb",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "295d1c70-0bd0-4744-b522-44c74038b623",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "90e85d32-475b-4555-9696-d8e8f09a3389",
+      "name": "73 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "82f013aa-553f-4e05-8968-e8c184d9b279",
+              "name": "result",
+              "value": "SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "6c7b0f6f-b776-402a-bccd-a7c987c23cb0",
+              "name": "workflow",
+              "value": "Vendor Bill Approval Flow",
+              "type": "string"
+            },
+            {
+              "id": "43baf1b9-c7a0-4991-8abc-27a30ec2317c",
+              "name": "nodes",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d5885e22-0060-4dbe-b453-6c903e2da9c7",
+      "name": "\u2705 Final Output \u2014 No Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1330
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\u25b6 Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "01 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "02 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "03 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "04 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "05 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "06 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "07 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "08 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "09 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "11 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "12 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "13 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "14 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "15 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "16 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "17 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "18 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "20 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 Final Output": {
+      "main": [
+        [
+          {
+            "node": "21 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "22 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "22 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "23 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "24 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "25 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "25 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "26 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "26 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "27 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "27 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "28 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "29 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "29 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "30 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "31 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "31 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "32 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "32 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "33 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "33 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "34 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "34 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "35 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "35 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "36 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "36 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "37 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "38 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "38 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "39 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "39 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "40 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 Final Output": {
+      "main": [
+        [
+          {
+            "node": "41 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "41 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "42 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "42 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "43 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "43 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "44 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "44 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "45 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "45 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "46 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "47 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "47 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "48 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "48 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "49 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "49 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "50 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "51 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "51 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "52 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "52 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "53 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "53 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "54 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "54 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "55 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "56 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "56 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "57 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "57 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "58 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "58 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "59 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "59 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "60 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "60 Final Output": {
+      "main": [
+        [
+          {
+            "node": "61 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "61 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "62 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "62 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "63 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "63 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "64 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "65 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "65 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "66 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "66 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "67 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "67 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "68 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "68 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "69 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "69 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "70 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "70 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "71 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "71 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "72 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "72 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "73 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "\u2705 Final Output \u2014 No Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

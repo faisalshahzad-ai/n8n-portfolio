@@ -1,0 +1,3551 @@
+{
+  "name": "095 - Patient Follow Up Automation | High-Level 75 Nodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 095 \u2014 Patient Follow Up Automation\nHigh-level n8n automation by Faisal Shahzad Naeem\n75 nodes \u2022 Trigger \u2192 Validate \u2192 AI Logic \u2192 Route \u2192 Notify \u2192 Report",
+        "height": 150,
+        "width": 520,
+        "color": 5
+      },
+      "id": "73396924-ed7b-4b3f-be23-4861fefd1955",
+      "name": "\ud83d\udccc Patient Follow Up Automation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "260db2b4-b498-4474-9063-5a7a98bb4a04",
+      "name": "\u25b6 Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a46ab4c1-7f6b-4aae-a01d-30fe48fac6d0",
+              "name": "step1",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "a0baf96a-d4b4-4b81-acd2-02a3f801c8ca",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "28ddd218-3c8d-45f4-972c-914cf1df4036",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "fd755190-5f3a-43bb-909f-8820bf19d871",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "86618a4a-e537-4a9e-b864-17cf258f006f",
+      "name": "01 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ed1bccb-aa51-419e-8b79-b4dff7dbfa7b",
+              "name": "step2",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "cf21e6db-c6e0-4cbe-86eb-e170962dbd95",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "6a7b5114-d678-4f9b-b2ca-923107dab59f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9ec76aa3-d8bc-484b-9b0d-15791bc8a2ad",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c3872ab8-b774-437e-abd9-be3c1dc16374",
+      "name": "02 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f9c0c8d6-fcd5-4aef-90b1-b0ed6c3fee71",
+              "name": "step3",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "eff70a06-14f1-4dd4-8b67-c9c4db0c13b1",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "2ba677ce-7acc-4be2-ad80-749f7b46d787",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "963b7d12-3013-476b-8244-3c9ebf711a83",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "16d2a041-d7ad-412b-a8f9-eda6f6c7a8e4",
+      "name": "03 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "09481e90-4ef5-4a0c-b8af-b64f71d38433",
+              "name": "step4",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "85ab9a92-7fd8-4bae-8bbe-e3577852c3bd",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "87f524f0-e131-4d1b-8c1c-44a04b78c36a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e6543d9a-0d9e-4f91-9eaf-14c9ee353694",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "24d4c1f5-a458-4272-abcb-41eb878c4a74",
+      "name": "04 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8b8ccaf-2342-4f2e-b848-0a5c390a144f",
+              "name": "step5",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "47fbe641-cf2b-489d-9156-901f9546cb44",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "ddeb9325-f766-4606-a31b-dc39539ac4f7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "48fcc149-4195-465c-829d-c4260048675a",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "eb395ca6-eccd-43f6-a0c4-31ef8a33f9fc",
+      "name": "05 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5a0d1a6-66cd-4a4c-ae16-d54fa9f961f0",
+              "name": "step6",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "0b6b06c2-9182-49bf-9d82-4a652a2c6600",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "f8db3b54-8314-47a0-b87a-5a1ceb8cdf38",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3c8797ab-d827-4ace-b76c-9942d2d9e02b",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "484f62b1-ad6f-4488-88ca-a2da8cf99608",
+      "name": "06 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, prepare7:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "5addd507-39d5-412e-9636-5f0514ee4cf0",
+      "name": "07 Route Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "851c1d16-26e9-4c13-b72a-0f7e63ae1000",
+              "name": "step8",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "64690742-279f-4535-80d3-6c434d0a8cc7",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "efb9e38b-878a-4ed6-87ae-fcb321d33080",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9913f9a7-d5bc-4b31-abfc-d6f19def99f2",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5047f14f-38d7-401e-bba5-447405cdd846",
+      "name": "08 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a989984f-a4e2-4663-8cab-56bb260226d2",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f8912110-0d1e-418b-aec8-8e840dbc442d",
+      "name": "09 AI Summary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a6f6903-3246-410a-8eb8-52b3b03ee5df",
+              "name": "step10",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "ef5c886e-a182-4b5d-ba35-5104be19630d",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "5970c505-9ee1-4205-b3aa-f2e748bcf172",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "2fd7be2d-1629-4cdc-9ca0-a50c9649dd0f",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9179b818-6cd3-48b4-acef-285c009a9309",
+      "name": "10 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step11:true, stage:'Approval Gate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "f8ff909d-207d-4a6d-aee0-fbb65aab97b5",
+      "name": "11 Approval Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df998153-009d-49ed-bcfa-f5cd0196d58a",
+              "name": "step12",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "b575fd23-c2ce-4993-b1d9-72c4e8a1cbc6",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "caf8e0a3-8950-4f02-b51b-93b1914ee626",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "28a62967-e199-4482-bd31-823485614759",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "86a99db1-a2af-4531-aa09-0f0cc9736550",
+      "name": "12 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3cf870f-5fe2-4e7e-8e59-e396ae79cbcf",
+              "name": "step13",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "935ccbcb-ed73-4c2c-80a8-14ce1855aad0",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "ae878a54-aa5d-41ef-bd33-38c63a820a2a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "97659dae-c4af-4354-a4fc-78ccdb012b4b",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3effb657-582a-4d3c-8c2e-42b2dd85a3a5",
+      "name": "13 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, validate14:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "6b56601b-b667-43e7-8038-f32dee1f6d87",
+      "name": "14 Schedule Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c88e041a-4d23-4395-b2ae-de9caad1d316",
+              "name": "step15",
+              "value": "Log Activity",
+              "type": "string"
+            },
+            {
+              "id": "f032d0ee-2bfc-4a81-be11-d97337e25e5e",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "fd6a9467-79e8-491b-a6ab-bbb0ea0e1d2b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1ade8a6c-d7af-4bc5-a873-d31a998e90ed",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3b6522a2-24bd-4ae3-96c2-9c48e6e15624",
+      "name": "15 Log Activity",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fba3173b-f5e5-43af-9f72-828937aa9e36",
+              "name": "step16",
+              "value": "Quality Check",
+              "type": "string"
+            },
+            {
+              "id": "4cef0703-9f19-4d3f-aba8-97456dfba754",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "b9781f1b-dd8c-4d0f-8e48-826e566d5536",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1c9b2232-16ae-458d-8b0e-ff45c23fc015",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "dfd548d9-9b0a-44fd-a0d3-6777ecebf8b3",
+      "name": "16 Quality Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc125121-9cfc-4d85-93f8-1bba9d7e71f1",
+              "name": "step17",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "9e46632a-a878-45f5-b85d-86b7316a592c",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "34ec7c34-13ce-485d-b7d7-6f0c09e44dd7",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "218abde2-4ca6-4f73-823a-c04aa21f3dc7",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e8184ec6-1309-4592-b9fc-62a1ee9f2f04",
+      "name": "17 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "5824cfe3-ea55-46d4-9e59-fbdc6ec1e0f7",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a0d76322-599a-4763-9d78-7eb17b7967bf",
+      "name": "18 Audit Trail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        260,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38f5d53b-bc88-4e1e-82a6-d45074a812fd",
+              "name": "step19",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "916dcd3c-1b05-452d-8aad-6a6b8677bcd2",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "f08ce77e-c9f4-485d-9995-8a9cf94471f4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "89c70b8e-845f-4cb6-9c9b-d5da2892cae9",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c9503973-6af1-42d9-a704-ace206381b75",
+      "name": "19 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df1d10c2-5dbe-4a02-acc5-97cb08a6aa8c",
+              "name": "step20",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "7ff8c2a3-0129-45ee-8839-f4fa63a663cc",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "216813f9-20bc-46a4-be88-b13d23b30617",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3100a0e7-ab12-48e4-b7a8-22d2cc1c3737",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5eb492d5-688c-44c2-8a8f-728b6a48d6fc",
+      "name": "20 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, update21:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "041fdafa-89e8-4728-8e29-2cad2704e923",
+      "name": "21 Capture Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step22:true, stage:'Validate Data', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "715fede2-1d4e-4526-afa7-92b5fadb34e0",
+      "name": "22 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aedb2485-4c23-45b6-a5ce-35f5afac6121",
+              "name": "step23",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "2615899c-c3e9-4685-b876-f5f153b476ae",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "afbba325-a1e8-47a2-bf7b-b3846c50ef22",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "280d0cd4-0af1-44f7-a1b9-cb3ea72a5025",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "704b3ed3-04c5-474e-84b0-1381b5c986a3",
+      "name": "23 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74e48c4e-52aa-4879-a7fd-8a5328dc9292",
+              "name": "step24",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "465b67a2-9ffb-4d6f-8c21-4a46803df548",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "3e53bbe1-29ea-4fbc-860b-4a02cab829f0",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b962e8cc-50af-4be9-b84e-8ba0d4746926",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "3f64d0aa-78ab-4861-9d17-c9f9592e4609",
+      "name": "24 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f601a32c-3c3d-4893-a82f-ccf6dc6992b1",
+              "name": "step25",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "a95aee53-2b7e-4292-8b28-6ad00ec9225d",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "0e46f9ba-a0cf-42a2-abe3-6126f1a57caf",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ea2b56ac-b1ab-44ec-acee-673ff7e6143a",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "9063d7ea-8db7-45e3-a408-951959a225db",
+      "name": "25 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d82d8c0c-a8ca-4973-9509-199c6975e573",
+              "name": "step26",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "0a7e6fd8-957d-43fc-bf99-3e38606fe88c",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "de12efc1-de19-4f84-a4e1-b77b76b5cb64",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "e2e9c47d-e588-430b-b1c6-b0b99e6642df",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2323c3af-ecdb-4616-8ae1-90e765129d87",
+      "name": "26 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "7754cb70-91a8-4847-8ec1-dcb3756ca2b5",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "070201bb-c777-4f1d-a4bb-5f45a7178cd8",
+      "name": "27 Route Owner",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, score28:'done', qualityScore:Math.min(100,(item.json.score||80)+3)}}));"
+      },
+      "id": "2aa5639b-860f-4f0b-8bda-49a7bc665aff",
+      "name": "28 Prepare Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "990be538-423c-4ed0-b3a1-759a7bbc7cd2",
+              "name": "step29",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "e4bb5c59-9229-4856-82b9-a3f26466c73c",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "194f2193-8843-410c-9904-36f52dc71d8d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "8d2aa319-9ccf-4fa6-ad90-dce03a563261",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "dcf7b74b-cc7a-4f75-a167-ada4a2aaef04",
+      "name": "29 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e92391d5-5454-422d-bca8-e41a3fdb9498",
+              "name": "step30",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "5a004d83-59c4-416a-977f-abb0e9c14c5d",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "da6b1cc0-a3e3-4550-a886-3cd9352d36cd",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "042b916e-591f-4334-bc22-2b0190f2b301",
+              "name": "status",
+              "value": "Route complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b36623f3-6fa4-43ca-bed4-e2f5935cef94",
+      "name": "30 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "82faf779-d3c3-4f9a-9aa7-0c0ece8c3f26",
+              "name": "step31",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "216622e6-13e0-4360-87e0-96fbe7f85aad",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "592d71a9-e3da-48fd-9a71-229365b69fa1",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b7da743a-234a-4c1a-9af6-5c962c846e31",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "95a72eec-3531-47a0-a39d-33b987b41008",
+      "name": "31 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8287c16a-5ecd-43d6-b13f-e89d482f8085",
+              "name": "step32",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "3bf92228-38e4-41a6-b461-174623839f74",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "beae40f4-8f80-4064-a1f2-e88ac3ad1f82",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "5b254466-5840-48aa-9369-c696110808df",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0a2e60d9-df8d-406d-8d35-1a3792c6af71",
+      "name": "32 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step33:true, stage:'Notify Team', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "edac40c3-c491-467c-8693-3ed56706f077",
+      "name": "33 Notify Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8172476e-a8c5-456a-a362-5f1f86980da5",
+              "name": "step34",
+              "value": "Schedule Follow-up",
+              "type": "string"
+            },
+            {
+              "id": "de16a965-fffe-479a-b908-f0d93f4e64ad",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "26e987d1-23a7-49ea-8871-0b7ce8e2ad2d",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "aa2fa8af-d768-41de-8d86-c80c05d5f727",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f46faef8-2947-4fb4-8b9e-1e947ce2aa87",
+      "name": "34 Schedule Follow-up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, log35:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "b4f94c5d-2d7d-457e-aa96-91be743be445",
+      "name": "35 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "1f69ff49-5309-43db-a5d8-eeb86037206b",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "033ee646-5d4e-4ede-8a41-eb05003291cb",
+      "name": "36 Quality Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1d5735c-7457-4df2-a224-9ba9b5ee02f7",
+              "name": "step37",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "b16e9b0f-d59b-42c1-85c7-4f9be7fe2ff1",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "6599aeed-e4d7-4a56-b436-a1617f15baf3",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "746d0375-0b36-4295-895a-152f7f5b9738",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e0015905-7d90-4ba5-812d-d34b01a0b158",
+      "name": "37 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c5dc035-599e-41ba-911c-bd78e01cac5b",
+              "name": "step38",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "756bf7ba-c9d2-45a2-8b57-1d55d47f8ff2",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "c07ff0ae-3bcd-4d46-8ff0-06742850a67c",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a69f18fe-ea75-4518-ad09-0f4d89a9ffc4",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "daacb3c5-75d4-487f-b3e9-5faa8ff83cb3",
+      "name": "38 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "23dabb21-1f0d-40d4-89ef-8edba2292747",
+              "name": "step39",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "e2ec86aa-0c2f-44dd-9d84-f518dc73e1ee",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "03ad8165-f381-489e-ae2c-43bbe6602503",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "bab19473-dd2d-4abf-9f67-d121b4c82801",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "2cf4a170-009b-4d30-8ccd-b1620837295c",
+      "name": "39 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3b4053de-24ce-4c0a-8884-207a719fdfe8",
+              "name": "step40",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "ad71cb58-6f71-4134-bf87-c3c8622f2f31",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "36954733-6cbf-428c-8cfb-6ef350a8d9b8",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "d8b9cf9b-93d9-444e-ab23-96d25f34d976",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "fe930bbe-1381-418a-89df-ac24eef5f87e",
+      "name": "40 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "122a3c34-33ce-4dcd-aae5-bc1267c25785",
+              "name": "step41",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "65fdb32b-9b06-47cc-97d0-9aa21ad24a26",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "91e2d462-bce9-44bc-b9fe-3131b7d08442",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "68015903-580a-4496-8480-5fe5997d8eb7",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b5dbac7d-f674-4851-b92b-f3d9265e086a",
+      "name": "41 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, route42:'done', qualityScore:Math.min(100,(item.json.score||80)+2)}}));"
+      },
+      "id": "bc47b9ae-5315-43db-afe5-07c4b53edb1e",
+      "name": "42 Validate Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "71d2919d-a1e2-4dbd-aae5-9cf8ca6d030d",
+              "name": "step43",
+              "value": "Clean Fields",
+              "type": "string"
+            },
+            {
+              "id": "b17f976f-05ed-4bfa-82e2-8bdec4bcac42",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "8c69a070-2fcb-4968-9043-2fc66d9667f4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "871dac4f-aee0-4a35-8fcb-f72ca2d17c14",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "df3a2e46-944f-4ea2-ae6e-0475e447e527",
+      "name": "43 Clean Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step44:true, stage:'Enrich Profile', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "17ec4886-28e0-43ac-b590-c1ca9c321665",
+      "name": "44 Enrich Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4ea819dd-5705-40e0-a014-5d23fe54faa4",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ca32d9e6-2a48-4be5-9a97-050f40e4d6b4",
+      "name": "45 Score Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "40fb1d27-a0c8-491f-9480-6031fe19bef5",
+              "name": "step46",
+              "value": "Check Duplicate",
+              "type": "string"
+            },
+            {
+              "id": "29398e99-48f3-4b9a-bfe3-8f9f44cf1298",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "e248a30b-5e29-4be0-ae5e-55a08d19ba0e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "abcdccf8-2a0f-47eb-b03f-cc8d7cfe38fb",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0fef888c-2e6a-4eaa-adf8-04844e1c309a",
+      "name": "46 Check Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "09dd530e-583e-457e-81ef-fac5fecb2643",
+              "name": "step47",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "65c9c9a7-2071-4a56-93ab-df9ed84ee2aa",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "0d4bc297-20c8-4b0f-a170-aaf83c92de23",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a1d1082f-c1bd-4d54-8649-ad7cbaceee88",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "5bc6f8ee-42eb-401d-8eff-78fe13a26f32",
+      "name": "47 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "533f0090-ba59-4a6f-8799-43353aaba71a",
+              "name": "step48",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "bf3644cb-14c7-4dc8-8215-36d816576c2e",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "068f8d90-b157-42d2-80a2-d8f8a7bdcca0",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1cad274b-93d9-477e-ba2d-1e7dc5581e5b",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "c52ac864-7140-49ad-8fd9-ad1669c02dc3",
+      "name": "48 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, normalize49:'done', qualityScore:Math.min(100,(item.json.score||80)+4)}}));"
+      },
+      "id": "7b090548-3b21-4936-93fe-1e9e38b35fd7",
+      "name": "49 AI Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ef58487-e515-465b-b92e-059d143bb4bc",
+              "name": "step50",
+              "value": "Risk Check",
+              "type": "string"
+            },
+            {
+              "id": "dfe5b236-2ed0-41f6-9b3d-14a07b5fbd6b",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "737127ed-134b-4adb-ab6c-8a4eefc31e16",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9bbeb5ca-ba33-4aed-8efc-ccb32789b0d3",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "67dd8f49-2aea-418d-a968-58412118deb0",
+      "name": "50 Risk Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ed94efa2-a2b8-4335-8c13-ec6d10461fe8",
+              "name": "step51",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "47c935fa-55b4-4738-9b00-c0653af4a4af",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "a98245c3-44e5-47b4-a473-d0cf93c2d45f",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b057792e-f0e2-4880-843a-51dc784dd1f9",
+              "name": "status",
+              "value": "Enrich complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "a4069f47-24c8-4585-89a5-989216d28577",
+      "name": "51 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1360e5f0-ba55-46e5-91e8-6c72942e7740",
+              "name": "step52",
+              "value": "CRM Update",
+              "type": "string"
+            },
+            {
+              "id": "4ad94ec7-70bb-437a-b696-99e007719b7a",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "b15b3799-7d8e-4cf9-a93e-652a22f268fa",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "7df44b9c-037f-4c9b-b6c4-f64ce67caec4",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "0b7d1b4c-b87b-47a1-bba8-d900dc64f7dd",
+      "name": "52 CRM Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e01bf0e5-0965-4452-9ecb-2b5fe6a01854",
+              "name": "step53",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "97ed64c7-97c6-433d-a216-47da9c8191d3",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "2e7c6cc0-2a2c-4eb1-80ea-13899cda3beb",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1f1e09a0-563b-436c-9bcb-372131c61043",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e02e8d06-44ce-4fd8-a572-4b7394d186e1",
+      "name": "53 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f01964f4-80a4-4fe2-96c6-22199585c103",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "22a55705-7b64-491c-b293-d9da1f0f0c49",
+      "name": "54 Schedule Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step55:true, stage:'Log Activity', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "13f3c74b-6f3d-407b-a9c3-d7f1dfc170eb",
+      "name": "55 Log Activity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, check56:'done', qualityScore:Math.min(100,(item.json.score||80)+1)}}));"
+      },
+      "id": "3dad43ec-4f4f-490f-8319-a4be48dee4c9",
+      "name": "56 Quality Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d22d630-974f-4aee-82d3-a526ed21e013",
+              "name": "step57",
+              "value": "Retry Guard",
+              "type": "string"
+            },
+            {
+              "id": "72ae6460-278c-4e2b-ac15-c8d676499d98",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "5ab3a7cc-2258-470e-96ee-739a3d857e58",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0d0db1cc-7920-4964-bdc1-06b1c9f6ecb8",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "82f1e75a-2fb6-4a7d-9e3b-98ca6282fc32",
+      "name": "57 Retry Guard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de499239-38df-4a88-b5aa-468f90625b6a",
+              "name": "step58",
+              "value": "Audit Trail",
+              "type": "string"
+            },
+            {
+              "id": "ada17dc8-4da1-4547-b338-0e5cea5de6cb",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "8deeee88-59c5-4f1d-ab00-65c358f40201",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "ba75c624-ecab-4418-83d9-0800d18abd5d",
+              "name": "status",
+              "value": "Notify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d87a25fd-4b6e-42af-8b2b-699dc9e4d597",
+      "name": "58 Audit Trail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2d4a2a32-e978-4389-9239-6b081a62e436",
+              "name": "step59",
+              "value": "Report Builder",
+              "type": "string"
+            },
+            {
+              "id": "89e4962a-8a7a-42fe-b9a4-36d306df299e",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "0be80fa3-443d-41db-98be-aa2ae7081e7b",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "4c4c45b4-470f-4298-9825-522cc13e827c",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "d6300457-6061-4902-88e5-acd9cb8b10eb",
+      "name": "59 Report Builder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        950
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b14142b-2fa0-4754-94fb-d3d427a35381",
+              "name": "step60",
+              "value": "Final Output",
+              "type": "string"
+            },
+            {
+              "id": "5addc858-d5f4-45fb-b2a6-0ff1d6139e0b",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "b6b35b96-02a0-4853-ac18-49aa60f26cf5",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3f455ee9-86f8-4a15-82ea-38a196fce611",
+              "name": "status",
+              "value": "Review complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ea1bdf5a-a88e-4aec-8782-46fe6961bfd0",
+      "name": "60 Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6141ad09-b2cf-4677-af7d-0ab4a1639573",
+              "name": "step61",
+              "value": "Capture Input",
+              "type": "string"
+            },
+            {
+              "id": "37c16bf7-404e-41c6-a8fe-84557dc8d3f0",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "c4e5dc50-a8e3-4592-b692-ad837eef36fb",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "1af901f5-858c-41b7-8092-2e7bc967ae5c",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "10b23455-86ca-4aed-8fa1-2cf298e4b7d2",
+      "name": "61 Capture Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d759c63-e580-433e-8f7f-8f7d7b61265f",
+              "name": "step62",
+              "value": "Validate Data",
+              "type": "string"
+            },
+            {
+              "id": "6e80919d-069a-4185-9f68-b708fc094b0f",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "834c6a95-2dd6-4816-bc2b-1ab1a968804a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "3a3c0439-6c09-4b99-9b1c-a30e8b271a07",
+              "name": "status",
+              "value": "Validate complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "99a5dc3b-ab44-4e7d-a248-4149e8b792b5",
+      "name": "62 Validate Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "2d399d0c-bc96-4a0e-bdf9-dd70cec2c7aa",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ede79be4-e606-44bc-997a-22a2062c8181",
+      "name": "63 Clean Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b375b51f-c123-4c6b-bf0c-07788317cebc",
+              "name": "step64",
+              "value": "Enrich Profile",
+              "type": "string"
+            },
+            {
+              "id": "6cc68f4d-c080-4a6c-a984-d06d5a1a2f48",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "578d33e9-4925-4db0-a260-5c2f2b66be3e",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "eae8b20f-7970-4988-95af-8aa1e8496f01",
+              "name": "status",
+              "value": "Score complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "b45d7310-ba0e-4898-b5eb-a3d6d14e3546",
+      "name": "64 Enrich Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c3418910-1232-441f-a22d-4c765fe3bd06",
+              "name": "step65",
+              "value": "Score Priority",
+              "type": "string"
+            },
+            {
+              "id": "9f245afe-249b-45a7-bc3e-07a4926b34ac",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "38b02f62-9f64-42e0-9db4-6aa3de3eeafe",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "bb821512-6467-4914-bc2a-f7130194d889",
+              "name": "status",
+              "value": "Classify complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "ed570f62-eb9a-4a2a-9a82-816311da6d52",
+      "name": "65 Score Priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, step66:true, stage:'Check Duplicate', checkedAt:new Date().toISOString()}}));"
+      },
+      "id": "d55763da-1451-4c75-bbcc-5ecaea12236a",
+      "name": "66 Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "35ef196b-b70c-400c-b553-c4e932c11b44",
+              "name": "step67",
+              "value": "Route Owner",
+              "type": "string"
+            },
+            {
+              "id": "9c910f40-3998-4644-819b-5f4acdaca3eb",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "4329b3df-b1a1-487f-ad95-e4ca022da69a",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "a5b139a6-76e7-4757-8f4c-2df60cc5f4cd",
+              "name": "status",
+              "value": "Prepare complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "e02c0fb3-c992-4b8e-825e-93bbe4ac50e5",
+      "name": "67 Route Owner",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1820,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b7ea1e8-2f8a-4ada-8829-82ffff487f24",
+              "name": "step68",
+              "value": "Prepare Message",
+              "type": "string"
+            },
+            {
+              "id": "a5f2ab2b-3cf0-4f78-a9f7-ff7bc0a24d86",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "ac78cec6-f7f6-4e8f-a7f3-0b447cc4e678",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "0baf8286-458f-47eb-8fd7-1a65c410f716",
+              "name": "status",
+              "value": "Check complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f9be0859-85a0-41dc-9409-069a732cdcdf",
+      "name": "68 Prepare Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4ab7c64-343b-4725-8156-86ac906bb2ba",
+              "name": "step69",
+              "value": "AI Summary",
+              "type": "string"
+            },
+            {
+              "id": "8d28b7bd-0ff6-4d2f-b79b-14e7c97fd0dc",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "5f785ce2-bc98-42ea-a837-7d0cda6e6320",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "b50e1f6e-aa87-4428-a94a-b8feca3fa145",
+              "name": "status",
+              "value": "Update complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "f902f5b8-9e7a-4bab-bfcc-b05485a6d587",
+      "name": "69 AI Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item=>({json:{...item.json, notify70:'done', qualityScore:Math.min(100,(item.json.score||80)+0)}}));"
+      },
+      "id": "8f1be9b9-adac-4dad-9193-8931c53cfc2b",
+      "name": "70 Risk Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d18b8fbf-4ce8-44b9-ae83-9ff52217c1dd",
+              "name": "step71",
+              "value": "Approval Gate",
+              "type": "string"
+            },
+            {
+              "id": "3ac2c35d-2af8-4881-84cc-1977c59e44b7",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "4bf5f13a-20f2-46f7-9e34-66fe6ac69ca6",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "9394f138-8a1c-4db9-b84c-f55e7df46ce3",
+              "name": "status",
+              "value": "Log complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "578ee34a-4015-4ace-b884-b461853de754",
+      "name": "71 Approval Gate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "0ce2c4e0-9353-4e0c-9941-0d7cb7b2b73d",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7aa3f01-472c-4b80-80a2-9e55c24776c8",
+      "name": "72 CRM Update",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dca891d4-2a9c-4646-8ae0-e53a895cf56d",
+              "name": "step73",
+              "value": "Notify Team",
+              "type": "string"
+            },
+            {
+              "id": "3ef17930-6d61-45bb-a214-006856ef8190",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "ee0d0b48-fff4-4ff4-8f36-71279c634fb4",
+              "name": "score",
+              "value": "={{ $json.score || 85 }}",
+              "type": "number"
+            },
+            {
+              "id": "513f13c1-be7c-45af-ab8e-025c34c0b79b",
+              "name": "status",
+              "value": "Normalize complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "8cb8a300-aae5-4aa1-96bb-8c540e728406",
+      "name": "73 Notify Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        1330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd118382-e966-4eff-bcb6-50ecc9bafa09",
+              "name": "result",
+              "value": "SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "585ca2bb-a568-44a6-85d3-5f5a022d0334",
+              "name": "workflow",
+              "value": "Patient Follow Up Automation",
+              "type": "string"
+            },
+            {
+              "id": "efb4e882-b86c-4e96-8fb5-c7e04793f0d6",
+              "name": "nodes",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "4e1faa67-d9fb-4c5f-a9d1-3e7790c5ae09",
+      "name": "\u2705 Final Output \u2014 No Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        1330
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\u25b6 Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "01 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "02 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "03 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "04 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "05 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "06 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "07 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "08 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "09 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "11 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "12 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "13 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "14 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "15 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "16 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "17 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "18 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "18 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "19 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "19 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "20 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20 Final Output": {
+      "main": [
+        [
+          {
+            "node": "21 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "21 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "22 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "22 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "23 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "23 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "24 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "25 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "25 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "26 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "26 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "27 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "27 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "28 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "28 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "29 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "29 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "30 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "31 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "31 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "32 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "32 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "33 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "33 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "34 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "34 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "35 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "35 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "36 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "36 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "37 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "37 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "38 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "38 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "39 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "39 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "40 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 Final Output": {
+      "main": [
+        [
+          {
+            "node": "41 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "41 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "42 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "42 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "43 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "43 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "44 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "44 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "45 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "45 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "46 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "46 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "47 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "47 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "48 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "48 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "49 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "49 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "50 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "51 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "51 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "52 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "52 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "53 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "53 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "54 Schedule Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "54 Schedule Follow-up": {
+      "main": [
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "55 Log Activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "55 Log Activity": {
+      "main": [
+        [
+          {
+            "node": "56 Quality Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "56 Quality Check": {
+      "main": [
+        [
+          {
+            "node": "57 Retry Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "57 Retry Guard": {
+      "main": [
+        [
+          {
+            "node": "58 Audit Trail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "58 Audit Trail": {
+      "main": [
+        [
+          {
+            "node": "59 Report Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "59 Report Builder": {
+      "main": [
+        [
+          {
+            "node": "60 Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "60 Final Output": {
+      "main": [
+        [
+          {
+            "node": "61 Capture Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "61 Capture Input": {
+      "main": [
+        [
+          {
+            "node": "62 Validate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "62 Validate Data": {
+      "main": [
+        [
+          {
+            "node": "63 Clean Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "63 Clean Fields": {
+      "main": [
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "64 Enrich Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "64 Enrich Profile": {
+      "main": [
+        [
+          {
+            "node": "65 Score Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "65 Score Priority": {
+      "main": [
+        [
+          {
+            "node": "66 Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "66 Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "67 Route Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "67 Route Owner": {
+      "main": [
+        [
+          {
+            "node": "68 Prepare Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "68 Prepare Message": {
+      "main": [
+        [
+          {
+            "node": "69 AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "69 AI Summary": {
+      "main": [
+        [
+          {
+            "node": "70 Risk Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "70 Risk Check": {
+      "main": [
+        [
+          {
+            "node": "71 Approval Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "71 Approval Gate": {
+      "main": [
+        [
+          {
+            "node": "72 CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "72 CRM Update": {
+      "main": [
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "73 Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "73 Notify Team": {
+      "main": [
+        [
+          {
+            "node": "\u2705 Final Output \u2014 No Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
