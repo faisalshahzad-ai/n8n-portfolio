@@ -1,53 +1,79 @@
-name: Extract n8n workflows 103-202 (temporary)
+name: Organize n8n workflows into sets of 100 (temporary)
 
 on:
-  push:
-    paths:
-      - "103-202-high-level-75-nodes/github-n8n-103-202.zip"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  extract:
+  organize:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip workflows into target folder
+      - name: Organize workflows into 01-100, 101-200, 201-202
         run: |
           set -euo pipefail
-          ZIP="103-202-high-level-75-nodes/github-n8n-103-202.zip"
-          TARGET="103-202-high-level-75-nodes"
-          test -f "$ZIP"
-          mkdir -p /tmp/n8n-extract "$TARGET"
-          unzip -o "$ZIP" -d /tmp/n8n-extract
-          echo "Zip contents:"
-          find /tmp/n8n-extract -type f | sort
-          COUNT=$(find /tmp/n8n-extract -type f -name '*.json' | wc -l)
-          echo "JSON files in zip: $COUNT"
-          if [ "$COUNT" -ne 100 ]; then
-            echo "Expected 100 JSON files, found $COUNT"
+          OLD="100-complete-workflows"
+          NEW="103-202-high-level-75-nodes"
+          test -d "$OLD"
+          test -d "$NEW"
+          OLD_COUNT=$(find "$OLD" -maxdepth 1 -name '*.json' | wc -l)
+          NEW_COUNT=$(find "$NEW" -maxdepth 1 -name '*.json' | wc -l)
+          echo "Existing folder JSON: $OLD_COUNT, new folder JSON: $NEW_COUNT"
+          if [ "$OLD_COUNT" -ne 102 ] || [ "$NEW_COUNT" -ne 100 ]; then
+            echo "Unexpected counts; aborting without changes"
             exit 1
           fi
-          find /tmp/n8n-extract -type f -name '*.json' -exec cp {} "$TARGET/" \;
-          for i in $(seq 103 202); do
-            MATCHES=$(ls "$TARGET/$i"-*.json 2>/dev/null | wc -l)
-            if [ "$MATCHES" -ne 1 ]; then
-              echo "Expected exactly 1 file for number $i, found $MATCHES"
-              ls "$TARGET" | sort
+          prefix() {
+            if [ "$1" -lt 100 ]; then printf "%02d" "$1"; else printf "%s" "$1"; fi
+          }
+          check_one() {
+            P=$(prefix "$1")
+            M=$(ls "$2/$P"-*.json 2>/dev/null | wc -l)
+            if [ "$M" -ne 1 ]; then
+              echo "Expected exactly 1 file for $P in $2, found $M"
               exit 1
             fi
+          }
+          for i in $(seq 1 102); do check_one "$i" "$OLD"; done
+          for i in $(seq 103 202); do check_one "$i" "$NEW"; done
+          mkdir -p "01-100" "101-200" "201-202"
+          for i in $(seq 1 100); do
+            P=$(prefix "$i")
+            git mv "$OLD"/$P-*.json "01-100/"
           done
-          TOTAL=$(ls "$TARGET"/*.json | wc -l)
-          echo "JSON files in target folder: $TOTAL"
-          if [ "$TOTAL" -ne 100 ]; then
-            exit 1
+          for i in 101 102; do
+            git mv "$OLD"/$i-*.json "101-200/"
+          done
+          for i in $(seq 103 200); do
+            git mv "$NEW"/$i-*.json "101-200/"
+          done
+          for i in 201 202; do
+            git mv "$NEW"/$i-*.json "201-202/"
+          done
+          if [ -f "$OLD/README.md" ]; then
+            git mv "$OLD/README.md" "01-100/README.md"
           fi
-          ls "$TARGET" | sort
-          rm "$ZIP"
+          echo "Remaining in old folders:"
+          ls -la "$OLD" "$NEW" || true
+          rmdir "$OLD" "$NEW"
+          for spec in "01-100 100" "101-200 100" "201-202 2"; do
+            set -- $spec
+            C=$(find "$1" -maxdepth 1 -name '*.json' | wc -l)
+            echo "$1 JSON files: $C (expected $2)"
+            if [ "$C" -ne "$2" ]; then exit 1; fi
+          done
+          TOTAL=$(( $(find "01-100" -name '*.json' | wc -l) + $(find "101-200" -name '*.json' | wc -l) + $(find "201-202" -name '*.json' | wc -l) ))
+          echo "Total numbered workflows in sets: $TOTAL"
+          if [ "$TOTAL" -ne 202 ]; then exit 1; fi
+          echo "Root sample JSON files preserved: $(find . -maxdepth 1 -name '*.json' | wc -l)"
+          ls "01-100" | sort
+          ls "101-200" | sort
+          ls "201-202" | sort
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "$TARGET"
-          git commit -m "Add n8n workflows 103-202 (100 high-level workflows)"
+          git add -A
+          git status --short
+          git commit -m "Organize n8n workflows into sets 01-100, 101-200, 201-202"
           git push
