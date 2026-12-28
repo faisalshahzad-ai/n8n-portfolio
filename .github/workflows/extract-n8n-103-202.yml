@@ -1,0 +1,53 @@
+name: Extract n8n workflows 103-202 (temporary)
+
+on:
+  push:
+    paths:
+      - "103-202-high-level-75-nodes/github-n8n-103-202.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip workflows into target folder
+        run: |
+          set -euo pipefail
+          ZIP="103-202-high-level-75-nodes/github-n8n-103-202.zip"
+          TARGET="103-202-high-level-75-nodes"
+          test -f "$ZIP"
+          mkdir -p /tmp/n8n-extract "$TARGET"
+          unzip -o "$ZIP" -d /tmp/n8n-extract
+          echo "Zip contents:"
+          find /tmp/n8n-extract -type f | sort
+          COUNT=$(find /tmp/n8n-extract -type f -name '*.json' | wc -l)
+          echo "JSON files in zip: $COUNT"
+          if [ "$COUNT" -ne 100 ]; then
+            echo "Expected 100 JSON files, found $COUNT"
+            exit 1
+          fi
+          find /tmp/n8n-extract -type f -name '*.json' -exec cp {} "$TARGET/" \;
+          for i in $(seq 103 202); do
+            MATCHES=$(ls "$TARGET/$i"-*.json 2>/dev/null | wc -l)
+            if [ "$MATCHES" -ne 1 ]; then
+              echo "Expected exactly 1 file for number $i, found $MATCHES"
+              ls "$TARGET" | sort
+              exit 1
+            fi
+          done
+          TOTAL=$(ls "$TARGET"/*.json | wc -l)
+          echo "JSON files in target folder: $TOTAL"
+          if [ "$TOTAL" -ne 100 ]; then
+            exit 1
+          fi
+          ls "$TARGET" | sort
+          rm "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$TARGET"
+          git commit -m "Add n8n workflows 103-202 (100 high-level workflows)"
+          git push
